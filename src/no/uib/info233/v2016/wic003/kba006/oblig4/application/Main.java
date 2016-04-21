@@ -1,12 +1,17 @@
-package no.uib.info233.v2016.wic003.kba006.oblig4;
+package no.uib.info233.v2016.wic003.kba006.oblig4.application;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.Properties;
+
+
 
 public class Main {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws SQLException {
 		// TODO Auto-generated method stub
 		
 		String host = "bigfoot.uib.no";
@@ -42,6 +47,15 @@ public class Main {
 		} else {
 			System.out.println("Kunne ikke koble opp");
 		}
+		
+		Statement statement = conn.createStatement();
+		String query = "SELECT * FROM Kurs";
+		ResultSet result = statement.executeQuery(query);
+		while(result.next()){
+			int id = result.getInt(1);
+			System.out.println(id);
+		}
+		
 		
 	}
 
