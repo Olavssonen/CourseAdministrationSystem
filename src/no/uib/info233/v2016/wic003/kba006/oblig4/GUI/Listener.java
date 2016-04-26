@@ -5,9 +5,19 @@ import java.awt.event.ActionListener;
 
 import javax.swing.JOptionPane;
 
+/**
+ * Listener class 
+ * Contains an actionlistener for every menuitem or button in the GUI
+ * 
+ * @author wic003, kba006
+ */
 public class Listener implements ActionListener {
 
 	private GUI gui;
+
+	public Listener(GUI gui) {
+		this.gui = gui;
+	}
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
@@ -15,14 +25,9 @@ public class Listener implements ActionListener {
 			studentItemPushed();
 	}
 
-	private void studentItemPushed() {
-		JOptionPane.showInputDialog(null,
-				"Search for students by name",
-				"Search",
-				JOptionPane.PLAIN_MESSAGE);
-		
-	}
-		
+	public void studentItemPushed() {
+		JOptionPane.showInputDialog(null, "Search for students by name", "Search", JOptionPane.PLAIN_MESSAGE);
+
 	}
 
-
+}
