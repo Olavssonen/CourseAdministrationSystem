@@ -23,11 +23,31 @@ public class Listener implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == gui.getStudentItem())
 			studentItemPushed();
+		else if (e.getSource() == gui.getNameItem())
+			nameItemPushed();
+		else if (e.getSource() == gui.getPartGradeItem())
+			partGradeItemPushed();
+		else if (e.getSource() == gui.getTotalGradeItem())
+			totalGradeItemPushed();
+		else if (e.getSource() == gui.getCourseButton());
+		    courseButtonPushed();
 	}
 
 	public void studentItemPushed() {
 		JOptionPane.showInputDialog(null, "Search for students by name", "Search", JOptionPane.PLAIN_MESSAGE);
 
+	}
+	public void nameItemPushed() {
+		System.out.println("Name item pushed");
+	}
+	public void partGradeItemPushed() {
+		System.out.println("Part grade item pushed");
+	}
+	public void totalGradeItemPushed() {
+		System.out.println("Total grade item pushed");
+	}
+	public void courseButtonPushed() {
+		gui.initMainGUI();
 	}
 
 }
