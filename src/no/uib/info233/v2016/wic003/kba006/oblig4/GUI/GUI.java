@@ -1,10 +1,12 @@
 package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
@@ -43,8 +45,12 @@ private JPanel tablePanel;
 private JScrollPane tableScrollPane;
 private JButton courseButton;
 private JPanel coursePanel;
-private JTextField courseField;
-private JLabel courseLabel;
+private JTextField nameField;
+private JLabel nameLabel;
+private JLabel partLabel;
+private String[] gradeStrings = { "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70", "75", "80" };
+private Component partField;
+private JComboBox gradeBox; 
 //String columnNames[] = {"Column1", "Column2", "Column3", "Column4", "Column5"};
 //Object[][] values = {
 //	    {},
@@ -66,15 +72,17 @@ public GUI(){
  */
 private void initCourseSetUp() {
    courseFrame = new JFrame("Set up course");
-   courseFrame.setSize(550,  250);
+   courseFrame.setSize(750,  450);
    courseFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-   courseFrame.setLocationRelativeTo(null);
    
+   initCourseComponents();
    
    courseFrame.setVisible(true);
+   courseFrame.setLocationRelativeTo(null);
+   
    listener = new Listener(this);
 
-   initCourseComponents();
+   
   
 }
 /**
@@ -85,11 +93,11 @@ public void initMainGUI() {
 	courseFrame.dispose();
 	mainFrame = new JFrame("Grader");
 	mainFrame.setSize(850,600);
-	mainFrame.setLocationRelativeTo(null);
+	
 	createMenu();
 //	initTable();
 	mainFrame.setVisible(true);
-	
+	mainFrame.setLocationRelativeTo(null);
 	
 	studentItem.addActionListener(listener);
 	nameItem.addActionListener(listener);
@@ -106,19 +114,33 @@ private void initCourseComponents() {
 	coursePanel.setLayout(null);
 	
 	courseButton = new JButton("Create course");
-	courseButton.setBounds(10, 80, 150, 25);
+	courseButton.setBounds(10, 200, 150, 25);
 	coursePanel.add(courseButton);
 	
-	courseLabel = new JLabel("Course name:");
-	courseLabel.setBounds(10, 30, 150, 25);
-	coursePanel.add(courseLabel);
+	nameLabel = new JLabel("Course name:");
+	nameLabel.setBounds(10, 30, 150, 25);
+	coursePanel.add(nameLabel);
 	
-	courseField = new JTextField();
-	courseField.setBounds(10, 50, 150, 25);
-	coursePanel.add(courseField);
+	nameField = new JTextField();
+	nameField.setBounds(10, 50, 150, 25);
+	coursePanel.add(nameField);
+	
+	partLabel = new JLabel("Course part:");
+	partLabel.setBounds(10, 100, 150, 25);	
+	coursePanel.add(partLabel);
+	
+	partField = new JTextField();
+	partField.setBounds(10, 120, 150, 25);
+	coursePanel.add(partField);
+	
+	gradeBox = new JComboBox(gradeStrings);
+	gradeBox.setSelectedIndex(0);
+	gradeBox.addActionListener(listener);
 	
 	courseFrame.add(coursePanel);
 	courseButton.addActionListener(listener);
+	
+	
 }
 
 /**
