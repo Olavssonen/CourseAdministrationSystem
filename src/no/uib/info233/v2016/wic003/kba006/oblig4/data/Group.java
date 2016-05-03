@@ -6,7 +6,7 @@ public class Group {
 
 	private int group_id;
 	
-	private ArrayList<Student> members;
+	private ArrayList<Student> members = new ArrayList<Student>();
 	
 	public Group(int group_id){
 		
@@ -21,8 +21,13 @@ public class Group {
 		
 	}
 	
+	public int getGroupId(){
+		return group_id;
+	}
 	
-	
+	public void addMembers(ArrayList<Integer> ids){
+
+	}
 	
 	
 	public ArrayList<Student> getMembers(){

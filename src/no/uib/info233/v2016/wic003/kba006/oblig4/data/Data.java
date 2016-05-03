@@ -11,58 +11,97 @@ public class Data {
 	ArrayList<Student> students;
 	ArrayList<Part> parts;
 	SQLCommunicator com = new SQLCommunicator();
-	
-	public Data(){
-		gatherParts();
-		gatherGroups();
-		
+
+	public Data() {
+
+		init();
+
 	}
-	
-	public void gatherParts(){
+
+	/**
+	 * This method initializes the Data class. It gathers all data from the DB
+	 * and saves it in lists.
+	 */
+	private void init() {
+
+		try {
+			gatherStudents();
+			gatherParts();
+			gatherGroups();
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+	}
+
+	/**
+	 * Saves all the parts from the DB to an ArrayList<Part>
+	 */
+	public void gatherParts() {
 		try {
 			parts = com.getPartsFromDB();
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
+
 		for (int i = 0; i < parts.size(); i++) {
 			System.out.println("Id: " + parts.get(i).getId());
 		}
 	}
-	
-	public void gatherGroups(){
-		
+
+	/**
+	 * Adds all the wanted members to a group
+	 * 
+	 * @param group
+	 * @param ids
+	 *            - The id of all the members
+	 */
+	private void addMembersToGroup(Group group, ArrayList<Integer> ids) {
+
+		for (int i = 0; i < ids.size(); i++) {
+
+			group.addMember(students.get(i));
+			System.out.println("yo:" + group.getMembers().get(i).getfName());
+		}
+
+	}
+
+	/**
+	 * Saves all the parts from the DB to an ArrayList<Group>
+	 * 
+	 * @throws SQLException
+	 */
+	public void gatherGroups() throws SQLException {
+
 		try {
-			com.getGropsFromDB(parts);
+			groups = com.getGropsFromDB(parts);
+
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+
 		for (int i = 0; i < groups.size(); i++) {
-			System.out.println("test: " + groups.get(i).getMembers().get(i).getfName());
-			
+			addMembersToGroup(groups.get(i), com.getGroupMembers(i + 1));
+
 		}
-		
+
 	}
-	
-//	public void groupTest(){
-//		
-//		
-//		Grading grading = new Grading();
-//		try {
-//			students = com.getAllStudents();
-//		} catch (SQLException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-//		
-//		addNewGroup(students);
-//		grading.gradeGroup(groups.get(0), 1, 6);
-//	}
-//	
-//	public void addNewGroup(ArrayList<Student> students){
-//		groups.add(new Group(students));
-//	}
-	
+
+	/**
+	 * Saves all the parts from the DB to an ArrayList<Student>
+	 */
+	public void gatherStudents() {
+
+		try {
+			students = com.getAllStudents();
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+	}
+
 }

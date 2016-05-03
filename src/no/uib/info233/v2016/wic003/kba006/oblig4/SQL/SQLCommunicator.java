@@ -120,6 +120,13 @@ public class SQLCommunicator {
 		}
 	}
 
+	/**
+	 * Adds a part to the DB. Checks if the part already exist
+	 * 
+	 * @param id
+	 * @param name
+	 * @param weigth
+	 */
 	public void addPart(int id, String name, int weigth) {
 
 		try {
@@ -147,7 +154,7 @@ public class SQLCommunicator {
 		String query = "SELECT * FROM Student";
 		ResultSet result = statement.executeQuery(query);
 		ArrayList<Student> allStudents = new ArrayList<Student>();
-		
+
 		while (result.next()) {
 			int id = result.getInt(1);
 			String fNavn = result.getString(2);
@@ -169,51 +176,89 @@ public class SQLCommunicator {
 	public void setGrade(int student_id, int part_id, int grade) throws SQLException {
 
 		String query = "INSERT INTO Grade VALUES (" + student_id + " , " + part_id + " , " + grade + ")";
-		
-//		String query = "UPDATE Student SET Grade = " + grade + " WHERE Student_id = " + student_id;
+
+		// String query = "UPDATE Student SET Grade = " + grade + " WHERE
+		// Student_id = " + student_id;
 
 		statement.executeUpdate(query);
 
 	}
-	
-	public ArrayList<Part> getPartsFromDB() throws SQLException{
-		
+
+	/**
+	 * Retrieves all the parts from the DB and transfers it to an ArrayList
+	 * 
+	 * @return all the parts from the DB
+	 * @throws SQLException
+	 */
+	public ArrayList<Part> getPartsFromDB() throws SQLException {
+
 		String query = "SELECT * FROM Parts";
-		
+
 		ResultSet result = statement.executeQuery(query);
-		
+
 		ArrayList<Part> allParts = new ArrayList<Part>();
-		
+
 		while (result.next()) {
 			int id = result.getInt(1);
 			String name = result.getString(2);
 			int weigth = result.getInt(3);
-			
-		
+
 			allParts.add(new Part(id, name, weigth));
 		}
 		return allParts;
 	}
-	
-	public ArrayList<Group> getGropsFromDB(ArrayList<Part> parts) throws SQLException{
-		
+
+	/**
+	 * Retrieves all the group members from a specific group
+	 * 
+	 * @param group_id
+	 * @return a list with all the id of all the members
+	 * @throws SQLException
+	 */
+	public ArrayList<Integer> getGroupMembers(int group_id) throws SQLException {
+
+		ArrayList<Integer> groupMembers = new ArrayList<Integer>();
+
+		String query = "SELECT * FROM GroupMembers WHERE Group_id=" + group_id;
+
+		ResultSet result = statement.executeQuery(query);
+
+		while (result.next()) {
+			int member_id = result.getInt(2);
+
+			System.out.println("Dude:" + member_id);
+			groupMembers.add(member_id);
+
+		}
+
+		return groupMembers;
+
+	}
+
+	/**
+	 * Retrieves all the groups from the database and transfers it to an
+	 * ArrayList
+	 * 
+	 * @param parts
+	 * @return all groups in the database
+	 * @throws SQLException
+	 */
+	public ArrayList<Group> getGropsFromDB(ArrayList<Part> parts) throws SQLException {
+
 		String query = "SELECT * FROM Groups";
 
 		ResultSet result = statement.executeQuery(query);
 
 		ArrayList<Group> allGroups = new ArrayList<Group>();
-		
-	
+
 		while (result.next()) {
 			int group_id = result.getInt(1);
 			System.out.println(group_id);
 			int part_id = result.getInt(2);
-//			String lNavn = result2.getString(3);
 			System.out.println(parts.get(part_id).getName());
-//			parts.get(part_id).addGroup(group_id);
-			
-			
-			
+			allGroups.add(new Group(part_id));
+			System.out.println("hei" + allGroups.get(0));
+
 		}
 		return allGroups;
 	}
