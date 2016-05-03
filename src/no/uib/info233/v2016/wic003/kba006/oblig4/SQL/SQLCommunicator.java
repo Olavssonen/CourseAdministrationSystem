@@ -8,6 +8,10 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Properties;
 
+import com.sun.xml.internal.bind.v2.model.core.ID;
+
+import no.uib.info233.v2016.wic003.kba006.oblig4.data.Group;
+import no.uib.info233.v2016.wic003.kba006.oblig4.data.Part;
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Student;
 
 public class SQLCommunicator {
@@ -138,17 +142,21 @@ public class SQLCommunicator {
 	 * 
 	 * @throws SQLException
 	 */
-	public void writeAllStudents() throws SQLException {
+	public ArrayList<Student> writeAllStudents() throws SQLException {
 
 		String query = "SELECT * FROM Student";
 		ResultSet result = statement.executeQuery(query);
+		ArrayList<Student> allStudents = new ArrayList<Student>();
+		
 		while (result.next()) {
 			int id = result.getInt(1);
 			String fNavn = result.getString(2);
 			String lNavn = result.getString(3);
 			int karakter = result.getInt(4);
 			System.out.println("Student id: " + id + " Navn: " + fNavn + " " + lNavn + " Karakter: " + karakter);
+			allStudents.add(new Student(id, fNavn, lNavn));
 		}
+		return allStudents;
 	}
 
 	/**
@@ -166,5 +174,47 @@ public class SQLCommunicator {
 
 		statement.executeUpdate(query);
 
+	}
+	
+	public ArrayList<Part> getPartsFromDB() throws SQLException{
+		
+		String query = "SELECT * FROM Parts";
+		
+		ResultSet result = statement.executeQuery(query);
+		
+		ArrayList<Part> allParts = new ArrayList<Part>();
+		
+		while (result.next()) {
+			int id = result.getInt(1);
+			String name = result.getString(2);
+			int weigth = result.getInt(3);
+			
+		
+			allParts.add(new Part(id, name, weigth));
+		}
+		return allParts;
+	}
+	
+	public ArrayList<Group> getGropsFromDB(ArrayList<Part> parts) throws SQLException{
+		
+		String query = "SELECT * FROM Groups";
+
+		ResultSet result = statement.executeQuery(query);
+
+		ArrayList<Group> allGroups = new ArrayList<Group>();
+		
+	
+		while (result.next()) {
+			int group_id = result.getInt(1);
+			System.out.println(group_id);
+			int part_id = result.getInt(2);
+//			String lNavn = result2.getString(3);
+			System.out.println(parts.get(part_id).getName());
+//			parts.get(part_id).addGroup(group_id);
+			
+			
+			
+		}
+		return allGroups;
 	}
 }
