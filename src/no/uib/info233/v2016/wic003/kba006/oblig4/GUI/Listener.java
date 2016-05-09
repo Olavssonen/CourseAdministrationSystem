@@ -3,7 +3,10 @@ package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+
+import no.uib.info233.v2016.wic003.kba006.oblig4.data.Part;
 
 /**
  * Listener class 
@@ -29,9 +32,15 @@ public class Listener implements ActionListener {
 			partGradeItemPushed();
 		else if (e.getSource() == gui.getTotalGradeItem())
 			totalGradeItemPushed();
-		else if (e.getSource() == gui.getCourseButton());
+		else if (e.getSource() == gui.getCourseButton())
 		    courseButtonPushed();
+	    else if (e.getSource() == gui.getGradeBox())
+		    comboBoxPushed();
+	    else if (e.getSource() == gui.getAddButton())
+	    	addButtonPushed();
 	}
+
+	
 
 	public void studentItemPushed() {
 		JOptionPane.showInputDialog(null, "Search for students by name", "Search", JOptionPane.PLAIN_MESSAGE);
@@ -48,6 +57,19 @@ public class Listener implements ActionListener {
 	}
 	public void courseButtonPushed() {
 		gui.initMainGUI();
+	}
+	public void comboBoxPushed() {
+		JComboBox grades = new JComboBox(gui.getGradeStrings());
+		grades.setSelectedIndex(4);
+		grades.addActionListener(this);
+	}
+	private void addButtonPushed() {
+		Part part = new Part(1, gui.getPartField().getText(), (int) gui.getGradeBox().getSelectedItem());
+		System.out.println("Add button pushed");
+		System.out.println(gui.getPartField().getText());
+		System.out.println(gui.getGradeStrings().length);
+		System.out.println();
+		
 	}
 
 }

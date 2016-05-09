@@ -49,8 +49,10 @@ private JTextField nameField;
 private JLabel nameLabel;
 private JLabel partLabel;
 private String[] gradeStrings = { "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70", "75", "80" };
-private Component partField;
-private JComboBox gradeBox; 
+private JTextField partField;
+private JComboBox gradeBox;
+private JButton addButton;
+private JLabel boxLabel; 
 //String columnNames[] = {"Column1", "Column2", "Column3", "Column4", "Column5"};
 //Object[][] values = {
 //	    {},
@@ -72,7 +74,7 @@ public GUI(){
  */
 private void initCourseSetUp() {
    courseFrame = new JFrame("Set up course");
-   courseFrame.setSize(750,  450);
+   courseFrame.setSize(450,  450);
    courseFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
    
    initCourseComponents();
@@ -80,7 +82,7 @@ private void initCourseSetUp() {
    courseFrame.setVisible(true);
    courseFrame.setLocationRelativeTo(null);
    
-   listener = new Listener(this);
+  
 
    
   
@@ -133,12 +135,24 @@ private void initCourseComponents() {
 	partField.setBounds(10, 120, 150, 25);
 	coursePanel.add(partField);
 	
+	boxLabel = new JLabel("Grade weight:");
+	boxLabel.setBounds(10, 150, 90, 25);
+	coursePanel.add(boxLabel);
+	
 	gradeBox = new JComboBox(gradeStrings);
 	gradeBox.setSelectedIndex(0);
-	gradeBox.addActionListener(listener);
+	gradeBox.setBounds(90, 150, 50, 25);
+	coursePanel.add(gradeBox);
+	
+	addButton = new JButton("Add course part");
+	addButton.setBounds(150, 150, 130, 25);
+	coursePanel.add(addButton);
 	
 	courseFrame.add(coursePanel);
+	listener = new Listener(this);
 	courseButton.addActionListener(listener);
+	addButton.addActionListener(listener);
+//	gradeBox.addActionListener(listener);
 	
 	
 }
@@ -237,4 +251,18 @@ public JMenuItem getTotalGradeItem() {
 public JButton getCourseButton() {
 	return courseButton;
 }
+public JComboBox getGradeBox() {
+	return gradeBox;
 }
+public String[] getGradeStrings() {
+	return gradeStrings;
+}
+
+public JButton getAddButton() {
+	return addButton;
+}
+public JTextField getPartField() {
+	return partField;
+}
+}
+
