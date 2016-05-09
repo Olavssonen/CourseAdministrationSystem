@@ -75,16 +75,16 @@ public class Data {
 		init();
 		
 		
-		ArrayList<Student> first = new ArrayList<Student>();
-		ArrayList<Student> second = new ArrayList<Student>();
-		
-		first.add(students.get(0));
-		first.add(students.get(1));
-		second.add(students.get(2));
-		second.add(students.get(3));
-		
-		addGroup(2, 1, first);
-		addGroup(2, 2, second);
+//		ArrayList<Student> first = new ArrayList<Student>();
+//		ArrayList<Student> second = new ArrayList<Student>();
+//		
+//		first.add(students.get(0));
+//		first.add(students.get(1));
+//		second.add(students.get(2));
+//		second.add(students.get(3));
+//		
+//		addGroup(2, 1, first);
+//		addGroup(2, 2, second);
 
 
 	}
