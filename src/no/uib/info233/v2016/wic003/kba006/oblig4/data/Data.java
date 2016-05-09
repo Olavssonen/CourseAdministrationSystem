@@ -12,9 +12,80 @@ public class Data {
 	ArrayList<Part> parts;
 	SQLCommunicator com = new SQLCommunicator();
 
+	
+	/**
+	 * Adds a new part to the course. This will only be used when the program is first run
+	 * @param id
+	 * @param name
+	 * @param weigth
+	 */
+	public void newPart(int id, String name, int weigth){
+	
+		parts.add(new Part(id, name, weigth));
+		com.addPart(id, name, weigth);
+		
+	}
+	
+	/**
+	 * Check how much weight is available. Returns the value as an int
+	 * @return
+	 */
+	public int checkWeigthParts(){
+		int available = 100;
+		
+		
+		for (int i = 0; i < parts.size(); i++) {
+			available = available - parts.get(i).getVekt();
+		}
+		
+		
+		return available;
+		
+		
+	}
+	
+	/**
+	 * Adds a student to the system. Adds it both to the Students list and in the SQL Database
+	 * @param id
+	 * @param fName
+	 * @param lName
+	 */
+	public void addStudent(int id, String fName, String lName){
+		
+		students.add(new Student(0, fName, lName));
+		com.addStudent(id, fName, lName);
+		
+	}
+	
+	/**
+	 * Adds a group to the system. Adds it both to the list in the class Part and in the SQL Database
+	 * @param partId
+	 * @param groupId
+	 * @param members
+	 */
+	public void addGroup(int partId, int groupId,  ArrayList<Student> members){
+
+		parts.get(partId).addGroup(groupId, members);
+		com.addGroup(groupId, partId, members);
+		
+	}
+	
 	public Data() {
 
 		init();
+		
+		
+		ArrayList<Student> first = new ArrayList<Student>();
+		ArrayList<Student> second = new ArrayList<Student>();
+		
+		first.add(students.get(0));
+		first.add(students.get(1));
+		second.add(students.get(2));
+		second.add(students.get(3));
+		
+		addGroup(2, 1, first);
+		addGroup(2, 2, second);
+
 
 	}
 
@@ -46,9 +117,6 @@ public class Data {
 			e.printStackTrace();
 		}
 
-		for (int i = 0; i < parts.size(); i++) {
-			System.out.println("Id: " + parts.get(i).getId());
-		}
 	}
 
 	/**
@@ -63,7 +131,7 @@ public class Data {
 		for (int i = 0; i < ids.size(); i++) {
 
 			group.addMember(students.get(i));
-			System.out.println("yo:" + group.getMembers().get(i).getfName());
+
 		}
 
 	}

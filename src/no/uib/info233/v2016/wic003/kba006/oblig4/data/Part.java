@@ -7,7 +7,7 @@ public class Part {
 	private int id;
 	private String name;
 	private int weigth;
-	private ArrayList<Group> groups;
+	private ArrayList<Group> groups = new ArrayList<Group>();
 
 	
 	public int getId() {
@@ -22,8 +22,10 @@ public class Part {
 		return name;
 	}
 	
-	public void addGroup(int group_id){
-		groups.add(new Group(group_id));
+	
+	
+	public void addGroup(int group_id, ArrayList<Student> members){
+		groups.add(new Group(group_id, members));
 	}
 
 	public Part(int id, String name, int weigth) {

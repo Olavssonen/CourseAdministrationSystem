@@ -18,7 +18,7 @@ public class SQLCommunicator {
 
 	Connection conn = null;
 	Statement statement;
-
+	
 	/**
 	 * A constructor that initialize connection with the database
 	 */
@@ -119,6 +119,52 @@ public class SQLCommunicator {
 			e.printStackTrace();
 		}
 	}
+	
+	public void addGroup(int groupId, int partId, ArrayList<Student> members){
+		
+		try {
+
+			String sql = "INSERT INTO Groups VALUES (" + groupId + ", " + partId + " ," + null + ")";
+			statement.executeUpdate(sql);
+			addMembersToGroup(groupId, partId, members);
+			
+		} catch (SQLException e) {
+
+			// duplicate primary key (error code 1062)
+			if (e.getErrorCode() == 1062) {
+				System.out.println("This group already exist!");
+			}
+			e.printStackTrace();
+		}
+		
+		
+		
+	}
+	
+	public void addMembersToGroup(int groupId,int partId,  ArrayList<Student> members){
+		
+		try {
+
+			for (int i = 0; i < members.size(); i++) {
+				
+				String sql = "INSERT INTO GroupMembers VALUES (" + groupId + ", " + partId + " , " +  members.get(i).getStudent_number() + ")";
+				statement.executeUpdate(sql);
+			}
+			
+	
+			
+		} catch (SQLException e) {
+
+			// duplicate primary key (error code 1062)
+			if (e.getErrorCode() == 1062) {
+				System.out.println("One of the student is already present in this group!");
+			}
+			e.printStackTrace();
+		}
+		
+		
+		
+	}
 
 	/**
 	 * Adds a part to the DB. Checks if the part already exist
@@ -160,7 +206,6 @@ public class SQLCommunicator {
 			String fNavn = result.getString(2);
 			String lNavn = result.getString(3);
 			int karakter = result.getInt(4);
-			System.out.println("Student id: " + id + " Navn: " + fNavn + " " + lNavn + " Karakter: " + karakter);
 			allStudents.add(new Student(id, fNavn, lNavn));
 		}
 		return allStudents;
@@ -224,9 +269,8 @@ public class SQLCommunicator {
 		ResultSet result = statement.executeQuery(query);
 
 		while (result.next()) {
+			
 			int member_id = result.getInt(2);
-
-			System.out.println("Dude:" + member_id);
 			groupMembers.add(member_id);
 
 		}
@@ -253,11 +297,8 @@ public class SQLCommunicator {
 
 		while (result.next()) {
 			int group_id = result.getInt(1);
-			System.out.println(group_id);
 			int part_id = result.getInt(2);
-			System.out.println(parts.get(part_id).getName());
 			allGroups.add(new Group(part_id));
-			System.out.println("hei" + allGroups.get(0));
 
 		}
 		return allGroups;
