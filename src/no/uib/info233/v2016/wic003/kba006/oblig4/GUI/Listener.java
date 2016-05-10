@@ -95,16 +95,13 @@ public class Listener implements ActionListener {
 	 * If the add button is pushed, create the course part and add it to the course.
 	 */
 	private void addButtonPushed() {
-	    System.out.println(data.getPartsSize());
-		System.out.println("Add button pushed");
-		System.out.println(gui.getNameField().getText());
-		System.out.println(gui.getPartField().getText());
-		System.out.println(gui.getGradeBox().getSelectedItem());
+	    
 		
-		
-
-		
-		
+	    if(data.checkWeigthParts() < (int) gui.getGradeBox().getSelectedItem()){
+	    	   JOptionPane.showMessageDialog(null, "Grade weight too big", "Error", JOptionPane.ERROR_MESSAGE);
+	    }
+	    else
+	    	data.newPart(data.getPartsSize()+1, gui.getPartField().getText(), (int) gui.getGradeBox().getSelectedItem());
+	    	
 	}
-
 }
