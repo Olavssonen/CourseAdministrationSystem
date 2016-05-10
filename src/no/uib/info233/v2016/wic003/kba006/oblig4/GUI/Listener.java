@@ -6,7 +6,8 @@ import java.awt.event.ActionListener;
 import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
 
-import no.uib.info233.v2016.wic003.kba006.oblig4.data.Part;
+import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
+
 
 /**
  * Listener class 
@@ -17,9 +18,11 @@ import no.uib.info233.v2016.wic003.kba006.oblig4.data.Part;
 public class Listener implements ActionListener {
 
 	private GUI gui;
+	private Data data;
 
-	public Listener(GUI gui) {
+	public Listener(GUI gui, Data data) {
 		this.gui = gui;
+		this.data = data;
 	}
 
 	@Override
@@ -91,9 +94,7 @@ public class Listener implements ActionListener {
 	 * If the add button is pushed, create the course part and add it to the course.
 	 */
 	private void addButtonPushed() {
-		int totalgradeweight = 100;
-		Part part = new Part(1, gui.getPartField().getText(), (int) gui.getGradeBox().getSelectedItem());
-		totalgradeweight -= (int) gui.getGradeBox().getSelectedItem();
+	    System.out.println(data.getPartsSize());
 		System.out.println("Add button pushed");
 		System.out.println(gui.getNameField().getText());
 		System.out.println(gui.getPartField().getText());

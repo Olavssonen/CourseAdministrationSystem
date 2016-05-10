@@ -188,5 +188,8 @@ public class Data {
 		}
 
 	}
+	public String getPartsSize() {
+		return "hei";
+	}
 
 }

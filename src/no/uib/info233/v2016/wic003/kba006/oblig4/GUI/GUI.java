@@ -20,6 +20,8 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.table.DefaultTableModel;
+
+import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 /**
  * GUI Class. The main GUI for the application
  * @author wic003, kba006
@@ -53,7 +55,8 @@ private Integer[] gradeInts = { 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 
 private JTextField partField;
 private JComboBox gradeBox;
 private JButton addButton;
-private JLabel boxLabel; 
+private JLabel boxLabel;
+private Data data; 
 //String columnNames[] = {"Column1", "Column2", "Column3", "Column4", "Column5"};
 //Object[][] values = {
 //	    {},
@@ -65,7 +68,8 @@ private JLabel boxLabel;
 /**
  * Constructor for the GUI class
  */
-public GUI(){
+public GUI(Data data){
+	this.data = data;
 	initCourseSetUp();
 }
 
@@ -150,7 +154,7 @@ private void initCourseComponents() {
 	coursePanel.add(addButton);
 	
 	courseFrame.add(coursePanel);
-	listener = new Listener(this);
+	listener = new Listener(this, data);
 	courseButton.addActionListener(listener);
 	addButton.addActionListener(listener);
 //	gradeBox.addActionListener(listener);
