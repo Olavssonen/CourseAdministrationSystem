@@ -5,6 +5,7 @@ import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -48,7 +49,7 @@ private JPanel coursePanel;
 private JTextField nameField;
 private JLabel nameLabel;
 private JLabel partLabel;
-private String[] gradeStrings = { "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70", "75", "80" };
+private Integer[] gradeInts = { 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80 };
 private JTextField partField;
 private JComboBox gradeBox;
 private JButton addButton;
@@ -139,7 +140,7 @@ private void initCourseComponents() {
 	boxLabel.setBounds(10, 150, 90, 25);
 	coursePanel.add(boxLabel);
 	
-	gradeBox = new JComboBox(gradeStrings);
+	gradeBox = new JComboBox(gradeInts);
 	gradeBox.setSelectedIndex(0);
 	gradeBox.setBounds(90, 150, 50, 25);
 	coursePanel.add(gradeBox);
@@ -247,22 +248,53 @@ public JMenuItem getPartGradeItem() {
 public JMenuItem getTotalGradeItem() {
 	return totalGradeItem;
 }
-
+/**
+ * getCourseButton
+ * Getter for the button courseButton
+ * @return courseButton. The button "courseButton"
+ */
 public JButton getCourseButton() {
 	return courseButton;
 }
+/**
+ * getGradeBox
+ * Getter for the JComboBox gradebox
+ * @return gradeBox. The combobox "gradebox"
+ */
 public JComboBox getGradeBox() {
 	return gradeBox;
 }
-public String[] getGradeStrings() {
-	return gradeStrings;
+/**
+ * getGradeInts
+ * Getter for the Integer array gradeInts
+ * @return gradeInts. The array "gradeInts"
+ */
+public Integer[] getGradeInts() {
+	return gradeInts;
 }
-
+/**
+ * getAddButton
+ * Getter for the button addButton
+ * @return addButton. The button "addbutton"
+ */
 public JButton getAddButton() {
 	return addButton;
 }
+/**
+ * getPartField
+ * Getter for the textfield partField
+ * @return partField. The textfield "partField"
+ */
 public JTextField getPartField() {
 	return partField;
+}
+/**
+ * getNameField
+ * Getter for the textfield nameField
+ * @return nameField. The textfield "nameField"
+ */
+public JTextField getNameField() {
+	return nameField;
 }
 }
 
