@@ -65,6 +65,36 @@ public class SQLCommunicator {
 	}
 
 	/**
+	 * Find and return the grade for a specific student in a specific part of the course. If there is no grade available in the DB it returns 0.
+	 * @param StudentId
+	 * @param partId
+	 * @return the grade or 0 if there is no grade
+	 */
+	public int getStudentPartGrade(int StudentId, int partId){
+		int grade = 0;
+		
+		
+		try {
+			Statement statement = conn.createStatement();
+			String query = "SELECT Grade FROM GRADE WHERE Student_id = " + StudentId + " AND `Part_id` =" + partId;
+			
+			ResultSet result = statement.executeQuery(query);
+			
+			if(!result.next()){
+				return 0;}
+		
+			grade = result.getInt(1);
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		return grade;
+		
+	}
+	
+	/**
 	 * Returns a list of all the Students currently in the Database.
 	 * 
 	 * @return list of students
@@ -120,6 +150,12 @@ public class SQLCommunicator {
 		}
 	}
 	
+	/**
+	 * Adds a group to the DB. Check if the group already exist
+	 * @param groupId
+	 * @param partId
+	 * @param members
+	 */
 	public void addGroup(int groupId, int partId, ArrayList<Student> members){
 		
 		try {
@@ -141,6 +177,12 @@ public class SQLCommunicator {
 		
 	}
 	
+	/**
+	 * Adds members to a group. Check if any of the student already is present. 
+	 * @param groupId
+	 * @param partId
+	 * @param members
+	 */
 	public void addMembersToGroup(int groupId,int partId,  ArrayList<Student> members){
 		
 		try {
@@ -220,7 +262,7 @@ public class SQLCommunicator {
 	 */
 	public void setGrade(int student_id, int part_id, int grade) throws SQLException {
 
-		String query = "INSERT INTO Grade VALUES (" + student_id + " , " + part_id + " , " + grade + ")";
+		String query = "INSERT INTO GRADE VALUES (" + student_id + " , " + part_id + " , " + grade + ")";
 
 		// String query = "UPDATE Student SET Grade = " + grade + " WHERE
 		// Student_id = " + student_id;

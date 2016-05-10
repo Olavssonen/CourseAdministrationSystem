@@ -10,82 +10,99 @@ public class Data {
 	ArrayList<Group> groups = new ArrayList<Group>();
 	ArrayList<Student> students;
 	ArrayList<Part> parts;
-	SQLCommunicator com = new SQLCommunicator();
+	SQLCommunicator com;
 
-	
+	public Data(SQLCommunicator com) {
+
+		this.com = com;
+		init();
+		createTableList();
+
+	}
+
 	/**
-	 * Adds a new part to the course. This will only be used when the program is first run
+	 * Adds a new part to the course. This will only be used when the program is
+	 * first run
+	 * 
 	 * @param id
 	 * @param name
 	 * @param weigth
 	 */
-	public void newPart(int id, String name, int weigth){
-	
+	public void newPart(int id, String name, int weigth) {
+
 		parts.add(new Part(id, name, weigth));
 		com.addPart(id, name, weigth);
-		
+
 	}
-	
+
 	/**
 	 * Check how much weight is available. Returns the value as an int
+	 * 
 	 * @return
 	 */
-	public int checkWeigthParts(){
+	public int checkWeigthParts() {
 		int available = 100;
-		
-		
+
 		for (int i = 0; i < parts.size(); i++) {
 			available = available - parts.get(i).getVekt();
 		}
-		
-		
+
 		return available;
-		
-		
+
 	}
-	
+
 	/**
-	 * Adds a student to the system. Adds it both to the Students list and in the SQL Database
+	 * Creates a table with all their part grades. The table will be placed in a
+	 * JTable in the GUI
+	 * 
+	 * @return the table with data
+	 */
+	public Object[][] createTableList() {
+
+		Object[][] data = new Object[students.size()][parts.size() + 1];
+
+		for (int i = 0; i < students.size(); i++) {
+
+			data[i][0] = students.get(i).getfName();
+
+			for (int j = 0; j < parts.size(); j++) {
+
+				data[i][j + 1] = com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId());
+
+			}
+		}
+
+		return data;
+
+	}
+
+	/**
+	 * Adds a student to the system. Adds it both to the Students list and in
+	 * the SQL Database
+	 * 
 	 * @param id
 	 * @param fName
 	 * @param lName
 	 */
-	public void addStudent(int id, String fName, String lName){
-		
+	public void addStudent(int id, String fName, String lName) {
+
 		students.add(new Student(0, fName, lName));
 		com.addStudent(id, fName, lName);
-		
+
 	}
-	
+
 	/**
-	 * Adds a group to the system. Adds it both to the list in the class Part and in the SQL Database
+	 * Adds a group to the system. Adds it both to the list in the class Part
+	 * and in the SQL Database
+	 * 
 	 * @param partId
 	 * @param groupId
 	 * @param members
 	 */
-	public void addGroup(int partId, int groupId,  ArrayList<Student> members){
+	public void addGroup(int partId, int groupId, ArrayList<Student> members) {
 
 		parts.get(partId).addGroup(groupId, members);
 		com.addGroup(groupId, partId, members);
-		
-	}
-	
-	public Data() {
-
-		init();
-		
-		
-//		ArrayList<Student> first = new ArrayList<Student>();
-//		ArrayList<Student> second = new ArrayList<Student>();
-//		
-//		first.add(students.get(0));
-//		first.add(students.get(1));
-//		second.add(students.get(2));
-//		second.add(students.get(3));
-//		
-//		addGroup(2, 1, first);
-//		addGroup(2, 2, second);
-
 
 	}
 

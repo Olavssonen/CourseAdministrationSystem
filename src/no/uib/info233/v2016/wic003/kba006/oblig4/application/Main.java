@@ -22,7 +22,7 @@ public class Main {
 			e.printStackTrace();
 		}
 
-		Data data = new Data();
+		Data data = new Data(com);
 
 	}
 

@@ -6,9 +6,9 @@ import no.uib.info233.v2016.wic003.kba006.oblig4.SQL.SQLCommunicator;
 
 public class Grading {
 
-	SQLCommunicator com = new SQLCommunicator();
 	
-	public void gradeGroup(Group group, int part_id, int grade){
+
+	public void gradeGroup(Group group, int part_id, int grade, SQLCommunicator com){
 		
 		for (int i = 0; i < group.getMembers().size(); i++) {
 			
@@ -19,7 +19,5 @@ public class Grading {
 				e.printStackTrace();
 			}
 		}
-		
-
 	}
 }
