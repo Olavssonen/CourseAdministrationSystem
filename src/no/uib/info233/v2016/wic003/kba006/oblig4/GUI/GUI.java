@@ -57,7 +57,8 @@ private JComboBox gradeBox;
 private JButton addButton;
 
 private JLabel boxLabel; 
-private Data data; 
+private Data data;
+private JLabel weightLabel; 
 
 //String columnNames[] = {"Column1", "Column2", "Column3", "Column4", "Column5"};
 //Object[][] values = {
@@ -151,6 +152,10 @@ private void initCourseComponents() {
 	gradeBox.setSelectedIndex(0);
 	gradeBox.setBounds(90, 150, 50, 25);
 	coursePanel.add(gradeBox);
+	
+	weightLabel = new JLabel("Total gradeweight: "+data.checkWeigthParts());
+	weightLabel.setBounds(170, 120, 150, 25);
+	coursePanel.add(weightLabel);
 	
 	addButton = new JButton("Add course part");
 	addButton.setBounds(150, 150, 130, 25);

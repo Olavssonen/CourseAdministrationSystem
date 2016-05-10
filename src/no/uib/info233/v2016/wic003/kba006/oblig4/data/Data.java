@@ -46,7 +46,7 @@ public class Data {
 		for (int i = 0; i < parts.size(); i++) {
 			available = available - parts.get(i).getVekt();
 		}
-
+        System.out.println(available);
 		return available;
 
 	}
@@ -224,8 +224,8 @@ public class Data {
 		}
 
 	}
-	public String getPartsSize() {
-		return "hei";
+	public int getPartsSize() {
+		return parts.size();
 	}
 
 }

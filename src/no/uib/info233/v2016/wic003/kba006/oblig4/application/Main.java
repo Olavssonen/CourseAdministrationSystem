@@ -12,7 +12,6 @@ public class Main {
 		SQLCommunicator com = new SQLCommunicator();
 		Data data = new Data(com);
 		GUI gui = new GUI(data);
-
 		
 		try {
 
