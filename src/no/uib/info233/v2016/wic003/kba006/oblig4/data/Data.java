@@ -54,13 +54,16 @@ public class Data {
 	public String[] findColumnNames(){
 		//TODO
 		
-		String[] comlumnNames = new String[parts.size()];
+		String[] columnNames = new String[parts.size()+2];
+		
+		columnNames[0] = "Names";
+		columnNames[1] = "Student Number";
 		
 		for (int i = 0; i < parts.size(); i++) {
-			comlumnNames[i] = parts.get(i).getName();
+			columnNames[i+2] = parts.get(i).getName();
 		}
 		
-		return comlumnNames;
+		return columnNames;
 	}
 
 	/**
@@ -71,21 +74,42 @@ public class Data {
 	 */
 	public Object[][] createTableList() {
 
-		Object[][] data = new Object[students.size()][parts.size() + 1];
+		Object[][] data = new Object[students.size()][parts.size() +2];
 
 		for (int i = 0; i < students.size(); i++) {
 
 			data[i][0] = students.get(i).getfName();
+			data[i][1] = students.get(i).getStudent_number();
 
 			for (int j = 0; j < parts.size(); j++) {
 
-				data[i][j + 1] = com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId());
+				data[i][j+2] = com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId());
 
 			}
 		}
 
 		return data;
 
+	}
+	
+	public void gradeStudent(int student_id, int part_id,int grade){
+		
+//		if(students.get(student_id-1) == null){
+//		try {
+//			com.setGradeNew(student_id, part_id, grade);
+//		} catch (SQLException e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		}
+//		}
+
+			try {
+				com.setGrade(student_id, part_id, grade);
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		
 	}
 
 	/**

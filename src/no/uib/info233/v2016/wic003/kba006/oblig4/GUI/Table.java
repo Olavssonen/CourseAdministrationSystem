@@ -7,11 +7,14 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.WindowConstants;
+import javax.swing.event.TableModelEvent;
+import javax.swing.event.TableModelListener;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 
-public class Table {
+public class Table implements TableModelListener{
 	
 	private JScrollPane tableScrollPane;
 	private JPanel tablePanel;
@@ -26,7 +29,9 @@ public class Table {
 		
 		this.mainFrame = mainFrame; 
 		this.data = data;
+		
 		initTable();
+		table.getModel().addTableModelListener(this);
 	}
 	
 
@@ -34,9 +39,7 @@ public class Table {
 	public void initTable(){
 		
 		createTable(data.createTableList());
-		table.setModel(new DefaultTableModel(data.createTableList(), data.findColumnNames()));
-		tableScrollPane.setViewportView(table);
-		mainFrame.getContentPane().add(tableScrollPane, BorderLayout.CENTER);
+
 	}
 	
 
@@ -54,11 +57,51 @@ public class Table {
 		tableScrollPane = new JScrollPane();
 
 		mainFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-		table.setModel(new javax.swing.table.DefaultTableModel(values, data.findColumnNames()));
+		table.setModel(new DefaultTableModel(values, data.findColumnNames()){
+			
+
+			    @Override
+			    public boolean isCellEditable(int row, int column) {
+			       //all cells false
+			    	if(column == 0 || column == 1){
+			    		return false;
+			    	}
+			       return true;
+			    }
+			
+			
+		});
 
 		tableScrollPane.setViewportView(table);
 
 		mainFrame.getContentPane().add(tableScrollPane, BorderLayout.CENTER);
 	}
+	
+	
+
+
+
+		@Override
+		public void tableChanged(TableModelEvent e) {
+			
+			// TODO Auto-generated method stub
+	        int row = e.getFirstRow();
+	        int column = e.getColumn();
+	        TableModel model = (TableModel)e.getSource();
+	        String columnName = model.getColumnName(column);	        	        	      
+	        Object input = model.getValueAt(row, column);
+	        Object student_number = model.getValueAt(row, 1);
+	        int i = (int) student_number;
+	        
+	     
+	        
+	        int yo = Integer.parseInt((String) input);
+	        
+	        
+	        data.gradeStudent(i, column-1, 6);
+	        
+		}
+	    
+	
 	
 }

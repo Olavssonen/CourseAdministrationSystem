@@ -260,7 +260,7 @@ public class SQLCommunicator {
 	 * @param grade
 	 * @throws SQLException
 	 */
-	public void setGrade(int student_id, int part_id, int grade) throws SQLException {
+	public void setGradeNew(int student_id, int part_id, int grade) throws SQLException {
 
 		String query = "INSERT INTO GRADE VALUES (" + student_id + " , " + part_id + " , " + grade + ")";
 
@@ -270,6 +270,23 @@ public class SQLCommunicator {
 		statement.executeUpdate(query);
 
 	}
+	
+	public void setGrade(int student_id, int part_id, int grade) throws SQLException {
+
+		
+//		UPDATE table_name
+//	    SET column1=value1,column2=value2,...
+//	    WHERE some_column=some_value;
+		
+		String query = "UPDATE GRADE SET Grade = "  + grade +  " WHERE Student_id = " + student_id + " AND Part_id = " +  part_id; 
+
+		// String query = "UPDATE Student SET Grade = " + grade + " WHERE
+		// Student_id = " + student_id;
+
+		statement.executeUpdate(query);
+
+	}
+
 
 	/**
 	 * Retrieves all the parts from the DB and transfers it to an ArrayList

@@ -22,8 +22,6 @@ public class Part {
 		return name;
 	}
 	
-	
-	
 	public void addGroup(int group_id, ArrayList<Student> members){
 		groups.add(new Group(group_id, members));
 	}
