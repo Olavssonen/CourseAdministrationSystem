@@ -34,41 +34,74 @@ public class Listener implements ActionListener {
 			totalGradeItemPushed();
 		else if (e.getSource() == gui.getCourseButton())
 		    courseButtonPushed();
-	    else if (e.getSource() == gui.getGradeBox())
-		    comboBoxPushed();
+//	    else if (e.getSource() == gui.getGradeBox())
+//		    comboBoxPushed();
 	    else if (e.getSource() == gui.getAddButton())
 	    	addButtonPushed();
 	}
 
-	
-
+	/**
+	 * studentItemPushed method
+	 * If the studentItem is pushed, create a popup window
+	 */
 	public void studentItemPushed() {
 		JOptionPane.showInputDialog(null, "Search for students by name", "Search", JOptionPane.PLAIN_MESSAGE);
 
 	}
+	/**
+	 * nameItemPushed method
+	 * If the nameItem is pushed, sort by student name
+	 */
 	public void nameItemPushed() {
 		System.out.println("Name item pushed");
 	}
+	/**
+	 * partGradeItemPushed method
+	 * If the partGradeItem is pushed, sort by part grade
+	 */
 	public void partGradeItemPushed() {
 		System.out.println("Part grade item pushed");
 	}
+	/**
+	 * totalGradeItemPushed method
+	 * If the totalGradeItem is pushed, sort by total grade
+	 */
 	public void totalGradeItemPushed() {
 		System.out.println("Total grade item pushed");
 	}
+	/**
+	 * courseButtonPushed method
+	 * If the courseButtonis pushed, initiate the mainframe in the GUI
+	 */
 	public void courseButtonPushed() {
 		gui.initMainGUI();
+		System.out.println("Course created. Course Name: "+gui.getNameField().getText());
 	}
-	public void comboBoxPushed() {
-		JComboBox grades = new JComboBox(gui.getGradeStrings());
-		grades.setSelectedIndex(4);
-		grades.addActionListener(this);
-	}
+	/**
+	 * comboBoxPushed method
+	 * If the combobox is
+	 */
+//	public void comboBoxPushed() {
+//		JComboBox grades = new JComboBox(gui.getGradeInts());
+//		grades.setSelectedIndex(4);
+//		grades.addActionListener(this);
+//	}
+	/**
+	 * addButtonPushed method
+	 * If the add button is pushed, create the course part and add it to the course.
+	 */
 	private void addButtonPushed() {
+		int totalgradeweight = 100;
 		Part part = new Part(1, gui.getPartField().getText(), (int) gui.getGradeBox().getSelectedItem());
+		totalgradeweight -= (int) gui.getGradeBox().getSelectedItem();
 		System.out.println("Add button pushed");
+		System.out.println(gui.getNameField().getText());
 		System.out.println(gui.getPartField().getText());
-		System.out.println(gui.getGradeStrings().length);
-		System.out.println();
+		System.out.println(gui.getGradeBox().getSelectedItem());
+		
+		
+
+		
 		
 	}
 
