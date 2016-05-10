@@ -50,6 +50,18 @@ public class Data {
 		return available;
 
 	}
+	
+	public String[] findColumnNames(){
+		//TODO
+		
+		String[] comlumnNames = new String[parts.size()];
+		
+		for (int i = 0; i < parts.size(); i++) {
+			comlumnNames[i] = parts.get(i).getName();
+		}
+		
+		return comlumnNames;
+	}
 
 	/**
 	 * Creates a table with all their part grades. The table will be placed in a

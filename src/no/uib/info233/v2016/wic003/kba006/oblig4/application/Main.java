@@ -9,9 +9,11 @@ public class Main {
 
 	public static void main(String[] args) {
 
-		GUI gui = new GUI();
-
 		SQLCommunicator com = new SQLCommunicator();
+		Data data = new Data(com);
+		GUI gui = new GUI(data);
+
+		
 		try {
 
 			com.writeAllStudents();
@@ -22,7 +24,7 @@ public class Main {
 			e.printStackTrace();
 		}
 
-		Data data = new Data(com);
+		
 
 	}
 

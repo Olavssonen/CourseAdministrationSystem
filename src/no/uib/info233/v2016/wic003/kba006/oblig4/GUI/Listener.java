@@ -75,6 +75,7 @@ public class Listener implements ActionListener {
 	 */
 	public void courseButtonPushed() {
 		gui.initMainGUI();
+		
 		System.out.println("Course created. Course Name: "+gui.getNameField().getText());
 	}
 	/**
