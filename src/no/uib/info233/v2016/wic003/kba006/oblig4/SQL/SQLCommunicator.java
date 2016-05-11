@@ -161,7 +161,7 @@ public class SQLCommunicator {
 		
 		try {
 
-			String sql = "INSERT INTO Groups VALUES (" + groupId + ", " + partId + " ," + null + ")";
+			String sql = "INSERT INTO Groups VALUES (" + groupId + ", " + partId+1 + " ," + null + ")";
 			statement.executeUpdate(sql);
 			addMembersToGroup(groupId, partId, members);
 			
@@ -209,7 +209,7 @@ public class SQLCommunicator {
 
 			for (int i = 0; i < members.size(); i++) {
 				
-				String sql = "INSERT INTO GroupMembers VALUES (" + groupId + ", " + partId + " , " +  members.get(i).getStudent_number() + ")";
+				String sql = "INSERT INTO GroupMembers VALUES (" + groupId + ", " + partId+1 + " , " +  members.get(i).getStudent_number() + ")";
 				statement.executeUpdate(sql);
 			}
 			
@@ -361,6 +361,52 @@ public class SQLCommunicator {
 
 	}
 
+	public ArrayList<Integer> findGroupParts() throws SQLException{
+		ArrayList<Integer> groupParts = new ArrayList<Integer>();
+		
+		String query = "SELECT * FROM `Parts` WHERE `Group` = " + 1;
+
+		ResultSet result = statement.executeQuery(query);
+
+		ArrayList<Group> allGroups = new ArrayList<Group>();
+
+		while (result.next()) {
+			Integer part_id = result.getInt(1);
+			System.out.println("Test: " + part_id);
+			groupParts.add(part_id);
+		}
+		return groupParts;
+		
+	}
+	
+	/**
+	 * Retrieves all the groups from the database and transfers it to an
+	 * ArrayList
+	 * 
+	 * @param parts
+	 * @return all groups in the database
+	 * @throws SQLException
+	 */
+	public ArrayList<Group> getGropsFromDB(int part_id) throws SQLException {
+
+		
+		
+		String query = "SELECT * FROM Groups WHERE Part_id = " + part_id + "";
+
+		ResultSet result = statement.executeQuery(query);
+
+		ArrayList<Group> allGroups = new ArrayList<Group>();
+
+		while (result.next()) {
+			int group_id = result.getInt(1);
+			allGroups.add(new Group(group_id));
+
+		}
+		return allGroups;
+	}
+
+	
+	
 	/**
 	 * Retrieves all the groups from the database and transfers it to an
 	 * ArrayList

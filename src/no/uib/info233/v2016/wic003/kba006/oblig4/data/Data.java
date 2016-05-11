@@ -17,8 +17,13 @@ public class Data {
 		this.com = com;
 		
 		init();
+		addStudent("Tor", "Bauge");
+		addStudent("Krister", "Bauge");
+		addStudent("Frank", "Bauge");
+		addStudent("Kurt", "Bauge");
+//		addGroup(0, 1, students);
 		createTableList();
-		
+//		addGroupsToPart();
 //		System.out.println(parts.get(1).getGroups().get(1).getGroupId());
 
 	}
@@ -223,6 +228,32 @@ public class Data {
 		}
 
 	}
+	
+	public void addGroupsToPart(){
+		
+		try {
+			ArrayList<Integer> groupPartsId = com.findGroupParts();
+			
+			System.out.println(groupPartsId.size());
+			for (int i = 0; i < groupPartsId.size(); i++) {
+				
+				System.out.println("Hei: " + i + parts.get(groupPartsId.get(i)).getId());
+			}
+			
+		} catch (SQLException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		
+		
+			
+
+	
+		
+		
+//		parts.get(part_id).addGroup(group_id, members);
+		
+	}
 
 	/**
 	 * Saves all the parts from the DB to an ArrayList<Group>
@@ -245,6 +276,8 @@ public class Data {
 			addMembersToGroup(groups.get(i), com.getGroupMembers(i + 1));
 
 		}
+		
+		
 
 	}
 
