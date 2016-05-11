@@ -153,8 +153,8 @@ private void initCourseComponents() {
 	gradeBox.setBounds(90, 150, 50, 25);
 	coursePanel.add(gradeBox);
 	
-	weightLabel = new JLabel("Total gradeweight: "+data.checkWeigthParts());
-	weightLabel.setBounds(170, 120, 150, 25);
+	weightLabel = new JLabel("Gradeweight remaining: "+data.checkWeigthParts());
+	weightLabel.setBounds(170, 120, 170, 25);
 	coursePanel.add(weightLabel);
 	
 	addButton = new JButton("Add course part");
