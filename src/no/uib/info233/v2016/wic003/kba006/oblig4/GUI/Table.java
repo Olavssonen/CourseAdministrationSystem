@@ -98,7 +98,7 @@ public class Table implements TableModelListener{
 	        int yo = Integer.parseInt((String) input);
 	        
 	        
-	        data.gradeStudent(i, column-1, 6);
+	        data.gradeStudent(i, column-1, yo);
 	        
 		}
 	    

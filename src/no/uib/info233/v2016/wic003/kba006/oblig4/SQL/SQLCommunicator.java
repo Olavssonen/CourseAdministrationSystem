@@ -177,6 +177,25 @@ public class SQLCommunicator {
 		
 	}
 	
+	public void addStudentToPart(int student_id, int part_id){
+		
+		try {
+
+			String sql = "INSERT INTO GRADE VALUES (" + student_id + ", " + part_id + " ," + 0 + ")";
+			statement.executeUpdate(sql);
+			
+		} catch (SQLException e) {
+
+			// duplicate primary key (error code 1062)
+			if (e.getErrorCode() == 1062) {
+				System.out.println("This student is already added!");
+			}
+			e.printStackTrace();
+		}
+		
+		
+	}
+	
 	/**
 	 * Adds members to a group. Check if any of the student already is present. 
 	 * @param groupId
@@ -282,7 +301,9 @@ public class SQLCommunicator {
 
 		// String query = "UPDATE Student SET Grade = " + grade + " WHERE
 		// Student_id = " + student_id;
-
+		System.out.println("Student:" +  student_id);
+		System.out.println("Part:" +  part_id);
+		System.out.println(grade);
 		statement.executeUpdate(query);
 
 	}

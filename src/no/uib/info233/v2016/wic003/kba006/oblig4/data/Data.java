@@ -15,7 +15,9 @@ public class Data {
 	public Data(SQLCommunicator com) {
 
 		this.com = com;
+		
 		init();
+		addStudent("Krsiter", "Baugess"); 
 		createTableList();
 
 	}
@@ -116,14 +118,20 @@ public class Data {
 	 * Adds a student to the system. Adds it both to the Students list and in
 	 * the SQL Database
 	 * 
-	 * @param id
 	 * @param fName
 	 * @param lName
 	 */
-	public void addStudent(int id, String fName, String lName) {
+	public void addStudent(String fName, String lName) {
 
-		students.add(new Student(0, fName, lName));
-		com.addStudent(id, fName, lName);
+		Student student = new Student(students.size()+1, fName, lName);
+		
+		students.add(student);
+		com.addStudent(students.size(), fName, lName);
+		
+		for (int i = 0; i < parts.size(); i++) {
+			com.addStudentToPart(students.size(), parts.get(i).getId());
+		}
+		
 
 	}
 
