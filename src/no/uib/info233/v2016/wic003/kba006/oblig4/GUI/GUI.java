@@ -169,7 +169,8 @@ private void initCourseComponents() {
 	gradeBox.setBounds(90, 150, 50, 25);
 	coursePanel.add(gradeBox);
 	
-	weightLabel = new JLabel("Gradeweight remaining: "+data.checkWeigthParts());
+	weightLabel = new JLabel();
+	weightLabel.setText("Gradeweight remaining: "+data.checkWeigthParts());
 	weightLabel.setBounds(170, 120, 170, 25);
 	coursePanel.add(weightLabel);
 	
@@ -333,6 +334,9 @@ public JTextField getNameField() {
 
 public JMenuItem getGroupsItem() {
 	return groupsItem;
+}
+public JLabel getWeightLabel() {
+	return weightLabel;
 }
 }
 

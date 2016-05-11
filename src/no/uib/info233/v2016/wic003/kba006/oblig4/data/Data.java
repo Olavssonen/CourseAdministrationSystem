@@ -47,7 +47,6 @@ public class Data {
 		for (int i = 0; i < parts.size(); i++) {
 			available = available - parts.get(i).getVekt();
 		}
-        System.out.println(available);
 		return available;
 
 	}
