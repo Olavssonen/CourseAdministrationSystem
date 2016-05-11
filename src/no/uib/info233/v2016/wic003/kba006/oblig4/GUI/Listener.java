@@ -41,6 +41,13 @@ public class Listener implements ActionListener {
 //		    comboBoxPushed();
 	    else if (e.getSource() == gui.getAddButton())
 	    	addButtonPushed();
+	    else if (e.getSource() == gui.getGroupsItem())
+	    	groupsItemPushed();
+	}
+
+	private void groupsItemPushed() {
+		
+		
 	}
 
 	/**

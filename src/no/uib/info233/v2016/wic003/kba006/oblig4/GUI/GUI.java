@@ -58,7 +58,9 @@ private JButton addButton;
 
 private JLabel boxLabel; 
 private Data data;
-private JLabel weightLabel; 
+private JLabel weightLabel;
+private JMenu groupsMenu;
+private JMenuItem groupsItem; 
 
 //String columnNames[] = {"Column1", "Column2", "Column3", "Column4", "Column5"};
 //Object[][] values = {
@@ -113,6 +115,7 @@ public void initMainGUI() {
 	nameItem.addActionListener(listener);
 	partGradeItem.addActionListener(listener);
 	totalGradeItem.addActionListener(listener);
+	groupsItem.addActionListener(listener);
 	Table table = new Table(mainFrame, data);
 	
 }
@@ -214,6 +217,12 @@ private void createMenu() {
 	totalGradeItem = new JMenuItem("Total grade");
 	sortMenu.add(totalGradeItem);
 	
+	groupsMenu = new JMenu("Groups");
+	menuBar.add(groupsMenu);
+	
+	groupsItem = new JMenuItem("Groups");
+	groupsMenu.add(groupsItem);
+	
 	mainFrame.setJMenuBar(menuBar);
 	
 }
@@ -307,6 +316,10 @@ public JTextField getPartField() {
  */
 public JTextField getNameField() {
 	return nameField;
+}
+
+public JMenuItem getGroupsItem() {
+	return groupsItem;
 }
 }
 

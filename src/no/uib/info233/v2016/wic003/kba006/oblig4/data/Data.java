@@ -17,7 +17,6 @@ public class Data {
 		this.com = com;
 		
 		init();
-		addStudent("Krsiter", "Baugess"); 
 		createTableList();
 
 	}
