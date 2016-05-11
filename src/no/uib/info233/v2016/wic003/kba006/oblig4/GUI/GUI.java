@@ -1,6 +1,7 @@
 package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -54,8 +55,10 @@ public class GUI {
 	private JLabel nameLabel;
 	private JLabel partLabel;
 	private Integer[] gradeInts = { 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80 };
+	private String[] groupboolean = { "Yes", "No" };
 	private JTextField partField;
 	private JComboBox gradeBox;
+	private JComboBox groupBox;
 	private JButton addButton;
 
 	private JLabel boxLabel;
@@ -65,6 +68,8 @@ public class GUI {
 	private JMenuItem groupsItem;
 
 	private Table table1;
+	private JLabel groupLabel;
+	private JLabel createdLabel;
 
 	// String columnNames[] = {"Column1", "Column2", "Column3", "Column4",
 	// "Column5"};
@@ -93,7 +98,7 @@ public class GUI {
 	 */
 	private void initCourseSetUp() {
 		courseFrame = new JFrame("Set up course");
-		courseFrame.setSize(450, 450);
+		courseFrame.setSize(650, 450);
 		courseFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
 		initCourseComponents();
@@ -142,7 +147,7 @@ public class GUI {
 		coursePanel.setLayout(null);
 
 		courseButton = new JButton("Create course");
-		courseButton.setBounds(10, 200, 150, 25);
+		courseButton.setBounds(10, 300, 150, 25);
 		coursePanel.add(courseButton);
 
 		nameLabel = new JLabel("Course name:");
@@ -169,15 +174,34 @@ public class GUI {
 		gradeBox.setSelectedIndex(0);
 		gradeBox.setBounds(90, 150, 50, 25);
 		coursePanel.add(gradeBox);
-
+		
+		groupBox = new JComboBox(groupboolean);
+		groupBox.setSelectedIndex(0);
+		groupBox.setBounds(190, 200, 50, 25);
+		coursePanel.add(groupBox);
+		
+		
 		weightLabel = new JLabel();
 		weightLabel.setText("Gradeweight remaining: " + data.checkWeigthParts());
 		weightLabel.setBounds(170, 120, 170, 25);
 		coursePanel.add(weightLabel);
-
+		
+		groupLabel = new JLabel("Group required for course part: ");
+		groupLabel.setBounds(10, 200, 200, 25);
+		coursePanel.add(groupLabel);
+		
 		addButton = new JButton("Add course part");
-		addButton.setBounds(150, 150, 130, 25);
+		addButton.setBounds(10, 250, 130, 25);
 		coursePanel.add(addButton);
+		
+		createdLabel = new JLabel("Created course parts");
+		createdLabel.setBounds(350, 125, 200,240);
+//		createdLabel.setBackground(Color.blue);
+//		createdLabel.setOpaque(true);
+		createdLabel.setText("Center-Center");
+	    createdLabel.setHorizontalTextPosition(JLabel.CENTER);
+	    createdLabel.setVerticalTextPosition(JLabel.CENTER);
+		coursePanel.add(createdLabel);
 
 		courseFrame.add(coursePanel);
 		listener = new Listener(this, data);
@@ -350,5 +374,8 @@ public class GUI {
 
 	public JLabel getWeightLabel() {
 		return weightLabel;
+	}
+	public JLabel getCreatedLabel() {
+		return createdLabel;
 	}
 }
