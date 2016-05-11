@@ -239,7 +239,7 @@ public class SQLCommunicator {
 
 		try {
 
-			String sql = "INSERT INTO Parts VALUES (" + id + ", '" + name + "', " + weigth + ")";
+			String sql = "INSERT INTO Parts VALUES (" + id + ", '" + name + "', " + weigth + " , " + 1 + ")";
 			statement.executeUpdate(sql);
 
 		} catch (SQLException e) {

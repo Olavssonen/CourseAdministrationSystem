@@ -70,6 +70,7 @@ public class GUI {
 	private Table table1;
 	private JLabel groupLabel;
 	private JLabel createdLabel;
+	private JLabel titleLabel;
 
 	// String columnNames[] = {"Column1", "Column2", "Column3", "Column4",
 	// "Column5"};
@@ -189,13 +190,14 @@ public class GUI {
 		addButton.setBounds(10, 250, 130, 25);
 		coursePanel.add(addButton);
 		
-		createdLabel = new JLabel("Created course parts");
+		titleLabel = new JLabel("Course parts created:");
+		titleLabel.setBounds(350, 90, 140, 25);
+		coursePanel.add(titleLabel);
+		
+		createdLabel = new JLabel();
 		createdLabel.setBounds(350, 125, 200,240);
 //		createdLabel.setBackground(Color.blue);
 //		createdLabel.setOpaque(true);
-		createdLabel.setText("Center-Center");
-	    createdLabel.setHorizontalTextPosition(JLabel.CENTER);
-	    createdLabel.setVerticalTextPosition(JLabel.CENTER);
 		coursePanel.add(createdLabel);
 
 		courseFrame.add(coursePanel);
