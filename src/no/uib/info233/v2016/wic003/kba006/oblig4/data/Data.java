@@ -93,6 +93,32 @@ public class Data {
 
 	}
 	
+	/**
+	 * Creates a table with all their part grades. The table will be placed in a
+	 * JTable in the GUI
+	 * 
+	 * @return the table with data
+	 */
+	public Object[][] createTableListGroup(Group group) {
+
+		Object[][] data = new Object[students.size()][parts.size() +2];
+
+		for (int i = 0; i < students.size(); i++) {
+
+			data[i][0] = students.get(i).getfName();
+			data[i][1] = students.get(i).getStudent_number();
+
+			for (int j = 0; j < parts.size(); j++) {
+
+				data[i][j+2] = com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId());
+
+			}
+		}
+
+		return data;
+
+	}
+	
 	public void gradeStudent(int student_id, int part_id,int grade){
 		
 //		if(students.get(student_id-1) == null){
@@ -235,4 +261,22 @@ public class Data {
 		return parts.size();
 	}
 
+	public void showGroups(){
+		
+	}
+	
+	public String[] findColumnNamesGroup(){
+		
+		
+		String[] columnNames = new String[parts.size()+1];
+		
+		columnNames[0] = "Group Number";
+
+		
+		for (int i = 0; i < parts.get(1).getGroups().size(); i++) {
+			columnNames[i+1] = "Group member " + i+1;
+		}
+		
+		return columnNames;
+	}
 }

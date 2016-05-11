@@ -62,6 +62,8 @@ private JLabel weightLabel;
 private JMenu groupsMenu;
 private JMenuItem groupsItem; 
 
+private Table table1;
+
 //String columnNames[] = {"Column1", "Column2", "Column3", "Column4", "Column5"};
 //Object[][] values = {
 //	    {},
@@ -70,6 +72,8 @@ private JMenuItem groupsItem;
 //	    {},
 //	    {}
 //	};
+
+
 /**
  * Constructor for the GUI class
  */
@@ -97,6 +101,15 @@ private void initCourseSetUp() {
    
   
 }
+
+public void initGroupTable(){
+	
+	
+	GroupTable groupTable = new GroupTable(mainFrame, data);
+	mainFrame.revalidate();
+	mainFrame.repaint();
+}
+
 /**
  * initGUI method
  * Method initializing the GUI
@@ -116,7 +129,7 @@ public void initMainGUI() {
 	partGradeItem.addActionListener(listener);
 	totalGradeItem.addActionListener(listener);
 	groupsItem.addActionListener(listener);
-	Table table = new Table(mainFrame, data);
+	table1 = new Table(mainFrame, data);
 	
 }
 /**

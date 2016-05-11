@@ -10,6 +10,7 @@ import java.util.Properties;
 
 import com.sun.xml.internal.bind.v2.model.core.ID;
 
+import no.uib.info233.v2016.wic003.kba006.oblig4.GUI.GroupTable;
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Group;
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Part;
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Student;
@@ -307,6 +308,7 @@ public class SQLCommunicator {
 		statement.executeUpdate(query);
 
 	}
+	
 
 
 	/**

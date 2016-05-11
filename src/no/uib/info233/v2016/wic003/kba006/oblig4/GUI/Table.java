@@ -24,6 +24,9 @@ public class Table implements TableModelListener{
 	JFrame mainFrame;
 	Data data;
 	
+	public void dispose(){
+		table.setEnabled(false);
+	}
 	
 	public Table(JFrame mainFrame, Data data){
 		
@@ -35,6 +38,11 @@ public class Table implements TableModelListener{
 	}
 	
 
+	public void initTableGroup(){
+		tableScrollPane.disable();
+		tableScrollPane.revalidate();
+		tableScrollPane.repaint();
+	}
 	
 	public void initTable(){
 		

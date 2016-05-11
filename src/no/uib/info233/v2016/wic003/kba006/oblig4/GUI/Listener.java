@@ -47,6 +47,7 @@ public class Listener implements ActionListener {
 
 	private void groupsItemPushed() {
 		
+		gui.initGroupTable();
 		
 	}
 

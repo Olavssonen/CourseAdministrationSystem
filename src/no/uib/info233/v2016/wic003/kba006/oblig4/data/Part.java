@@ -10,6 +10,10 @@ public class Part {
 	private ArrayList<Group> groups = new ArrayList<Group>();
 
 	
+	public ArrayList<Group> getGroups(){
+		return groups;
+	}
+	
 	public int getId() {
 		return id;
 	}
