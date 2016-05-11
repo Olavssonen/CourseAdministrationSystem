@@ -75,6 +75,10 @@ public class GUI {
 	// {},
 	// {}
 	// };
+	
+	public Table getTable(){
+		return table1;
+	}
 
 	/**
 	 * Constructor for the GUI class
@@ -101,7 +105,8 @@ public class GUI {
 
 	public void initGroupTable() {
 
-		GroupTable groupTable = new GroupTable(mainFrame, data);
+//		GroupTable groupTable = new GroupTable(mainFrame, data);
+		
 		mainFrame.revalidate();
 		mainFrame.repaint();
 	}

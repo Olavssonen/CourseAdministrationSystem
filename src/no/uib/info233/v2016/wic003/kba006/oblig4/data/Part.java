@@ -8,6 +8,7 @@ public class Part {
 	private String name;
 	private int weigth;
 	private ArrayList<Group> groups = new ArrayList<Group>();
+	boolean groupPart = false;
 
 	
 	public ArrayList<Group> getGroups(){
@@ -34,6 +35,11 @@ public class Part {
 		this.id = id;
 		this.weigth = weigth;
 		this.name = name;
+		
+	}
+	
+	public boolean getGroupBoolean(){
+		return groupPart;
 	}
 	
 	public Part(int id, String name, int weigth, ArrayList<Group> groups) {
@@ -41,6 +47,7 @@ public class Part {
 		this.weigth = weigth;
 		this.name = name;
 		this.groups = groups;
+		groupPart = true;
 	}
 
 

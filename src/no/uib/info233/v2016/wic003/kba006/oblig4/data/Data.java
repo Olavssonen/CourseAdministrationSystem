@@ -18,6 +18,8 @@ public class Data {
 		
 		init();
 		createTableList();
+		
+//		System.out.println(parts.get(1).getGroups().get(1).getGroupId());
 
 	}
 
@@ -98,18 +100,17 @@ public class Data {
 	 * 
 	 * @return the table with data
 	 */
-	public Object[][] createTableListGroup(Group group) {
+	public Object[][] createTableListGroup() {
 
-		Object[][] data = new Object[students.size()][parts.size() +2];
+		Object[][] data = new Object[groups.size()][5];
 
-		for (int i = 0; i < students.size(); i++) {
+		for (int i = 0; i < groups.size(); i++) {
 
-			data[i][0] = students.get(i).getfName();
-			data[i][1] = students.get(i).getStudent_number();
+			data[i][0] = groups.get(i).getGroupId();
 
-			for (int j = 0; j < parts.size(); j++) {
+			for (int j = 0; j < groups.size(); j++) {
 
-				data[i][j+2] = com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId());
+				data[i][j+1] = groups.get(i).getMembers().get(j).getfName();
 
 			}
 		}
@@ -195,6 +196,8 @@ public class Data {
 	 * Saves all the parts from the DB to an ArrayList<Part>
 	 */
 	public void gatherParts() {
+		
+		
 		try {
 			parts = com.getPartsFromDB();
 		} catch (SQLException e) {
@@ -228,6 +231,8 @@ public class Data {
 	 */
 	public void gatherGroups() throws SQLException {
 
+		
+		
 		try {
 			groups = com.getGropsFromDB(parts);
 

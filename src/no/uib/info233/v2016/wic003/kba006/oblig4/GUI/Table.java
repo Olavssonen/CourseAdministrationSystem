@@ -38,10 +38,26 @@ public class Table implements TableModelListener{
 	}
 	
 
-	public void initTableGroup(){
-		tableScrollPane.disable();
-		tableScrollPane.revalidate();
-		tableScrollPane.repaint();
+	public void initTableGroup(Object[][] values){
+
+		table.setModel(new DefaultTableModel(values, data.findColumnNamesGroup()){
+			
+
+		    @Override
+		    public boolean isCellEditable(int row, int column) {
+		       //all cells false
+		    	if(column == 0 || column == 1){
+		    		return false;
+		    	}
+		       return true;
+		    }
+		
+		
+	});
+		
+		table.revalidate();
+		table.repaint();
+		
 	}
 	
 	public void initTable(){
@@ -63,6 +79,7 @@ public class Table implements TableModelListener{
 		table = new JTable();
 		tablePanel = new JPanel();
 		tableScrollPane = new JScrollPane();
+		
 
 		mainFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		table.setModel(new DefaultTableModel(values, data.findColumnNames()){
