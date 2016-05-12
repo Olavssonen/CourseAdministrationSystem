@@ -43,6 +43,10 @@ public class Listener implements ActionListener {
 	    	addButtonPushed();
 	    else if (e.getSource() == gui.getGroupsItem())
 	    	groupsItemPushed();
+	    else if (e.getSource() == gui.getAddItem())
+	    	addItemPushed();
+	    else if (e.getSource() == gui.getAddStudentBtn())
+	    	addStudentBtnPushed();
 	}
 
 	private void groupsItemPushed() {
@@ -89,6 +93,9 @@ public class Listener implements ActionListener {
 		
 		System.out.println("Course created. Course Name: "+gui.getNameField().getText());
 	}
+	public void addItemPushed() {
+		gui.createAddStudentWindow();
+	}
 	/**
 	 * comboBoxPushed method
 	 * If the combobox is
@@ -115,6 +122,10 @@ public class Listener implements ActionListener {
 		gui.getCreatedLabel().setText("<html>" + gui.getCreatedLabel().getText() + gui.getPartField().getText() +"<br></html>" );
 		gui.getCreatedLabel().revalidate();
 	    gui.getCreatedLabel().repaint();
+	}
+	private void addStudentBtnPushed() {
+		data.addStudent(gui.getFirstName().getText(), gui.getLastName().getText());
+		gui.initMainGUI();
 	}
 	
 	

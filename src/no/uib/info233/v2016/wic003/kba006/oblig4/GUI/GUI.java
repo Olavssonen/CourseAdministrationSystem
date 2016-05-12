@@ -71,16 +71,15 @@ public class GUI {
 	private JLabel groupLabel;
 	private JLabel createdLabel;
 	private JLabel titleLabel;
-
-	// String columnNames[] = {"Column1", "Column2", "Column3", "Column4",
-	// "Column5"};
-	// Object[][] values = {
-	// {},
-	// {},
-	// {},
-	// {},
-	// {}
-	// };
+	private JMenu addMenu;
+	private JMenuItem addItem;
+	private JFrame studentFrame;
+	private JTextField firstName;
+	private JTextField lastName;
+	private JPanel studentPanel;
+	private JLabel firstNLabel;
+	private JLabel lastNLabel;
+	private JButton addStudentBtn;
 	
 	public Table getTable(){
 		return table1;
@@ -135,8 +134,14 @@ public class GUI {
 		partGradeItem.addActionListener(listener);
 		totalGradeItem.addActionListener(listener);
 		groupsItem.addActionListener(listener);
+	    addItem.addActionListener(listener);
 		table1 = new Table(mainFrame, data);
 
+	}
+	public void test() {
+		mainFrame.dispose();
+		table1 = new Table(mainFrame, data);
+	
 	}
 
 	/**
@@ -209,7 +214,7 @@ public class GUI {
 		listener = new Listener(this, data);
 		courseButton.addActionListener(listener);
 		addButton.addActionListener(listener);
-		// gradeBox.addActionListener(listener);
+
 
 	}
 
@@ -235,6 +240,7 @@ public class GUI {
 	//
 	// frame.getContentPane().add(tableScrollPane, BorderLayout.CENTER);
 	// }
+	
 	/**
 	 * createMenu method Method creating the main menu of the application
 	 */
@@ -264,22 +270,54 @@ public class GUI {
 
 		groupsItem = new JMenuItem("Groups");
 		groupsMenu.add(groupsItem);
+		
+		addMenu = new JMenu("Add");
+		menuBar.add(addMenu);
+		
+		addItem = new JMenuItem("Student");
+		addMenu.add(addItem);
 
 		mainFrame.setJMenuBar(menuBar);
 
 	}
+	
+	public void createAddStudentWindow() {
+		studentFrame = new JFrame("Add Student");
+		studentFrame.setSize(300, 300);
+		studentFrame.setVisible(true);
+		studentFrame.setLocationRelativeTo(null);
+		
+		initStudentWindowComponents();
+		addStudentBtn.addActionListener(listener);
+	}
+	public void initStudentWindowComponents() {
+		studentPanel = new JPanel();
+		studentPanel.setLayout(null);
+		studentFrame.add(studentPanel);
+		
+		firstNLabel = new JLabel("First name: ");
+		firstNLabel.setBounds(10, 10, 150, 25);
+		studentPanel.add(firstNLabel);
+		
+		lastNLabel = new JLabel("Last name: ");
+		lastNLabel.setBounds(10, 50, 150, 25);
+		studentPanel.add(lastNLabel);
+		
+		firstName = new JTextField();
+		firstName.setBounds(110, 10, 150, 25);
+		studentPanel.add(firstName);
+		
+		lastName = new JTextField();
+		lastName.setBounds(110, 50, 150, 25);
+		studentPanel.add(lastName);
+		
+		addStudentBtn = new JButton("Add Student");
+		addStudentBtn.setBounds(10, 90, 150, 25);
+		studentPanel.add(addStudentBtn);
+		
+	}
 
-	/// **
-	// * initTable method - Initiates a table
-	// */
-	// private void initTable() {
-	// mainFrame.setTitle("JTable");
-	// createTable(values, mainFrame);
-	// table.setModel(new DefaultTableModel(values, columnNames));
-	// tableScrollPane.setViewportView(table);
-	// mainFrame.getContentPane().add(tableScrollPane, BorderLayout.CENTER);
-	//
-	// }
+
 	/**
 	 * getStudentItem Getter for the menuitem "studentItem"
 	 * 
@@ -379,5 +417,19 @@ public class GUI {
 	}
 	public JLabel getCreatedLabel() {
 		return createdLabel;
+	}
+	public JMenuItem getAddItem() {
+		return addItem;
+	}
+
+	public JButton getAddStudentBtn() {
+		return addStudentBtn;
+	}
+
+	public JTextField getFirstName() {
+		return firstName;
+	}
+	public JTextField getLastName() {
+		return lastName;
 	}
 }
