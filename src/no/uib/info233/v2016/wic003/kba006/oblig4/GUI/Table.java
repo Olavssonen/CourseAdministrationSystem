@@ -48,6 +48,14 @@ public class Table implements TableModelListener{
 		    	if(column == 0 || column == 1){
 		    		return false;
 		    	}
+		    	for (int i = 0; i < data.getPartsSize(); i++) {
+					if(column == data.getParts().get(i).getId()+1 && data.getParts().get(i).getGroupBoolean()){
+						return false;
+					}
+				}
+		    	if(column == data.getPartsSize()+2){
+		    		return false;
+		    	}
 		       return true;
 		    }
 		
@@ -109,6 +117,14 @@ public class Table implements TableModelListener{
 			    public boolean isCellEditable(int row, int column) {
 			       //all cells false
 			    	if(column == 0 || column == 1){
+			    		return false;
+			    	}
+			    	for (int i = 0; i < data.getPartsSize(); i++) {
+						if(column == data.getParts().get(i).getId()+1 && data.getParts().get(i).getGroupBoolean()){
+							return false;
+						}
+					}
+			    	if(column == data.getPartsSize()+2){
 			    		return false;
 			    	}
 			       return true;
