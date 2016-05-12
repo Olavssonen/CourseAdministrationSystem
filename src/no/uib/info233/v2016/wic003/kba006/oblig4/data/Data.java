@@ -17,10 +17,10 @@ public class Data {
 		this.com = com;
 		
 		init();
-		addStudent("Tor", "Bauge");
-		addStudent("Krister", "Bauge");
-		addStudent("Frank", "Bauge");
-		addStudent("Kurt", "Bauge");
+//		addStudent("Tor", "Bauge");
+//		addStudent("Krister", "Bauge");
+//		addStudent("Frank", "Bauge");
+//		addStudent("Kurt", "Bauge");
 //		addGroup(0, 1, students);
 		createTableList();
 //		addGroupsToPart();
