@@ -13,7 +13,6 @@ public class Data {
 	SQLCommunicator com;
 	Grading grading = new Grading();
 
-	public void getParts(){}
 	
 	public Data(SQLCommunicator com) {
 
