@@ -55,8 +55,8 @@ public class Listener implements ActionListener {
 		
 		for (int i = 0; i < gui.getGroupParts().size(); i++) {
 
-
-			if(e.getSource() == gui.getGroupParts().get(i)){
+			if(gui.getGroupParts().get(i) == null){}
+			else if(e.getSource() == gui.getGroupParts().get(i)){
 
 		    	groupPartPushed(i+1);}
 	}

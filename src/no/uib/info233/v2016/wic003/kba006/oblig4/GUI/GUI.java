@@ -293,11 +293,16 @@ public class GUI {
 //		groupsMenu.add(groupsItem);
 		
 		for (int i = 0; i < data.getPartsSize(); i++) {
-			JMenuItem part = new JMenuItem("Part " + (i+1));
-			String string = "groupPart" + i;
+			
+			if(data.getParts().get(i).getGroupBoolean()){
+			JMenuItem part = new JMenuItem(data.getParts().get(i).getName());
+//			String string = "groupPart" + i;
 			part.addActionListener(listener);
 			groupsMenu.add(part);
 			groupParts.add(part);
+			}
+			else{groupParts.add(null);}
+			
 		}
 		
 		addMenu = new JMenu("Add");

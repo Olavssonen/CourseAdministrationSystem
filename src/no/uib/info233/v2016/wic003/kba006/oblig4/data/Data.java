@@ -193,10 +193,10 @@ public class Data {
 		}
 		
 		
-		for (int i = 0; i < parts.size(); i++) {
-			com.addStudentToPart(students.size(), parts.get(i).getId());
-		}
-		
+//		for (int i = 0; i < parts.size(); i++) {
+//			com.addStudentToPart(students.size(), parts.get(i).getId());
+//		}
+//		
 
 	}
 

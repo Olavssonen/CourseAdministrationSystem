@@ -53,7 +53,7 @@ public class Table implements TableModelListener{
 		
 		
 	});
-		
+		table.getModel().addTableModelListener(this);
 		table.revalidate();
 		table.repaint();
 	}
@@ -142,7 +142,7 @@ public class Table implements TableModelListener{
 	        
 	        int yo = Integer.parseInt((String) input);
 	        
-	        
+	        System.out.println("TESTER");
 	        data.gradeStudent(i, column-1, yo);
 	        
 	        updateTable();
