@@ -47,11 +47,30 @@ public class Listener implements ActionListener {
 	    	addItemPushed();
 	    else if (e.getSource() == gui.getAddStudentBtn())
 	    	addStudentBtnPushed();
+
+		
+//	    else if(e.getSource() == gui.getGroupParts().get(0)){
+//			System.out.println("Hei");
+//	    	groupPartPushed(0);}
+		
+		for (int i = 0; i < gui.getGroupParts().size(); i++) {
+
+
+			if(e.getSource() == gui.getGroupParts().get(i)){
+
+		    	groupPartPushed(i+1);}
+	}
 	}
 
 	private void groupsItemPushed() {
 		
 		gui.getTable().initTableGroup(data.createTableListGroup());
+		
+	}
+	
+	private void groupPartPushed(int id){
+		
+		System.out.println(id);
 		
 	}
 

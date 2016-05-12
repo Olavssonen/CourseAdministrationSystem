@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
@@ -32,6 +33,7 @@ import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
  *
  */
 public class GUI {
+
 
 	private static final long serialVersionUID = 1L;
 	private JMenuBar menuBar;
@@ -81,6 +83,14 @@ public class GUI {
 	private JLabel firstNLabel;
 	private JLabel lastNLabel;
 	private JButton addStudentBtn;
+	
+	private ArrayList<JMenuItem> groupParts = new ArrayList<JMenuItem>();
+	
+	
+	public ArrayList<JMenuItem> getGroupParts(){
+		return groupParts;
+	}
+	
 	
 	public Table getTable(){
 		return table1;
@@ -134,7 +144,7 @@ public class GUI {
 		nameItem.addActionListener(listener);
 		partGradeItem.addActionListener(listener);
 		totalGradeItem.addActionListener(listener);
-		groupsItem.addActionListener(listener);
+//		groupsItem.addActionListener(listener);
 	    addItem.addActionListener(listener);
 		table1 = new Table(mainFrame, data);
 
@@ -269,8 +279,16 @@ public class GUI {
 		groupsMenu = new JMenu("Groups");
 		menuBar.add(groupsMenu);
 
-		groupsItem = new JMenuItem("Groups");
-		groupsMenu.add(groupsItem);
+//		groupsItem = new JMenuItem("Groups");
+//		groupsMenu.add(groupsItem);
+		
+		for (int i = 0; i < data.getPartsSize(); i++) {
+			JMenuItem part = new JMenuItem("Part " + (i+1));
+			String string = "groupPart" + i;
+			part.addActionListener(listener);
+			groupsMenu.add(part);
+			groupParts.add(part);
+		}
 		
 		addMenu = new JMenu("Add");
 		menuBar.add(addMenu);

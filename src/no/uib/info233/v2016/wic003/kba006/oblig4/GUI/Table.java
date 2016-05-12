@@ -145,6 +145,8 @@ public class Table implements TableModelListener{
 	        
 	        data.gradeStudent(i, column-1, yo);
 	        
+	        updateTable();
+	        
 		}
 	    
 	

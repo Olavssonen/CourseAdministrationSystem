@@ -13,6 +13,8 @@ public class Data {
 	SQLCommunicator com;
 	Grading grading = new Grading();
 
+	public void getParts(){}
+	
 	public Data(SQLCommunicator com) {
 
 		this.com = com;
@@ -26,7 +28,7 @@ public class Data {
 		createTableList();
 //		addGroupsToPart();
 //		System.out.println(parts.get(1).getGroups().get(1).getGroupId());
-		System.out.println(finalGrade(1));
+//		System.out.println(finalGrade(1));
 	}
 
 	/**
@@ -75,14 +77,16 @@ public class Data {
 	public String[] findColumnNames(){
 		//TODO
 		
-		String[] columnNames = new String[parts.size()+2];
+		String[] columnNames = new String[parts.size()+3];
 		
-		columnNames[0] = "Names";
+		columnNames[0] = "Name";
 		columnNames[1] = "Student Number";
 		
 		for (int i = 0; i < parts.size(); i++) {
 			columnNames[i+2] = parts.get(i).getName();
 		}
+		
+		columnNames[parts.size()+2]  = "Final Grade";
 		
 		return columnNames;
 	}
@@ -95,18 +99,26 @@ public class Data {
 	 */
 	public Object[][] createTableList() {
 
-		Object[][] data = new Object[students.size()][parts.size() +2];
+		Object[][] data = new Object[students.size()][parts.size() +3];
 
 		for (int i = 0; i < students.size(); i++) {
 
-			data[i][0] = students.get(i).getfName();
+			data[i][0] = students.get(i).getfName() + " " + students.get(i).getlName();
 			data[i][1] = students.get(i).getStudent_number();
+
 
 			for (int j = 0; j < parts.size(); j++) {
 
+				if(com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 0){
+					data[i][j+2] = "Ingen karakter!";
+				}
+				else
 				data[i][j+2] = com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId());
 
 			}
+			
+			data[i][parts.size()+2] = finalGrade(students.get(i).getStudent_number());
+			
 		}
 
 		return data;
