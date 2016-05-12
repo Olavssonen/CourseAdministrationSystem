@@ -71,6 +71,8 @@ public class Listener implements ActionListener {
 	private void groupPartPushed(int id){
 		
 		System.out.println(id);
+		gui.addGroupAdder();
+		
 		
 	}
 

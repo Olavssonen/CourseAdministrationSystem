@@ -91,6 +91,14 @@ public class GUI {
 	private DefaultListModel listmodel;
 	
 	
+	public void addGroupAdder(){
+		JMenuItem addGroup = new JMenuItem("Add Group");
+		getAddMenu().add(addGroup);
+		mainFrame.setJMenuBar(menuBar);
+		
+		
+	}
+	
 	public ArrayList<JMenuItem> getGroupParts(){
 		return groupParts;
 	}
@@ -266,6 +274,14 @@ public class GUI {
 	// frame.getContentPane().add(tableScrollPane, BorderLayout.CENTER);
 	// }
 	
+	private JMenuBar getMenuBar(){
+		return menuBar;
+	}
+	
+	
+	private JMenu getAddMenu(){
+		return addMenu;
+	}
 	/**
 	 * createMenu method Method creating the main menu of the application
 	 */
