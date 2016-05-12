@@ -291,6 +291,14 @@ public class SQLCommunicator {
 
 	}
 	
+	public void initGrading(int student_id, int part_id, int grade) throws SQLException{
+		
+		String query = "INSERT INTO GRADE VALUES (" + student_id + " , " + part_id + " , " + grade + ")";
+		
+		statement.executeUpdate(query);
+		
+	}
+	
 	public void setGrade(int student_id, int part_id, int grade) throws SQLException {
 
 		
@@ -306,7 +314,7 @@ public class SQLCommunicator {
 		System.out.println("Part:" +  part_id);
 		System.out.println(grade);
 		statement.executeUpdate(query);
-
+		
 	}
 	
 

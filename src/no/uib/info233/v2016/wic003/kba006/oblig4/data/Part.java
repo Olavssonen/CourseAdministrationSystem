@@ -30,6 +30,8 @@ public class Part {
 	public void addGroup(int group_id, ArrayList<Student> members){
 		groups.add(new Group(group_id, members));
 	}
+	
+
 
 	public Part(int id, String name, int weigth) {
 		this.id = id;

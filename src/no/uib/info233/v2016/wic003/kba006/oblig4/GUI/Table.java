@@ -37,6 +37,26 @@ public class Table implements TableModelListener{
 		table.getModel().addTableModelListener(this);
 	}
 	
+	public void updateTable(){
+		
+		table.setModel(new DefaultTableModel(data.createTableList(), data.findColumnNames()){
+			
+
+		    @Override
+		    public boolean isCellEditable(int row, int column) {
+		       //all cells false
+		    	if(column == 0 || column == 1){
+		    		return false;
+		    	}
+		       return true;
+		    }
+		
+		
+	});
+		
+		table.revalidate();
+		table.repaint();
+	}
 
 	public void initTableGroup(Object[][] values){
 

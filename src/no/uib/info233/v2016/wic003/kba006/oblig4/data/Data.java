@@ -17,10 +17,10 @@ public class Data {
 		this.com = com;
 		
 		init();
-		addStudent("Tor", "Bauge");
-		addStudent("Krister", "Bauge");
-		addStudent("Frank", "Bauge");
-		addStudent("Kurt", "Bauge");
+//		addStudent("Tor", "Bauge");
+//		addStudent("Krister", "Bauge");
+//		addStudent("Frank", "Bauge");
+//		addStudent("Kurt", "Bauge");
 //		addGroup(0, 1, students);
 		createTableList();
 //		addGroupsToPart();
@@ -159,6 +159,16 @@ public class Data {
 		com.addStudent(students.size(), fName, lName);
 		
 		for (int i = 0; i < parts.size(); i++) {
+			try {
+				com.initGrading(students.size(), parts.get(i).getId(), 0);
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+		
+		
+		for (int i = 0; i < parts.size(); i++) {
 			com.addStudentToPart(students.size(), parts.get(i).getId());
 		}
 		
@@ -179,6 +189,7 @@ public class Data {
 		com.addGroup(groupId, partId, members);
 
 	}
+	
 
 	/**
 	 * This method initializes the Data class. It gathers all data from the DB
