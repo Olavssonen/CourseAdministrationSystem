@@ -11,6 +11,7 @@ public class Data {
 	ArrayList<Student> students;
 	ArrayList<Part> parts;
 	SQLCommunicator com;
+	Grading grading = new Grading();
 
 	public Data(SQLCommunicator com) {
 
@@ -25,7 +26,7 @@ public class Data {
 		createTableList();
 //		addGroupsToPart();
 //		System.out.println(parts.get(1).getGroups().get(1).getGroupId());
-
+		System.out.println(finalGrade(1));
 	}
 
 	/**
@@ -41,6 +42,19 @@ public class Data {
 		parts.add(new Part(id, name, weigth));
 		com.addPart(id, name, weigth);
 
+	}
+	
+	public Integer finalGrade(int student_number){
+		ArrayList<Integer> weigths = new ArrayList<Integer>();
+		for (int i = 0; i < parts.size(); i++) {
+			weigths.add(parts.get(i).getVekt());
+		}
+		
+		
+		
+		
+		return grading.finalGrade(com.getAllGrades(student_number), weigths);
+		
 	}
 
 	/**

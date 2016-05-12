@@ -227,6 +227,31 @@ public class SQLCommunicator {
 		
 		
 	}
+	
+	public ArrayList<Integer> getAllGrades(int studentNumber){
+		
+		ArrayList<Integer> grades = new ArrayList<Integer>();
+		
+		String query = "SELECT Grade FROM GRADE WHERE Student_id = " + studentNumber;
+		
+		
+		try {
+			ResultSet result = statement.executeQuery(query);
+			
+			while (result.next()) {
+				grades.add(result.getInt(1));
+				
+				
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		
+		return grades;
+		
+	}
 
 	/**
 	 * Adds a part to the DB. Checks if the part already exist
