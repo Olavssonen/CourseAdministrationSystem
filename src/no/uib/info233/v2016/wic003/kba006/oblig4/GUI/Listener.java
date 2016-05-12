@@ -108,9 +108,14 @@ public class Listener implements ActionListener {
 	 * If the courseButtonis pushed, initiate the mainframe in the GUI
 	 */
 	public void courseButtonPushed() {
+		if(data.checkWeigthParts() > 0)
+			JOptionPane.showMessageDialog(null, "You need to create more course parts",
+					"Error", JOptionPane.ERROR_MESSAGE);
+		else {
 		gui.initMainGUI();
 		
 		System.out.println("Course created. Course Name: "+gui.getNameField().getText());
+		}
 	}
 	public void addItemPushed() {
 		gui.createAddStudentWindow();
@@ -131,7 +136,8 @@ public class Listener implements ActionListener {
 	private void addButtonPushed() {
 	    	
 	    if(data.checkWeigthParts() < (int) gui.getGradeBox().getSelectedItem()){
-	    	   JOptionPane.showMessageDialog(null, "Grade weight too big", "Error", JOptionPane.ERROR_MESSAGE);
+	    	   JOptionPane.showMessageDialog(null, "Grade weight too big", 
+	    			   "Error", JOptionPane.ERROR_MESSAGE);
 	    }
 	    else{
 	    	int trueNr = 0;
@@ -142,11 +148,14 @@ public class Listener implements ActionListener {
 		gui.getWeightLabel().repaint();
 		gui.getListModel().addElement(gui.getPartField().getText() + " | Group required: " +  gui.getGroupBox().getSelectedItem());
 
+		
+		
 	}
 	private void addStudentBtnPushed() {
 		data.addStudent(gui.getFirstName().getText(), gui.getLastName().getText());
 		gui.getTable().updateTable();
 	}
+	
 	
 	
 }

@@ -165,8 +165,9 @@ public class GUI {
 
 		courseButton = new JButton("Create course");
 		courseButton.setBounds(10, 300, 150, 25);
+		courseButton.setVisible(true);
 		coursePanel.add(courseButton);
-
+		
 		nameLabel = new JLabel("Course name:");
 		nameLabel.setBounds(10, 30, 150, 25);
 		coursePanel.add(nameLabel);
@@ -220,6 +221,9 @@ public class GUI {
 		listener = new Listener(this, data);
 		courseButton.addActionListener(listener);
 		addButton.addActionListener(listener);
+		
+		
+
 
 
 	}
