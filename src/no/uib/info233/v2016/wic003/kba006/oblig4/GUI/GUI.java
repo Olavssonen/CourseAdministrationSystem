@@ -3,12 +3,14 @@ package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.List;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 import javax.naming.ldap.PagedResultsControl;
 import javax.swing.AbstractButton;
+import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -86,6 +88,7 @@ public class GUI {
 	private JButton addStudentBtn;
 	
 	private ArrayList<JMenuItem> groupParts = new ArrayList<JMenuItem>();
+	private DefaultListModel listmodel;
 	
 	
 	public ArrayList<JMenuItem> getGroupParts(){
@@ -110,7 +113,7 @@ public class GUI {
 	 */
 	private void initCourseSetUp() {
 		courseFrame = new JFrame("Set up course");
-		courseFrame.setSize(650, 450);
+		courseFrame.setSize(750, 450);
 		courseFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
 		initCourseComponents();
@@ -228,15 +231,13 @@ public class GUI {
 			partsList[i] = data.getParts().get(i).getName();
 		}
 		
-		createdList = new JList(partsList);
-		createdList.setBounds(400, 150, 100, 300);	
+		
+		listmodel = new DefaultListModel();
+		createdList = new JList(listmodel);
+		createdList.setBounds(350, 120, 300, 250);	
 		coursePanel.add(createdList);
 	}
-	public void refreshList() {
-		
-		createdList.revalidate();
-		createdList.repaint();
-	}
+
 
 	/**
 	 * Creates a table
@@ -439,11 +440,14 @@ public class GUI {
 	public JMenuItem getGroupsItem() {
 		return groupsItem;
 	}
+	public JComboBox getGroupBox() {
+		return groupBox;
+	}
 
 	public JLabel getWeightLabel() {
 		return weightLabel;
 	}
-	public JList getcreatedList() {
+	public JList getCreatedList() {
 		return createdList;
 	}
 	public JMenuItem getAddItem() {
@@ -460,4 +464,9 @@ public class GUI {
 	public JTextField getLastName() {
 		return lastName;
 	}
+	public DefaultListModel getListModel() {
+		return listmodel;
+	}
+	
+	
 }

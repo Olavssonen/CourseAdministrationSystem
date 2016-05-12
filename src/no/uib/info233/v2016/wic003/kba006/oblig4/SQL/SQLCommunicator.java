@@ -260,11 +260,11 @@ public class SQLCommunicator {
 	 * @param name
 	 * @param weigth
 	 */
-	public void addPart(int id, String name, int weigth) {
+	public void addPart(int id, String name, int weigth, int group) {
 
 		try {
 
-			String sql = "INSERT INTO Parts VALUES (" + id + ", '" + name + "', " + weigth + " , " + 1 + ")";
+			String sql = "INSERT INTO Parts VALUES (" + id + ", '" + name + "', " + weigth + " , " + group + ")";
 			statement.executeUpdate(sql);
 
 		} catch (SQLException e) {
@@ -362,8 +362,9 @@ public class SQLCommunicator {
 			int id = result.getInt(1);
 			String name = result.getString(2);
 			int weigth = result.getInt(3);
+			int group = result.getInt(4);
 
-			allParts.add(new Part(id, name, weigth));
+			allParts.add(new Part(id, name, weigth, group));
 		}
 		return allParts;
 	}

@@ -14,7 +14,6 @@ public class Data {
 	Grading grading = new Grading();
 
 
-	
 	public Data(SQLCommunicator com) {
 
 		this.com = com;
@@ -39,10 +38,10 @@ public class Data {
 	 * @param name
 	 * @param weigth
 	 */
-	public void newPart(int id, String name, int weigth) {
+	public void newPart(int id, String name, int weigth, int group) {
 
-		parts.add(new Part(id, name, weigth));
-		com.addPart(id, name, weigth);
+		parts.add(new Part(id, name, weigth, group));
+		com.addPart(id, name, weigth, group);
 
 	}
 	

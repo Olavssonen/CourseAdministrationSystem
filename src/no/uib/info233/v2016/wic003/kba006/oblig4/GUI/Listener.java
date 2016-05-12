@@ -133,12 +133,15 @@ public class Listener implements ActionListener {
 	    if(data.checkWeigthParts() < (int) gui.getGradeBox().getSelectedItem()){
 	    	   JOptionPane.showMessageDialog(null, "Grade weight too big", "Error", JOptionPane.ERROR_MESSAGE);
 	    }
-	    else
-	    	data.newPart(data.getPartsSize()+1, gui.getPartField().getText(), (int) gui.getGradeBox().getSelectedItem());
+	    else{
+	    	int trueNr = 0;
+	    	if(gui.getGroupBox().getSelectedItem().equals("Yes")){trueNr = 1; System.out.println("Nei");};
+	    	data.newPart(data.getPartsSize()+1, gui.getPartField().getText(), (int) gui.getGradeBox().getSelectedItem(), trueNr);}
 	    gui.getWeightLabel().setText("Gradeweight remaining: "+data.checkWeigthParts());
 		gui.getWeightLabel().revalidate();
 		gui.getWeightLabel().repaint();
-		gui.refreshList();
+		gui.getListModel().addElement(gui.getPartField().getText() + " | Group required: " +  gui.getGroupBox().getSelectedItem());
+
 	}
 	private void addStudentBtnPushed() {
 		data.addStudent(gui.getFirstName().getText(), gui.getLastName().getText());

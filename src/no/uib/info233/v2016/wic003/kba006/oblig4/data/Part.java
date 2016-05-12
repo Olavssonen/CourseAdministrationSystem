@@ -33,10 +33,13 @@ public class Part {
 	
 
 
-	public Part(int id, String name, int weigth) {
+	public Part(int id, String name, int weigth, int group) {
 		this.id = id;
 		this.weigth = weigth;
 		this.name = name;
+		if(group == 1){
+			groupPart = true;
+		}
 		
 	}
 	
