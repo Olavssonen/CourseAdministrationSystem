@@ -13,21 +13,20 @@ public class Data {
 	SQLCommunicator com;
 	Grading grading = new Grading();
 
-
 	public Data(SQLCommunicator com) {
 
 		this.com = com;
-		
+
 		init();
-//		addStudent("Tor", "Bauge");
-//		addStudent("Krister", "Bauge");
-//		addStudent("Frank", "Bauge");
-//		addStudent("Kurt", "Bauge");
-//		addGroup(0, 1, students);
+		// addStudent("Tor", "Bauge");
+		// addStudent("Krister", "Bauge");
+		// addStudent("Frank", "Bauge");
+		// addStudent("Kurt", "Bauge");
+		// addGroup(0, 1, students);
 		createTableList();
-//		addGroupsToPart();
-//		System.out.println(parts.get(1).getGroups().get(1).getGroupId());
-//		System.out.println(finalGrade(1));
+		// addGroupsToPart();
+		// System.out.println(parts.get(1).getGroups().get(1).getGroupId());
+		// System.out.println(finalGrade(1));
 	}
 
 	/**
@@ -44,18 +43,15 @@ public class Data {
 		com.addPart(id, name, weigth, group);
 
 	}
-	
-	public Integer finalGrade(int student_number){
+
+	public Integer finalGrade(int student_number) {
 		ArrayList<Integer> weigths = new ArrayList<Integer>();
 		for (int i = 0; i < parts.size(); i++) {
 			weigths.add(parts.get(i).getVekt());
 		}
-		
-		
-		
-		
+
 		return grading.finalGrade(com.getAllGrades(student_number), weigths);
-		
+
 	}
 
 	/**
@@ -72,21 +68,21 @@ public class Data {
 		return available;
 
 	}
-	
-	public String[] findColumnNames(){
-		//TODO
-		
-		String[] columnNames = new String[parts.size()+3];
-		
+
+	public String[] findColumnNames() {
+		// TODO
+
+		String[] columnNames = new String[parts.size() + 3];
+
 		columnNames[0] = "Name";
 		columnNames[1] = "Student Number";
-		
+
 		for (int i = 0; i < parts.size(); i++) {
-			columnNames[i+2] = parts.get(i).getName();
+			columnNames[i + 2] = parts.get(i).getName();
 		}
-		
-		columnNames[parts.size()+2]  = "Final Grade";
-		
+
+		columnNames[parts.size() + 2] = "Final Grade";
+
 		return columnNames;
 	}
 
@@ -98,32 +94,41 @@ public class Data {
 	 */
 	public Object[][] createTableList() {
 
-		Object[][] data = new Object[students.size()][parts.size() +3];
+		Object[][] data = new Object[students.size()][parts.size() + 3];
 
 		for (int i = 0; i < students.size(); i++) {
 
 			data[i][0] = students.get(i).getfName() + " " + students.get(i).getlName();
 			data[i][1] = students.get(i).getStudent_number();
 
-
 			for (int j = 0; j < parts.size(); j++) {
 
-				if(com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 0){
-					data[i][j+2] = "Ingen karakter!";
+				if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 0) {
+					data[i][j + 2] = "Ingen karakter!";
+				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 1) {
+					data[i][j + 2] = "F";
+				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 2) {
+					data[i][j + 2] = "E";
+				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 3) {
+					data[i][j + 2] = "D";
+				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 4) {
+					data[i][j + 2] = "C";
+				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 5) {
+					data[i][j + 2] = "B";
+				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 6) {
+					data[i][j + 2] = "A";
 				}
-				else
-				data[i][j+2] = com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId());
 
 			}
-			
-			data[i][parts.size()+2] = finalGrade(students.get(i).getStudent_number());
-			
+
+			data[i][parts.size() + 2] = finalGrade(students.get(i).getStudent_number());
+
 		}
 
 		return data;
 
 	}
-	
+
 	/**
 	 * Creates a table with all their part grades. The table will be placed in a
 	 * JTable in the GUI
@@ -140,7 +145,7 @@ public class Data {
 
 			for (int j = 0; j < groups.size(); j++) {
 
-				data[i][j+1] = groups.get(i).getMembers().get(j).getfName();
+				data[i][j + 1] = groups.get(i).getMembers().get(j).getfName();
 
 			}
 		}
@@ -148,25 +153,25 @@ public class Data {
 		return data;
 
 	}
-	
-	public void gradeStudent(int student_id, int part_id,int grade){
-		
-//		if(students.get(student_id-1) == null){
-//		try {
-//			com.setGradeNew(student_id, part_id, grade);
-//		} catch (SQLException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-//		}
 
-			try {
-				com.setGrade(student_id, part_id, grade);
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		
+	public void gradeStudent(int student_id, int part_id, int grade) {
+
+		// if(students.get(student_id-1) == null){
+		// try {
+		// com.setGradeNew(student_id, part_id, grade);
+		// } catch (SQLException e) {
+		// // TODO Auto-generated catch block
+		// e.printStackTrace();
+		// }
+		// }
+
+		try {
+			com.setGrade(student_id, part_id, grade);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
 	}
 
 	/**
@@ -178,11 +183,11 @@ public class Data {
 	 */
 	public void addStudent(String fName, String lName) {
 
-		Student student = new Student(students.size()+1, fName, lName);
-		
+		Student student = new Student(students.size() + 1, fName, lName);
+
 		students.add(student);
 		com.addStudent(students.size(), fName, lName);
-		
+
 		for (int i = 0; i < parts.size(); i++) {
 			try {
 				com.initGrading(students.size(), parts.get(i).getId(), 0);
@@ -191,12 +196,11 @@ public class Data {
 				e.printStackTrace();
 			}
 		}
-		
-		
-//		for (int i = 0; i < parts.size(); i++) {
-//			com.addStudentToPart(students.size(), parts.get(i).getId());
-//		}
-//		
+
+		// for (int i = 0; i < parts.size(); i++) {
+		// com.addStudentToPart(students.size(), parts.get(i).getId());
+		// }
+		//
 
 	}
 
@@ -214,7 +218,6 @@ public class Data {
 		com.addGroup(groupId, partId, members);
 
 	}
-	
 
 	/**
 	 * This method initializes the Data class. It gathers all data from the DB
@@ -237,8 +240,7 @@ public class Data {
 	 * Saves all the parts from the DB to an ArrayList<Part>
 	 */
 	public void gatherParts() {
-		
-		
+
 		try {
 			parts = com.getPartsFromDB();
 		} catch (SQLException e) {
@@ -264,31 +266,25 @@ public class Data {
 		}
 
 	}
-	
-	public void addGroupsToPart(){
-		
+
+	public void addGroupsToPart() {
+
 		try {
 			ArrayList<Integer> groupPartsId = com.findGroupParts();
-			
+
 			System.out.println(groupPartsId.size());
 			for (int i = 0; i < groupPartsId.size(); i++) {
-				
+
 				System.out.println("Hei: " + i + parts.get(groupPartsId.get(i)).getId());
 			}
-			
+
 		} catch (SQLException e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
-		
-		
-			
 
-	
-		
-		
-//		parts.get(part_id).addGroup(group_id, members);
-		
+		// parts.get(part_id).addGroup(group_id, members);
+
 	}
 
 	/**
@@ -298,8 +294,6 @@ public class Data {
 	 */
 	public void gatherGroups() throws SQLException {
 
-		
-		
 		try {
 			groups = com.getGropsFromDB(parts);
 
@@ -312,8 +306,6 @@ public class Data {
 			addMembersToGroup(groups.get(i), com.getGroupMembers(i + 1));
 
 		}
-		
-		
 
 	}
 
@@ -330,28 +322,28 @@ public class Data {
 		}
 
 	}
+
 	public int getPartsSize() {
 		return parts.size();
 	}
 
-	public void showGroups(){
-		
+	public void showGroups() {
+
 	}
-	
-	public String[] findColumnNamesGroup(){
-		
-		
-		String[] columnNames = new String[parts.size()+1];
-		
+
+	public String[] findColumnNamesGroup() {
+
+		String[] columnNames = new String[parts.size() + 1];
+
 		columnNames[0] = "Group Number";
 
-		
 		for (int i = 0; i < parts.get(1).getGroups().size(); i++) {
-			columnNames[i+1] = "Group member " + i+1;
+			columnNames[i + 1] = "Group member " + i + 1;
 		}
-		
+
 		return columnNames;
 	}
+
 	public ArrayList<Part> getParts() {
 		return parts;
 	}
