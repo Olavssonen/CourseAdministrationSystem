@@ -26,7 +26,7 @@ public class Data {
 		createTableList();
 //		addGroupsToPart();
 //		System.out.println(parts.get(1).getGroups().get(1).getGroupId());
-		System.out.println(finalGrade(1));
+//		System.out.println(finalGrade(1));
 	}
 
 	/**
@@ -340,5 +340,8 @@ public class Data {
 		}
 		
 		return columnNames;
+	}
+	public ArrayList<Part> getParts() {
+		return parts;
 	}
 }
