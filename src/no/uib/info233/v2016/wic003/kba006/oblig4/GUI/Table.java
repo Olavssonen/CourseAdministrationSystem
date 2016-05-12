@@ -3,6 +3,7 @@ package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 import java.awt.BorderLayout;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -151,6 +152,11 @@ public class Table implements TableModelListener{
 	        TableModel model = (TableModel)e.getSource();
 	        String columnName = model.getColumnName(column);	        	        	      
 	        Object input = model.getValueAt(row, column);
+	        
+	        if(input.toString().equals("A") || input.toString().equals("B") ||  input.toString().equals("C")
+	        		|| input.toString().equals("D") || input.toString().equals("E") || input.toString().equals("F")) {
+	      
+	        
 	        Object student_number = model.getValueAt(row, 1);
 	        int i = (int) student_number;
 	        
@@ -162,6 +168,11 @@ public class Table implements TableModelListener{
 	        data.gradeStudent(i, column-1, yo);
 	        
 	        updateTable();
+	        
+	        } else {
+	        	JOptionPane.showMessageDialog(null, "Not a valid grade. Use A, B, C, D, E or F",
+						"Error", JOptionPane.ERROR_MESSAGE);
+	        }
 	        
 		}
 	    
