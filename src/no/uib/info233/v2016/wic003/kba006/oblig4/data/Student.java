@@ -9,8 +9,18 @@ public class Student {
 	private String lName;
 	private int grade;
 	private ArrayList<Group> groups;
+	private ArrayList<Integer> groups_joined = new ArrayList<Integer>();
 
+	
+	public void setJoinedGroupId(int group_id){
+		groups_joined.add(group_id);
+	}
+	public ArrayList<Integer> getJoinedGroupId(){
+		return groups_joined;
+	}
+	
 	public Student(int student_number, String fName, String lName) {
+		
 		this.student_number = student_number;
 		this.fName = fName;
 		this.lName = lName;

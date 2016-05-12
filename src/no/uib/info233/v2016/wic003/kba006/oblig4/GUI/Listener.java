@@ -47,6 +47,8 @@ public class Listener implements ActionListener {
 	    	addItemPushed();
 	    else if (e.getSource() == gui.getAddStudentBtn())
 	    	addStudentBtnPushed();
+	    else if (e.getSource() == gui.getAddGroupButton())
+	    	addGroupPushed();
 
 		
 //	    else if(e.getSource() == gui.getGroupParts().get(0)){
@@ -68,6 +70,12 @@ public class Listener implements ActionListener {
 //		
 //	}
 //	
+	
+	private void addGroupPushed(){
+		System.out.println("Hei");
+		gui.groupAdder();
+	}
+	
 	private void groupPartPushed(int id){
 		
 		System.out.println(id);

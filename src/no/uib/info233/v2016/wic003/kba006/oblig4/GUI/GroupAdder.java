@@ -1,28 +1,83 @@
 package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
+import no.uib.info233.v2016.wic003.kba006.oblig4.data.Student;
 
 public class GroupAdder {
 
 	
 	Data data;
 	GUI gui;
+	private JFrame courseFrame;
+	private JLabel groupLabel;
+	private JComboBox groupBox;
+	private String[] groupboolean = { "Yes", "No" };
+	private ArrayList<Student> stud;
 	
-	public GroupAdder(Data data, GUI gui){
+	public GroupAdder(Data data, GUI gui, ActionListener listener){
 		this.data = data;
 		this.gui = gui;
 		
+		courseFrame = new JFrame("Set up course");
+		courseFrame.setSize(750, 450);
+		courseFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+		initComp();
+		
+		courseFrame.setVisible(true);
+		courseFrame.setLocationRelativeTo(null);
+	}
+	
+
+	public String[] studentsToString(ArrayList<Student> students){
+		stud = students;
+		String[] string = new String[students.size()];
+		for (int i = 0; i < students.size(); i++) {
+			string[i] = students.get(i).getfName();
+		}
+		return string;
+	}
+	
+	public int findRightId(int value){
+		
+		for (int i = 0; i < stud.size(); i++) {
+			if(stud.get(i).getStudent_number() == value){return stud.get(i).getStudent_number();}
+		}
+		return 0;
+		
+	}
+	
+	public void initComp(){
+		
+		
 		JPanel coursePanel = new JPanel();
 		coursePanel.setLayout(null);
-
-		JButton courseButton = new JButton("Create course");
+		
+		
+		JButton courseButton = new JButton("Add group");
 		courseButton.setBounds(10, 300, 150, 25);
 		courseButton.setVisible(true);
 		coursePanel.add(courseButton);
+		
+		groupLabel = new JLabel("Group required for course part: ");
+		groupLabel.setBounds(10, 200, 200, 25);
+		coursePanel.add(groupLabel);
+		
+		JComboBox groupBox = new JComboBox(studentsToString(data.findPossibleStudents(2)));
+		groupBox.setSelectedIndex(0);
+		groupBox.setBounds(190, 200, 100, 25);
+		coursePanel.add(groupBox);
+		
+		courseFrame.add(coursePanel);
 	}
-	
 	
 }

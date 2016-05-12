@@ -49,11 +49,11 @@ public class Table implements TableModelListener{
 		    	if(column == 0 || column == 1){
 		    		return false;
 		    	}
-		    	for (int i = 0; i < data.getPartsSize(); i++) {
-					if(column == data.getParts().get(i).getId()+1 && data.getParts().get(i).getGroupBoolean()){
-						return false;
-					}
-				}
+//		    	for (int i = 0; i < data.getPartsSize(); i++) {
+//					if(column == data.getParts().get(i).getId()+1 && data.getParts().get(i).getGroupBoolean()){
+//						return false;
+//					}
+//				}
 		    	if(column == data.getPartsSize()+2){
 		    		return false;
 		    	}
@@ -75,7 +75,7 @@ public class Table implements TableModelListener{
 		    @Override
 		    public boolean isCellEditable(int row, int column) {
 		       //all cells false
-		    	if(column == 0 || column == 1){
+		    	if(column == 0){
 		    		return false;
 		    	}
 		       return true;
@@ -83,7 +83,7 @@ public class Table implements TableModelListener{
 		
 		
 	});
-		
+		table.getModel().addTableModelListener(this);
 		table.revalidate();
 		table.repaint();
 		
@@ -120,11 +120,11 @@ public class Table implements TableModelListener{
 			    	if(column == 0 || column == 1){
 			    		return false;
 			    	}
-			    	for (int i = 0; i < data.getPartsSize(); i++) {
-						if(column == data.getParts().get(i).getId()+1 && data.getParts().get(i).getGroupBoolean()){
-							return false;
-						}
-					}
+//			    	for (int i = 0; i < data.getPartsSize(); i++) {
+//						if(column == data.getParts().get(i).getId()+1 && data.getParts().get(i).getGroupBoolean()){
+//							return false;
+//						}
+//					}
 			    	if(column == data.getPartsSize()+2){
 			    		return false;
 			    	}

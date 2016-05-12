@@ -13,6 +13,23 @@ public class Data {
 	SQLCommunicator com;
 	Grading grading = new Grading();
 
+	public ArrayList<Student> findPossibleStudents(int part_id){
+		ArrayList<Student> candidates = new ArrayList<Student>();
+		
+		for (int i = 0; i < students.size(); i++) {
+			if(students.get(i).getJoinedGroupId().contains(part_id)){
+				
+			}
+			else{
+				candidates.add(students.get(i));
+			}
+		}
+		
+		return candidates;
+		
+	}
+	
+	
 	public Data(SQLCommunicator com) {
 
 		this.com = com;
