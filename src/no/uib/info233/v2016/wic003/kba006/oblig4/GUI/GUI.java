@@ -235,6 +235,13 @@ public class GUI {
 
 
 	}
+	
+	public void groupAdder(){
+		
+		GroupAdder groupAdder = new GroupAdder(data, this);
+		
+	}
+	
 	public void createList() {
 		String[] partsList = new String[data.getPartsSize()];
 		

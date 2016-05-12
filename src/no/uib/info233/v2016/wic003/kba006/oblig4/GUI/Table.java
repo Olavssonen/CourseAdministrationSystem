@@ -151,6 +151,8 @@ public class Table implements TableModelListener{
 	        TableModel model = (TableModel)e.getSource();
 	        String columnName = model.getColumnName(column);	        	        	      
 	        Object input = model.getValueAt(row, column);
+	        
+	        
 	        Object student_number = model.getValueAt(row, 1);
 	        int i = (int) student_number;
 	        

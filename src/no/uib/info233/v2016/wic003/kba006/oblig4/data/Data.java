@@ -85,6 +85,29 @@ public class Data {
 
 		return columnNames;
 	}
+	
+	public String numberToLetterGrade(int number){
+		String letter = "";
+		
+		if (number == 0) {
+			letter = "Ingen karakter!";
+		} else if (number == 1) {
+			letter = "F";
+		} else if (number == 2) {
+			letter = "E";
+		} else if (number == 3) {
+			letter = "D";
+		} else if (number == 4) {
+			letter = "C";
+		} else if (number == 5) {
+			letter = "B";
+		} else if (number == 6) {
+			letter = "A";
+		}
+		
+		return letter;
+		
+	}
 
 	/**
 	 * Creates a table with all their part grades. The table will be placed in a
@@ -102,26 +125,12 @@ public class Data {
 			data[i][1] = students.get(i).getStudent_number();
 
 			for (int j = 0; j < parts.size(); j++) {
-
-				if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 0) {
-					data[i][j + 2] = "Ingen karakter!";
-				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 1) {
-					data[i][j + 2] = "F";
-				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 2) {
-					data[i][j + 2] = "E";
-				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 3) {
-					data[i][j + 2] = "D";
-				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 4) {
-					data[i][j + 2] = "C";
-				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 5) {
-					data[i][j + 2] = "B";
-				} else if (com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()) == 6) {
-					data[i][j + 2] = "A";
-				}
+				
+				data[i][j + 2] = numberToLetterGrade(com.getStudentPartGrade(students.get(i).getStudent_number(), parts.get(j).getId()));
 
 			}
 
-			data[i][parts.size() + 2] = finalGrade(students.get(i).getStudent_number());
+			data[i][parts.size() + 2] = numberToLetterGrade(finalGrade(students.get(i).getStudent_number()));
 
 		}
 
@@ -135,9 +144,9 @@ public class Data {
 	 * 
 	 * @return the table with data
 	 */
-	public Object[][] createTableListGroup() {
+	public Object[][] createTableListGroup(int part_id) {
 
-		Object[][] data = new Object[groups.size()][5];
+		Object[][] data = new Object[parts.size()][5];
 
 		for (int i = 0; i < groups.size(); i++) {
 
@@ -218,6 +227,8 @@ public class Data {
 		com.addGroup(groupId, partId, members);
 
 	}
+	
+	
 
 	/**
 	 * This method initializes the Data class. It gathers all data from the DB
@@ -333,13 +344,15 @@ public class Data {
 
 	public String[] findColumnNamesGroup() {
 
-		String[] columnNames = new String[parts.size() + 1];
+		String[] columnNames = new String[5];
 
-		columnNames[0] = "Group Number";
+		columnNames[0] = "Group id";
 
-		for (int i = 0; i < parts.get(1).getGroups().size(); i++) {
-			columnNames[i + 1] = "Group member " + i + 1;
+		for (int i = 0; i < 3; i++) {
+			columnNames[i + 1] = "Group member " + (i+1);
 		}
+		
+		columnNames[4] = "Grade";
 
 		return columnNames;
 	}

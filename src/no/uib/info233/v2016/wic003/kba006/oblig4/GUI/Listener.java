@@ -41,8 +41,8 @@ public class Listener implements ActionListener {
 //		    comboBoxPushed();
 	    else if (e.getSource() == gui.getAddButton())
 	    	addButtonPushed();
-	    else if (e.getSource() == gui.getGroupsItem())
-	    	groupsItemPushed();
+//	    else if (e.getSource() == gui.getGroupsItem())
+//	    	groupsItemPushed();
 	    else if (e.getSource() == gui.getAddItem())
 	    	addItemPushed();
 	    else if (e.getSource() == gui.getAddStudentBtn())
@@ -62,17 +62,17 @@ public class Listener implements ActionListener {
 	}
 	}
 
-	private void groupsItemPushed() {
-		
-		gui.getTable().initTableGroup(data.createTableListGroup());
-		
-	}
-	
+//	private void groupsItemPushed() {
+//		
+//		gui.getTable().initTableGroup(data.createTableListGroup());
+//		
+//	}
+//	
 	private void groupPartPushed(int id){
 		
 		System.out.println(id);
 		gui.addGroupAdder();
-		
+		gui.getTable().initTableGroup(data.createTableListGroup(id));
 		
 	}
 
