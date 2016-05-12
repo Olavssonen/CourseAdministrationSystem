@@ -11,6 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -69,7 +70,7 @@ public class GUI {
 
 	private Table table1;
 	private JLabel groupLabel;
-	private JLabel createdLabel;
+	private JList createdList;
 	private JLabel titleLabel;
 	private JMenu addMenu;
 	private JMenuItem addItem;
@@ -204,11 +205,11 @@ public class GUI {
 		titleLabel.setBounds(350, 90, 140, 25);
 		coursePanel.add(titleLabel);
 		
-		createdLabel = new JLabel();
-		createdLabel.setBounds(350, 125, 200,240);
+		createdList = new JList();
+		createdList.setBounds(350, 125, 200,240);
 //		createdLabel.setBackground(Color.blue);
 //		createdLabel.setOpaque(true);
-		coursePanel.add(createdLabel);
+		coursePanel.add(createdList);
 
 		courseFrame.add(coursePanel);
 		listener = new Listener(this, data);
@@ -415,8 +416,8 @@ public class GUI {
 	public JLabel getWeightLabel() {
 		return weightLabel;
 	}
-	public JLabel getCreatedLabel() {
-		return createdLabel;
+	public JList getCreatedLabel() {
+		return createdList;
 	}
 	public JMenuItem getAddItem() {
 		return addItem;
