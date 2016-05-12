@@ -152,11 +152,11 @@ public class Table implements TableModelListener{
 	        TableModel model = (TableModel)e.getSource();
 	        String columnName = model.getColumnName(column);	        	        	      
 	        Object input = model.getValueAt(row, column);
-
-	        if(input.toString().equals("A") || input.toString().equals("B") ||  input.toString().equals("C")
-	        		|| input.toString().equals("D") || input.toString().equals("E") || input.toString().equals("F")) {
+	        
+//	        if(input.toString().equals("A") || input.toString().equals("B") ||  input.toString().equals("C")
+//	        		|| input.toString().equals("D") || input.toString().equals("E") || input.toString().equals("F")) {
 	      
-
+	        	
 	        
 	        Object student_number = model.getValueAt(row, 1);
 	        int i = (int) student_number;
@@ -164,19 +164,54 @@ public class Table implements TableModelListener{
 	     
 	        
 	        int yo = Integer.parseInt((String) input);
-	        
+//	        
+//	        if (input.toString().equals("")) {
+//				yo = 0;
+//			} else if (input.toString().equals("F")) {
+//				yo = 1;
+//			} else if (input.toString().equals("E")) {
+//				yo = 2;
+//			} else if (input.toString().equals("D")) {
+//				yo = 3;
+//			} else if (input.toString().equals("C")) {
+//				yo = 4;
+//			} else if (input.toString().equals("B")) {
+//				yo = 5;
+//			} else if (input.toString().equals("A")) {
+//				 yo = 6;
+//			}	
+//	        
 	        System.out.println("TESTER");
 	        data.gradeStudent(i, column-1, yo);
 	        
 	        updateTable();
 	        
-	        } else {
-	        	JOptionPane.showMessageDialog(null, "Not a valid grade. Use A, B, C, D, E or F",
-						"Error", JOptionPane.ERROR_MESSAGE);
+//	        } else {
+//	        	JOptionPane.showMessageDialog(null, "Not a valid grade. Use A, B, C, D, E or F",
+//						"Error", JOptionPane.ERROR_MESSAGE);
 	        }
-	        
-		}
-	    
-	
-	
+
+		
+//		public String numberToLetterGrade(String number){
+//			int letter = 0;
+//			
+//			if (input.toString.equals("")) {
+//				input = 0;
+//			} else if (input.toString.equals("F")) {
+//				input = 1;
+//			} else if (input.toString.equals("E")) {
+//				input = 2;
+//			} else if (input.toString.equals("D")) {
+//				input = 3;
+//			} else if (input.toString.equals("C")) {
+//				input = 4;
+//			} else if (input.toString.equals("B")) {
+//				input = 5;
+//			} else if (input.toString.equals("A")) {
+//				input = 6;
+//			}
+//			
+//			return input;
+//		}
+//	
 }
