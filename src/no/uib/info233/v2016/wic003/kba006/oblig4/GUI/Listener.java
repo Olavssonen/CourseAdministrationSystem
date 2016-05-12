@@ -138,9 +138,7 @@ public class Listener implements ActionListener {
 	    gui.getWeightLabel().setText("Gradeweight remaining: "+data.checkWeigthParts());
 		gui.getWeightLabel().revalidate();
 		gui.getWeightLabel().repaint();
-//		gui.getCreatedLabel().setText("<html>" + gui.getPartField().getText() +"<br></html>" );
-		gui.getCreatedLabel().revalidate();
-	    gui.getCreatedLabel().repaint();
+		gui.refreshList();
 	}
 	private void addStudentBtnPushed() {
 		data.addStudent(gui.getFirstName().getText(), gui.getLastName().getText());

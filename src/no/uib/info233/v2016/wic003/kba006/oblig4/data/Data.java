@@ -353,4 +353,7 @@ public class Data {
 		
 		return columnNames;
 	}
+	public ArrayList<Part> getParts() {
+		return parts;
+	}
 }

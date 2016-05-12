@@ -7,6 +7,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+import javax.naming.ldap.PagedResultsControl;
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -149,11 +150,7 @@ public class GUI {
 		table1 = new Table(mainFrame, data);
 
 	}
-	public void test() {
-		mainFrame.dispose();
-		table1 = new Table(mainFrame, data);
-	
-	}
+
 
 	/**
 	 * initCourseComponents method Method initializing components for the course
@@ -215,18 +212,30 @@ public class GUI {
 		titleLabel.setBounds(350, 90, 140, 25);
 		coursePanel.add(titleLabel);
 		
-		createdList = new JList();
-		createdList.setBounds(350, 125, 200,240);
-//		createdLabel.setBackground(Color.blue);
-//		createdLabel.setOpaque(true);
-		coursePanel.add(createdList);
-
+		createList();
 		courseFrame.add(coursePanel);
 		listener = new Listener(this, data);
 		courseButton.addActionListener(listener);
 		addButton.addActionListener(listener);
 
 
+	}
+	public void createList() {
+		String[] partsList = new String[data.getPartsSize()];
+		
+		for (int i = 0; i < data.getPartsSize(); i++) {
+			
+			partsList[i] = data.getParts().get(i).getName();
+		}
+		
+		createdList = new JList(partsList);
+		createdList.setBounds(400, 150, 100, 300);	
+		coursePanel.add(createdList);
+	}
+	public void refreshList() {
+		
+		createdList.revalidate();
+		createdList.repaint();
 	}
 
 	/**
@@ -434,7 +443,7 @@ public class GUI {
 	public JLabel getWeightLabel() {
 		return weightLabel;
 	}
-	public JList getCreatedLabel() {
+	public JList getcreatedList() {
 		return createdList;
 	}
 	public JMenuItem getAddItem() {
