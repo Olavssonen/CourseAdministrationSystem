@@ -149,7 +149,7 @@ public class GUI {
 	 */
 	public void initMainGUI() {
 		courseFrame.dispose();
-		mainFrame = new JFrame("Grader");
+		mainFrame = new JFrame(nameField.getText());
 		mainFrame.setSize(850, 600);
 
 		createMenu();
