@@ -3,6 +3,8 @@ package no.uib.info233.v2016.wic003.kba006.oblig4.data;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+import javax.swing.table.AbstractTableModel;
+
 import no.uib.info233.v2016.wic003.kba006.oblig4.SQL.SQLCommunicator;
 
 public class Data {
@@ -28,7 +30,6 @@ public class Data {
 		return candidates;
 		
 	}
-	
 	
 	public Data(SQLCommunicator com) {
 
@@ -377,4 +378,12 @@ public class Data {
 	public ArrayList<Part> getParts() {
 		return parts;
 	}
+	
+	public String[] getColumnNames() {
+		String[] columnNames = new String[parts.size() + 3];
+		return columnNames;
+	}
+	
+	
+
 }

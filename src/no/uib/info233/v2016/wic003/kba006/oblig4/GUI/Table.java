@@ -12,6 +12,7 @@ import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
+import javax.swing.table.TableRowSorter;
 
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 
@@ -19,8 +20,9 @@ public class Table implements TableModelListener{
 	
 	private JScrollPane tableScrollPane;
 	private JPanel tablePanel;
-	
+	final TableRowSorter<TableModel> sorter;
 	JTable table = new JTable();
+	final TableModel model;
 	
 	JFrame mainFrame;
 	Data data;
@@ -33,6 +35,11 @@ public class Table implements TableModelListener{
 		
 		this.mainFrame = mainFrame; 
 		this.data = data;
+		model = new DefaultTableModel(data.createTableList(), data.findColumnNames());
+	    sorter = new TableRowSorter<TableModel>(model);
+		table.setRowSorter(sorter);
+		
+		
 		
 		initTable();
 		table.getModel().addTableModelListener(this);
@@ -214,4 +221,7 @@ public class Table implements TableModelListener{
 //			return input;
 //		}
 //	
+ public  TableRowSorter<TableModel> getSorter() {
+	 return sorter;
+ }
 }

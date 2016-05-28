@@ -5,6 +5,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import javax.swing.RowFilter;
 
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 
@@ -29,6 +30,8 @@ public class Listener implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == gui.getStudentItem())
 			studentItemPushed();
+		else if (e.getSource() == gui.getSearchButton()) 
+		    searchButtonPushed();
 		else if (e.getSource() == gui.getNameItem())
 			nameItemPushed();
 		else if (e.getSource() == gui.getPartGradeItem())
@@ -89,8 +92,34 @@ public class Listener implements ActionListener {
 	 * If the studentItem is pushed, create a popup window
 	 */
 	public void studentItemPushed() {
-		JOptionPane.showInputDialog(null, "Search for students by name", "Search", JOptionPane.PLAIN_MESSAGE);
+		gui.createSearchStudentWindow();
 
+	}
+	
+	public void searchButtonPushed() {
+		System.out.println("Search button pushed.");
+		
+		String text = gui.getStudentNameField().getText();
+		if(text.length() == 0) {
+			gui.getTable().getSorter().setRowFilter(null);
+			System.out.println("Length was null");
+		} else {
+			gui.getTable().getSorter().setRowFilter(RowFilter.regexFilter(text));
+			System.out.println("Length was not null");
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 	}
 	/**
 	 * nameItemPushed method
@@ -122,6 +151,7 @@ public class Listener implements ActionListener {
 			JOptionPane.showMessageDialog(null, "You need to create more course parts",
 					"Error", JOptionPane.ERROR_MESSAGE);
 		else {
+	    gui.getCourseFrame().dispose();
 		gui.initMainGUI();
 		
 		System.out.println("Course created. Course Name: "+gui.getNameField().getText());

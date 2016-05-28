@@ -37,7 +37,6 @@ import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
  */
 public class GUI {
 
-
 	private static final long serialVersionUID = 1L;
 	private JMenuBar menuBar;
 	private JMenu menu;
@@ -60,7 +59,7 @@ public class GUI {
 	private JTextField nameField;
 	private JLabel nameLabel;
 	private JLabel partLabel;
-	private Integer[] gradeInts = { 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80 };
+	private Integer[] gradeInts = { 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 100 };
 	private String[] groupboolean = { "Yes", "No" };
 	private JTextField partField;
 	private JComboBox gradeBox;
@@ -79,7 +78,7 @@ public class GUI {
 	private JLabel titleLabel;
 	private JMenu addMenu;
 	private JMenuItem addItem;
-	private JFrame studentFrame;
+	private JFrame studentAddFrame;
 	private JTextField firstName;
 	private JTextField lastName;
 	private JPanel studentPanel;
@@ -89,27 +88,30 @@ public class GUI {
 	private JMenuItem addGroup;
 	private ArrayList<JMenuItem> groupParts = new ArrayList<JMenuItem>();
 	private DefaultListModel listmodel;
-	
-	public JMenuItem getAddGroupButton(){
+	private boolean courseCreated = true;
+	private String courseName;
+	private JFrame searchFrame;
+	private JPanel searchPanel;
+	private JTextField studentName;
+	private JButton searchStudentBtn;
+
+	public JMenuItem getAddGroupButton() {
 		return addGroup;
 	}
-	
-	public void addGroupAdder(){
+
+	public void addGroupAdder() {
 		addGroup = new JMenuItem("Add Group");
 		getAddMenu().add(addGroup);
 		addGroup.addActionListener(listener);
 		mainFrame.setJMenuBar(menuBar);
-		
-		
-		
+
 	}
-	
-	public ArrayList<JMenuItem> getGroupParts(){
+
+	public ArrayList<JMenuItem> getGroupParts() {
 		return groupParts;
 	}
-	
-	
-	public Table getTable(){
+
+	public Table getTable() {
 		return table1;
 	}
 
@@ -118,8 +120,16 @@ public class GUI {
 	 */
 	public GUI(Data data) {
 		this.data = data;
-		initCourseSetUp();
+
+//		if(data.checkWeigthParts() > 0) {
+			initCourseSetUp();
+//			
+//	} else {
+//		initMainGUI();
+//
+//	}
 	}
+	
 
 	/**
 	 * initCourseSetUp(); Method initializing the course setup GUI
@@ -138,8 +148,8 @@ public class GUI {
 
 	public void initGroupTable() {
 
-//		GroupTable groupTable = new GroupTable(mainFrame, data);
-		
+		// GroupTable groupTable = new GroupTable(mainFrame, data);
+
 		mainFrame.revalidate();
 		mainFrame.repaint();
 	}
@@ -148,8 +158,8 @@ public class GUI {
 	 * initGUI method Method initializing the GUI
 	 */
 	public void initMainGUI() {
-		courseFrame.dispose();
-		mainFrame = new JFrame(nameField.getText());
+		
+		mainFrame = new JFrame("Course");
 		mainFrame.setSize(850, 600);
 
 		createMenu();
@@ -161,12 +171,11 @@ public class GUI {
 		nameItem.addActionListener(listener);
 		partGradeItem.addActionListener(listener);
 		totalGradeItem.addActionListener(listener);
-//		groupsItem.addActionListener(listener);
-	    addItem.addActionListener(listener);
+		// groupsItem.addActionListener(listener);
+		addItem.addActionListener(listener);
 		table1 = new Table(mainFrame, data);
 
 	}
-
 
 	/**
 	 * initCourseComponents method Method initializing components for the course
@@ -180,7 +189,7 @@ public class GUI {
 		courseButton.setBounds(10, 300, 150, 25);
 		courseButton.setVisible(true);
 		coursePanel.add(courseButton);
-		
+
 		nameLabel = new JLabel("Course name:");
 		nameLabel.setBounds(10, 30, 150, 25);
 		coursePanel.add(nameLabel);
@@ -205,63 +214,56 @@ public class GUI {
 		gradeBox.setSelectedIndex(0);
 		gradeBox.setBounds(90, 150, 50, 25);
 		coursePanel.add(gradeBox);
-		
+
 		groupBox = new JComboBox(groupboolean);
 		groupBox.setSelectedIndex(0);
 		groupBox.setBounds(190, 200, 50, 25);
 		coursePanel.add(groupBox);
-		
-		
+
 		weightLabel = new JLabel();
 		weightLabel.setText("Gradeweight remaining: " + data.checkWeigthParts());
 		weightLabel.setBounds(170, 120, 170, 25);
 		coursePanel.add(weightLabel);
-		
+
 		groupLabel = new JLabel("Group required for course part: ");
 		groupLabel.setBounds(10, 200, 200, 25);
 		coursePanel.add(groupLabel);
-		
+
 		addButton = new JButton("Add course part");
 		addButton.setBounds(10, 250, 130, 25);
 		coursePanel.add(addButton);
-		
+
 		titleLabel = new JLabel("Course parts created:");
 		titleLabel.setBounds(350, 90, 140, 25);
 		coursePanel.add(titleLabel);
-		
+
 		createList();
 		courseFrame.add(coursePanel);
 		listener = new Listener(this, data);
 		courseButton.addActionListener(listener);
 		addButton.addActionListener(listener);
-		
-		
-
-
 
 	}
-	
-	public void groupAdder(){
-		
+
+	public void groupAdder() {
+
 		GroupAdder groupAdder = new GroupAdder(data, this, listener);
-		
+
 	}
-	
+
 	public void createList() {
 		String[] partsList = new String[data.getPartsSize()];
-		
+
 		for (int i = 0; i < data.getPartsSize(); i++) {
-			
+
 			partsList[i] = data.getParts().get(i).getName();
 		}
-		
-		
+
 		listmodel = new DefaultListModel();
 		createdList = new JList(listmodel);
-		createdList.setBounds(350, 120, 300, 250);	
+		createdList.setBounds(350, 120, 300, 250);
 		coursePanel.add(createdList);
 	}
-
 
 	/**
 	 * Creates a table
@@ -285,15 +287,15 @@ public class GUI {
 	//
 	// frame.getContentPane().add(tableScrollPane, BorderLayout.CENTER);
 	// }
-	
-	private JMenuBar getMenuBar(){
+
+	private JMenuBar getMenuBar() {
 		return menuBar;
 	}
-	
-	
-	private JMenu getAddMenu(){
+
+	private JMenu getAddMenu() {
 		return addMenu;
 	}
+
 	/**
 	 * createMenu method Method creating the main menu of the application
 	 */
@@ -317,72 +319,103 @@ public class GUI {
 
 		totalGradeItem = new JMenuItem("Total grade");
 		sortMenu.add(totalGradeItem);
-//
-//		groupsMenu = new JMenu("Groups");
-//		menuBar.add(groupsMenu);
-//
-//			groupsItem = new JMenuItem("Groups");
-//			groupsMenu.add(groupsItem);
-//		
-//		for (int i = 0; i < data.getPartsSize(); i++) {
-//			
-//			if(data.getParts().get(i).getGroupBoolean()){
-//			JMenuItem part = new JMenuItem(data.getParts().get(i).getName());
-//				String string = "groupPart" + i;
-//			part.addActionListener(listener);
-//			groupsMenu.add(part);
-//			groupParts.add(part);
-//			}
-//			else{groupParts.add(null);}
-//			
-//		}
-		
+		//
+		// groupsMenu = new JMenu("Groups");
+		// menuBar.add(groupsMenu);
+		//
+		// groupsItem = new JMenuItem("Groups");
+		// groupsMenu.add(groupsItem);
+		//
+		// for (int i = 0; i < data.getPartsSize(); i++) {
+		//
+		// if(data.getParts().get(i).getGroupBoolean()){
+		// JMenuItem part = new JMenuItem(data.getParts().get(i).getName());
+		// String string = "groupPart" + i;
+		// part.addActionListener(listener);
+		// groupsMenu.add(part);
+		// groupParts.add(part);
+		// }
+		// else{groupParts.add(null);}
+		//
+		// }
+
 		addMenu = new JMenu("Add");
 		menuBar.add(addMenu);
-		
+
 		addItem = new JMenuItem("Student");
 		addMenu.add(addItem);
 
 		mainFrame.setJMenuBar(menuBar);
 
 	}
-	
+
 	public void createAddStudentWindow() {
-		studentFrame = new JFrame("Add Student");
-		studentFrame.setSize(300, 300);
-		studentFrame.setVisible(true);
-		studentFrame.setLocationRelativeTo(null);
-		
-		initStudentWindowComponents();
+		studentAddFrame = new JFrame("Add Student");
+		studentAddFrame.setSize(300, 300);
+		studentAddFrame.setVisible(true);
+		studentAddFrame.setLocationRelativeTo(null);
+
+		initAddStudentComponents();
 		addStudentBtn.addActionListener(listener);
 	}
-	public void initStudentWindowComponents() {
+	
+	public void createSearchStudentWindow() {
+		searchFrame = new JFrame("Add Student");
+		searchFrame.setSize(300, 300);
+		searchFrame.setVisible(true);
+		searchFrame.setLocationRelativeTo(null);
+
+		initSearchStudentComponents();
+		searchStudentBtn.addActionListener(listener);
+	}
+
+	public void initAddStudentComponents() {
 		studentPanel = new JPanel();
 		studentPanel.setLayout(null);
-		studentFrame.add(studentPanel);
-		
+		studentAddFrame.add(studentPanel);
+
 		firstNLabel = new JLabel("First name: ");
 		firstNLabel.setBounds(10, 10, 150, 25);
 		studentPanel.add(firstNLabel);
-		
+
 		lastNLabel = new JLabel("Last name: ");
 		lastNLabel.setBounds(10, 50, 150, 25);
 		studentPanel.add(lastNLabel);
-		
+
 		firstName = new JTextField();
 		firstName.setBounds(110, 10, 150, 25);
 		studentPanel.add(firstName);
-		
+
 		lastName = new JTextField();
 		lastName.setBounds(110, 50, 150, 25);
 		studentPanel.add(lastName);
-		
+
 		addStudentBtn = new JButton("Add Student");
 		addStudentBtn.setBounds(10, 90, 150, 25);
 		studentPanel.add(addStudentBtn);
-		
-	}
 
+	}
+	
+	public void initSearchStudentComponents() {
+		
+		searchPanel = new JPanel();
+		searchPanel.setLayout(null);
+		searchFrame.add(searchPanel);
+
+		nameLabel = new JLabel("Name: ");
+		nameLabel.setBounds(10, 10, 150, 25);
+		searchPanel.add(nameLabel);
+
+		studentName = new JTextField();
+		studentName.setBounds(110, 10, 150, 25);
+		searchPanel.add(studentName);
+
+
+		searchStudentBtn = new JButton("Search for student");
+		searchStudentBtn.setBounds(10, 90, 150, 25);
+		searchPanel.add(searchStudentBtn);
+
+	}
 
 	/**
 	 * getStudentItem Getter for the menuitem "studentItem"
@@ -391,6 +424,15 @@ public class GUI {
 	 */
 	public JMenuItem getStudentItem() {
 		return studentItem;
+	}
+	
+	/**
+	 * getSearchButton Getter for the button "searchStudentBtn"
+	 * 
+	 * @return searchStudentBtn. The button clicked on to search for a student
+	 */
+	public JButton getSearchButton() {
+		return searchStudentBtn;
 	}
 
 	/**
@@ -468,7 +510,7 @@ public class GUI {
 	/**
 	 * getNameField Getter for the textfield nameField
 	 * 
-	 * @return nameField. The textfield "nameField"
+	 * @return nameField. The textfield "nameField". Field for the coursename.
 	 */
 	public JTextField getNameField() {
 		return nameField;
@@ -477,6 +519,7 @@ public class GUI {
 	public JMenuItem getGroupsItem() {
 		return groupsItem;
 	}
+
 	public JComboBox getGroupBox() {
 		return groupBox;
 	}
@@ -484,9 +527,11 @@ public class GUI {
 	public JLabel getWeightLabel() {
 		return weightLabel;
 	}
+
 	public JList getCreatedList() {
 		return createdList;
 	}
+
 	public JMenuItem getAddItem() {
 		return addItem;
 	}
@@ -498,12 +543,21 @@ public class GUI {
 	public JTextField getFirstName() {
 		return firstName;
 	}
+
 	public JTextField getLastName() {
 		return lastName;
 	}
+
 	public DefaultListModel getListModel() {
 		return listmodel;
 	}
 	
-	
+	public JFrame getCourseFrame() {
+		return courseFrame;
+	}
+
+	public JTextField getStudentNameField() {
+		return studentName;
+	}
+
 }
