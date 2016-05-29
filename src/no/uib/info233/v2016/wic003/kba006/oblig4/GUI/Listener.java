@@ -30,7 +30,7 @@ public class Listener implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == gui.getStudentItem())
 			studentItemPushed();
-		else if (e.getSource() == gui.getSearchButton()) 
+		else if (e.getSource() == gui.getTestButton()) 
 		    searchButtonPushed();
 		else if (e.getSource() == gui.getNameItem())
 			nameItemPushed();
@@ -99,13 +99,14 @@ public class Listener implements ActionListener {
 	public void searchButtonPushed() {
 		System.out.println("Search button pushed.");
 		
-		String text = gui.getStudentNameField().getText();
+		String text = gui.getSearchText().getText();
 		if(text.length() == 0) {
-			gui.getTable().getSorter().setRowFilter(null);
+//			gui.getTable().getSorter().setRowFilter(null);
 			System.out.println("Length was null");
 		} else {
-			gui.getTable().getSorter().setRowFilter(RowFilter.regexFilter(text));
+//			gui.getTable().getSorter().setRowFilter(RowFilter.regexFilter(text));
 			System.out.println("Length was not null");
+			
 		}
 		
 		

@@ -51,7 +51,6 @@ public class GUI {
 	private JFrame mainFrame;
 	private JMenuItem studentItem;
 	private Listener listener;
-	private JTable table;
 	private JPanel tablePanel;
 	private JScrollPane tableScrollPane;
 	private JButton courseButton;
@@ -94,6 +93,8 @@ public class GUI {
 	private JPanel searchPanel;
 	private JTextField studentName;
 	private JButton searchStudentBtn;
+	private JButton testbutton;
+	private JTextField searchText;
 
 	public JMenuItem getAddGroupButton() {
 		return addGroup;
@@ -341,6 +342,13 @@ public class GUI {
 
 		addMenu = new JMenu("Add");
 		menuBar.add(addMenu);
+		
+//		testbutton = new JButton("Test");
+//		testbutton.addActionListener(listener);
+//		mainFrame.add(testbutton, BorderLayout.NORTH);
+//		
+//		searchText = new JTextField();
+//		mainFrame.add(searchText, BorderLayout.SOUTH);
 
 		addItem = new JMenuItem("Student");
 		addMenu.add(addItem);
@@ -558,6 +566,12 @@ public class GUI {
 
 	public JTextField getStudentNameField() {
 		return studentName;
+	}
+	public JButton getTestButton() {
+		return testbutton;
+	}
+	public JTextField getSearchText() {
+		return searchText;
 	}
 
 }
