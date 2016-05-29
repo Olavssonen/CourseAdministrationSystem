@@ -1,15 +1,10 @@
 package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.List;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-import javax.naming.ldap.PagedResultsControl;
-import javax.swing.AbstractButton;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -19,13 +14,10 @@ import javax.swing.JList;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.WindowConstants;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.RowFilter;
 
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 
@@ -37,22 +29,15 @@ import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
  */
 public class GUI {
 
-	private static final long serialVersionUID = 1L;
 	private JMenuBar menuBar;
-	private JMenu menu;
-	private JMenu submenu;
-	private JMenu menuItem;
 	private JMenu sortMenu;
 	private JMenuItem nameItem;
-	private JMenu searchMenu;
 	private JMenuItem partGradeItem;
 	private JMenuItem totalGradeItem;
 	private JFrame courseFrame;
 	private JFrame mainFrame;
 	private JMenuItem studentItem;
 	private Listener listener;
-	private JPanel tablePanel;
-	private JScrollPane tableScrollPane;
 	private JButton courseButton;
 	private JPanel coursePanel;
 	private JTextField nameField;
@@ -68,7 +53,6 @@ public class GUI {
 	private JLabel boxLabel;
 	private Data data;
 	private JLabel weightLabel;
-	private JMenu groupsMenu;
 	private JMenuItem groupsItem;
 
 	private Table table1;
@@ -87,14 +71,9 @@ public class GUI {
 	private JMenuItem addGroup;
 	private ArrayList<JMenuItem> groupParts = new ArrayList<JMenuItem>();
 	private DefaultListModel listmodel;
-	private boolean courseCreated = true;
-	private String courseName;
-	private JFrame searchFrame;
-	private JPanel searchPanel;
 	private JTextField studentName;
-	private JButton searchStudentBtn;
-	private JButton testbutton;
 	private JTextField searchText;
+	private JButton searchButton;
 
 	public JMenuItem getAddGroupButton() {
 		return addGroup;
@@ -122,15 +101,14 @@ public class GUI {
 	public GUI(Data data) {
 		this.data = data;
 
-//		if(data.checkWeigthParts() > 0) {
-			initCourseSetUp();
-//			
-//	} else {
-//		initMainGUI();
-//
-//	}
+		// if(data.checkWeigthParts() > 0) {
+		initCourseSetUp();
+		//
+		// } else {
+		// initMainGUI();
+		//
+		// }
 	}
-	
 
 	/**
 	 * initCourseSetUp(); Method initializing the course setup GUI
@@ -159,16 +137,15 @@ public class GUI {
 	 * initGUI method Method initializing the GUI
 	 */
 	public void initMainGUI() {
-		
+
 		mainFrame = new JFrame("Course");
 		mainFrame.setSize(850, 600);
 
-		createMenu();
+		initMainGUIComponents();
 		// initTable();
 		mainFrame.setVisible(true);
 		mainFrame.setLocationRelativeTo(null);
 
-		studentItem.addActionListener(listener);
 		nameItem.addActionListener(listener);
 		partGradeItem.addActionListener(listener);
 		totalGradeItem.addActionListener(listener);
@@ -248,7 +225,7 @@ public class GUI {
 
 	public void groupAdder() {
 
-		GroupAdder groupAdder = new GroupAdder(data, this, listener);
+		new GroupAdder(data, this, listener);
 
 	}
 
@@ -300,17 +277,11 @@ public class GUI {
 	/**
 	 * createMenu method Method creating the main menu of the application
 	 */
-	private void createMenu() {
+	private void initMainGUIComponents() {
 		menuBar = new JMenuBar();
 
 		sortMenu = new JMenu("Sort");
 		menuBar.add(sortMenu);
-
-		searchMenu = new JMenu("Search");
-		menuBar.add(searchMenu);
-
-		studentItem = new JMenuItem("Student");
-		searchMenu.add(studentItem);
 
 		nameItem = new JMenuItem("Names");
 		sortMenu.add(nameItem);
@@ -342,16 +313,20 @@ public class GUI {
 
 		addMenu = new JMenu("Add");
 		menuBar.add(addMenu);
-		
-//		testbutton = new JButton("Test");
-//		testbutton.addActionListener(listener);
-//		mainFrame.add(testbutton, BorderLayout.NORTH);
-//		
-//		searchText = new JTextField();
-//		mainFrame.add(searchText, BorderLayout.SOUTH);
 
 		addItem = new JMenuItem("Student");
 		addMenu.add(addItem);
+
+//		JPanel panel = new JPanel(new BorderLayout());
+//		JLabel searchlabel = new JLabel("Search for student");
+//		panel.add(searchlabel, BorderLayout.WEST);
+//		searchText = new JTextField();
+//		panel.add(searchText, BorderLayout.CENTER);
+//		mainFrame.add(panel, BorderLayout.NORTH);
+//		
+//		searchButton = new JButton("Search");
+//		searchButton.addActionListener(listener);
+//		mainFrame.add(searchButton, BorderLayout.SOUTH);
 
 		mainFrame.setJMenuBar(menuBar);
 
@@ -365,16 +340,6 @@ public class GUI {
 
 		initAddStudentComponents();
 		addStudentBtn.addActionListener(listener);
-	}
-	
-	public void createSearchStudentWindow() {
-		searchFrame = new JFrame("Add Student");
-		searchFrame.setSize(300, 300);
-		searchFrame.setVisible(true);
-		searchFrame.setLocationRelativeTo(null);
-
-		initSearchStudentComponents();
-		searchStudentBtn.addActionListener(listener);
 	}
 
 	public void initAddStudentComponents() {
@@ -403,27 +368,6 @@ public class GUI {
 		studentPanel.add(addStudentBtn);
 
 	}
-	
-	public void initSearchStudentComponents() {
-		
-		searchPanel = new JPanel();
-		searchPanel.setLayout(null);
-		searchFrame.add(searchPanel);
-
-		nameLabel = new JLabel("Name: ");
-		nameLabel.setBounds(10, 10, 150, 25);
-		searchPanel.add(nameLabel);
-
-		studentName = new JTextField();
-		studentName.setBounds(110, 10, 150, 25);
-		searchPanel.add(studentName);
-
-
-		searchStudentBtn = new JButton("Search for student");
-		searchStudentBtn.setBounds(10, 90, 150, 25);
-		searchPanel.add(searchStudentBtn);
-
-	}
 
 	/**
 	 * getStudentItem Getter for the menuitem "studentItem"
@@ -433,14 +377,14 @@ public class GUI {
 	public JMenuItem getStudentItem() {
 		return studentItem;
 	}
-	
+
 	/**
 	 * getSearchButton Getter for the button "searchStudentBtn"
 	 * 
 	 * @return searchStudentBtn. The button clicked on to search for a student
 	 */
 	public JButton getSearchButton() {
-		return searchStudentBtn;
+		return searchButton;
 	}
 
 	/**
@@ -559,7 +503,7 @@ public class GUI {
 	public DefaultListModel getListModel() {
 		return listmodel;
 	}
-	
+
 	public JFrame getCourseFrame() {
 		return courseFrame;
 	}
@@ -567,9 +511,7 @@ public class GUI {
 	public JTextField getStudentNameField() {
 		return studentName;
 	}
-	public JButton getTestButton() {
-		return testbutton;
-	}
+
 	public JTextField getSearchText() {
 		return searchText;
 	}

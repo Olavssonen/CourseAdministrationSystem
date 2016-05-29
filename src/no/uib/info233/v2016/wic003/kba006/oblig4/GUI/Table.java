@@ -25,64 +25,65 @@ import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 public class Table implements TableModelListener{
 	
 	private JScrollPane tableScrollPane;
-	private JPanel tablePanel;
+	private TableModel model;
 	private JFrame mainFrame;
 	private Data data;
 	private JTable table;
-
+	final TableRowSorter<TableModel> sorter;
+	private JPanel tablePanel;
+	
 	public Table(JFrame mainFrame, Data data){
 		
 		this.mainFrame = mainFrame; 
 		this.data = data;
-		table = new JTable();
+		
+		model = new DefaultTableModel(data.createTableList(), data.findColumnNames());
+		table = new JTable(model);
+	    sorter = new TableRowSorter<TableModel>(model);
+		table.setRowSorter(sorter);
+		
 		initTable();
 		table.getModel().addTableModelListener(this);
 		
-		Object rows[][] = { { "A", "About", 44.36 }, { "B", "Boy", 44.84 }, { "C", "Cat", 463.63 },
-		        { "D", "Day", 27.14 }, { "E", "Eat", 44.57 }, { "F", "Fail", 23.15 },
-		        { "G", "Good", 4.40 }, { "H", "Hot", 24.96 }, { "I", "Ivey", 5.45 },
-		        { "J", "Jack", 49.54 }, { "K", "Kids", 280.00 } };
-		    String columns[] = { "Symbol", "Name", "Price" };
-		    TableModel model = new DefaultTableModel(data.createTableList(), data.findColumnNames()) {
-		    	public Class getColumnClass(int column) {
-		            Class returnValue;
-		            if ((column >= 0) && (column < getColumnCount())) {
-		              returnValue = getValueAt(0, column).getClass();
-		            } else {
-		              returnValue = Object.class;
-		            }
-		            return returnValue;
-		          }
-		        };
-		        
-		       final JTable table = new JTable(model);
-		       final TableRowSorter<TableModel> sorter = new TableRowSorter<TableModel>(model);
-		       table.setRowSorter(sorter);
-		       JScrollPane pane = new JScrollPane(table);
-		       mainFrame.add(pane, BorderLayout.CENTER);
-		       
-		       JPanel panel = new JPanel(new BorderLayout());
-		       JLabel label = new JLabel("Filter");
-		       panel.add(label, BorderLayout.WEST);
-		       final JTextField filterText = new JTextField("A");
-		       panel.add(filterText, BorderLayout.CENTER);
-		       mainFrame.add(panel, BorderLayout.NORTH);;
-		       JButton button = new JButton("Filter");
-		       button.addActionListener(new ActionListener() {
-		         public void actionPerformed(ActionEvent e) {
-		           String text = filterText.getText();
-		           if (text.length() == 0) {
-		             sorter.setRowFilter(null);
-		           } else {
-		             sorter.setRowFilter(RowFilter.regexFilter(text));
-		           }
-		         }
-		       });
-		       mainFrame.add(button, BorderLayout.SOUTH);
-		       mainFrame.setSize(300, 250);
-		       mainFrame.setVisible(true);
+		TableModel model = new DefaultTableModel(data.createTableList(), data.findColumnNames()) {
+	    	public Class getColumnClass(int column) {
+	            Class returnValue;
+	            if ((column >= 0) && (column < getColumnCount())) {
+	              returnValue = getValueAt(0, column).getClass();
+	            } else {
+	              returnValue = Object.class;
+	            }
+	            return returnValue;
+	          }
+	        };
+
+	       TableRowSorter<TableModel> sorter = new TableRowSorter<TableModel>(model);
+	       table.setRowSorter(sorter);
+	       JScrollPane pane = new JScrollPane(table);
+	       mainFrame.add(pane, BorderLayout.CENTER);
+	       
+	       JPanel panel = new JPanel(new BorderLayout());
+	       JLabel label = new JLabel("Search for student");
+	       panel.add(label, BorderLayout.WEST);
+	       JTextField filterText = new JTextField();
+	       panel.add(filterText, BorderLayout.CENTER);
+	       mainFrame.add(panel, BorderLayout.NORTH);;
+	       JButton button = new JButton("Search");
+	       button.addActionListener(new ActionListener() {
+	         public void actionPerformed(ActionEvent e) {
+	           String text = filterText.getText();
+	           if (text.length() == 0) {
+	             sorter.setRowFilter(null);
+	           } else {
+	        	 RowFilter rowFilter = RowFilter.regexFilter(text);
+	             sorter.setRowFilter(rowFilter);       
+	           }
+	         }
+	       });
+	       mainFrame.add(button, BorderLayout.SOUTH);
+	       mainFrame.setSize(300, 250);
+	       mainFrame.setVisible(true);
 	}
-	
 	
 	public void dispose(){
 		table.setEnabled(false);
@@ -94,6 +95,8 @@ public class Table implements TableModelListener{
 	public void updateTable(){
 		
 		table.setModel(new DefaultTableModel(data.createTableList(), data.findColumnNames()){
+			
+			
 
 		    @Override
 		    public boolean isCellEditable(int row, int column) {
@@ -101,12 +104,17 @@ public class Table implements TableModelListener{
 		    	if(column == 0 || column == 1){
 		    		return false;
 		    	}
-
+//		    	for (int i = 0; i < data.getPartsSize(); i++) {
+//					if(column == data.getParts().get(i).getId()+1 && data.getParts().get(i).getGroupBoolean()){
+//						return false;
+//					}
+//				}
 		    	if(column == data.getPartsSize()+2){
 		    		return false;
 		    	}
 		       return true;
 		    }
+		
 		
 	});
 		table.getModel().addTableModelListener(this);
@@ -154,7 +162,7 @@ public class Table implements TableModelListener{
 	 */
 	private void createTable(Object[][] values) {
 
-		table = new JTable();
+		table = new JTable(model);
 		tablePanel = new JPanel();
 		tableScrollPane = new JScrollPane();
 		
@@ -169,13 +177,18 @@ public class Table implements TableModelListener{
 			    	if(column == 0 || column == 1){
 			    		return false;
 			    	}
-
+//			    	for (int i = 0; i < data.getPartsSize(); i++) {
+//						if(column == data.getParts().get(i).getId()+1 && data.getParts().get(i).getGroupBoolean()){
+//							return false;
+//						}
+//					}
 			    	if(column == data.getPartsSize()+2){
 			    		return false;
 			    	}
 			       return true;
 			    }
-						
+			
+			
 		});
 
 		tableScrollPane.setViewportView(table);
@@ -185,24 +198,74 @@ public class Table implements TableModelListener{
 	
 		@Override
 		public void tableChanged(TableModelEvent e) {
-
+			
+			// TODO Auto-generated method stub
 	        int row = e.getFirstRow();
 	        int column = e.getColumn();
 	        TableModel model = (TableModel)e.getSource();
 	        String columnName = model.getColumnName(column);	        	        	      
 	        Object input = model.getValueAt(row, column);
 	        
+//	        if(input.toString().equals("A") || input.toString().equals("B") ||  input.toString().equals("C")
+//	        		|| input.toString().equals("D") || input.toString().equals("E") || input.toString().equals("F")) {
+	        
 	        Object student_number = model.getValueAt(row, 1);
 	        int i = (int) student_number;
-	        	   
+	        
+	     
+	        
 	        int yo = Integer.parseInt((String) input);
-
+//	        
+//	        if (input.toString().equals("")) {
+//				yo = 0;
+//			} else if (input.toString().equals("F")) {
+//				yo = 1;
+//			} else if (input.toString().equals("E")) {
+//				yo = 2;
+//			} else if (input.toString().equals("D")) {
+//				yo = 3;
+//			} else if (input.toString().equals("C")) {
+//				yo = 4;
+//			} else if (input.toString().equals("B")) {
+//				yo = 5;
+//			} else if (input.toString().equals("A")) {
+//				 yo = 6;
+//			}	
+//	        
 	        System.out.println("TESTER");
 	        data.gradeStudent(i, column-1, yo);
 	        
 	        updateTable();
 	        
-
+//	        } else {
+//	        	JOptionPane.showMessageDialog(null, "Not a valid grade. Use A, B, C, D, E or F",
+//						"Error", JOptionPane.ERROR_MESSAGE);
 	        }
 
+		
+//		public String numberToLetterGrade(String number){
+//			int letter = 0;
+//			
+//			if (input.toString.equals("")) {
+//				input = 0;
+//			} else if (input.toString.equals("F")) {
+//				input = 1;
+//			} else if (input.toString.equals("E")) {
+//				input = 2;
+//			} else if (input.toString.equals("D")) {
+//				input = 3;
+//			} else if (input.toString.equals("C")) {
+//				input = 4;
+//			} else if (input.toString.equals("B")) {
+//				input = 5;
+//			} else if (input.toString.equals("A")) {
+//				input = 6;
+//			}
+//			
+//			return input;
+//		}
+//	
+ public  TableRowSorter<TableModel> getSorter() {
+	 return sorter;
+ }
 }

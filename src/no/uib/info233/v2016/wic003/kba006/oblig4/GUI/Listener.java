@@ -28,12 +28,10 @@ public class Listener implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		if (e.getSource() == gui.getStudentItem())
-			studentItemPushed();
-		else if (e.getSource() == gui.getTestButton()) 
-		    searchButtonPushed();
-		else if (e.getSource() == gui.getNameItem())
+		if (e.getSource() == gui.getNameItem())
 			nameItemPushed();
+		else if (e.getSource() == gui.getSearchButton())
+			searchButtonPushed();
 		else if (e.getSource() == gui.getPartGradeItem())
 			partGradeItemPushed();
 		else if (e.getSource() == gui.getTotalGradeItem())
@@ -87,41 +85,6 @@ public class Listener implements ActionListener {
 		
 	}
 
-	/**
-	 * studentItemPushed method
-	 * If the studentItem is pushed, create a popup window
-	 */
-	public void studentItemPushed() {
-		gui.createSearchStudentWindow();
-
-	}
-	
-	public void searchButtonPushed() {
-		System.out.println("Search button pushed.");
-		
-		String text = gui.getSearchText().getText();
-		if(text.length() == 0) {
-//			gui.getTable().getSorter().setRowFilter(null);
-			System.out.println("Length was null");
-		} else {
-//			gui.getTable().getSorter().setRowFilter(RowFilter.regexFilter(text));
-			System.out.println("Length was not null");
-			
-		}
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-	}
 	/**
 	 * nameItemPushed method
 	 * If the nameItem is pushed, sort by student name
@@ -190,13 +153,23 @@ public class Listener implements ActionListener {
 		gui.getListModel().addElement(gui.getPartField().getText() + " | Group required: " +  gui.getGroupBox().getSelectedItem());
 
 		
-		
 	}
 	private void addStudentBtnPushed() {
 		data.addStudent(gui.getFirstName().getText(), gui.getLastName().getText());
 		gui.getTable().updateTable();
 	}
 	
+	private void searchButtonPushed() {
+		String text = gui.getSearchText().getText();
+        if (text.length() == 0) {
+          gui.getTable().getSorter().setRowFilter(null);
+   
+        } else {
+     	 RowFilter rowFilter = RowFilter.regexFilter(text);
+     	gui.getTable().getSorter().setRowFilter(rowFilter); 
+     	System.out.println("H2");
+	}
 	
 	
+	}
 }
