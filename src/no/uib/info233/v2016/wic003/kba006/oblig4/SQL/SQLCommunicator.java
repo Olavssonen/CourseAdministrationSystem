@@ -15,6 +15,11 @@ import no.uib.info233.v2016.wic003.kba006.oblig4.data.Group;
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Part;
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Student;
 
+/**
+ * SQLCommunicator class. The communicator for the application
+ * @author wic003, kba006
+ *
+ */
 public class SQLCommunicator {
 
 	Connection conn = null;
@@ -67,8 +72,8 @@ public class SQLCommunicator {
 
 	/**
 	 * Find and return the grade for a specific student in a specific part of the course. If there is no grade available in the DB it returns 0.
-	 * @param StudentId
-	 * @param partId
+	 * @param StudentId the id of the student
+	 * @param partId the id of the part
 	 * @return the grade or 0 if there is no grade
 	 */
 	public int getStudentPartGrade(int StudentId, int partId){
@@ -131,8 +136,8 @@ public class SQLCommunicator {
 	 * 
 	 * @param id
 	 *            - unique student id
-	 * @param fName
-	 * @param lName
+	 * @param fName the first name of the student
+	 * @param lName the last name of the student
 	 * @throws SQLException
 	 */
 	public void addStudent(int id, String fName, String lName) {
@@ -153,9 +158,9 @@ public class SQLCommunicator {
 	
 	/**
 	 * Adds a group to the DB. Check if the group already exist
-	 * @param groupId
-	 * @param partId
-	 * @param members
+	 * @param groupId the group id 
+	 * @param partId the id of the part
+	 * @param members the members
 	 */
 	public void addGroup(int groupId, int partId, ArrayList<Student> members){
 		
@@ -178,6 +183,11 @@ public class SQLCommunicator {
 		
 	}
 	
+	/**
+	 * Adds student to part
+	 * @param student_id the id of the student
+	 * @param part_id the id of the part
+	 */
 	public void addStudentToPart(int student_id, int part_id){
 		
 		try {
@@ -199,9 +209,9 @@ public class SQLCommunicator {
 	
 	/**
 	 * Adds members to a group. Check if any of the student already is present. 
-	 * @param groupId
-	 * @param partId
-	 * @param members
+	 * @param groupId the id of the group
+	 * @param partId the id of the part
+	 * @param members the members
 	 */
 	public void addMembersToGroup(int groupId,int partId,  ArrayList<Student> members){
 		
@@ -228,6 +238,11 @@ public class SQLCommunicator {
 		
 	}
 	
+	/**
+	 * getAllGrades. Gets all the grades of the student
+	 * @param studentNumber the id of the student
+	 * @return
+	 */
 	public ArrayList<Integer> getAllGrades(int studentNumber){
 		
 		ArrayList<Integer> grades = new ArrayList<Integer>();
@@ -256,9 +271,9 @@ public class SQLCommunicator {
 	/**
 	 * Adds a part to the DB. Checks if the part already exist
 	 * 
-	 * @param id
-	 * @param name
-	 * @param weigth
+	 * @param id the id of the part
+	 * @param name the name of the part
+	 * @param weigth the weight of the part
 	 */
 	public void addPart(int id, String name, int weigth, int group) {
 
@@ -301,8 +316,8 @@ public class SQLCommunicator {
 	/**
 	 * Sets the grade for one student
 	 * 
-	 * @param id
-	 * @param grade
+	 * @param id the id of the student
+	 * @param grade the grade of the student
 	 * @throws SQLException
 	 */
 	public void setGradeNew(int student_id, int part_id, int grade) throws SQLException {
@@ -316,6 +331,13 @@ public class SQLCommunicator {
 
 	}
 	
+	/**
+	 * initGrading. Initializes the grading
+	 * @param student_id the id of the student
+	 * @param part_id the id of the part
+	 * @param grade the grade
+	 * @throws SQLException
+	 */
 	public void initGrading(int student_id, int part_id, int grade) throws SQLException{
 		
 		String query = "INSERT INTO GRADE VALUES (" + student_id + " , " + part_id + " , " + grade + ")";
@@ -324,6 +346,14 @@ public class SQLCommunicator {
 		
 	}
 	
+	/**
+	 * setGrade. Setter.
+	 * Sets the grade.
+	 * @param student_id the id of the student
+	 * @param part_id the id of the part
+	 * @param grade the grade
+	 * @throws SQLException
+	 */
 	public void setGrade(int student_id, int part_id, int grade) throws SQLException {
 
 		
@@ -372,7 +402,7 @@ public class SQLCommunicator {
 	/**
 	 * Retrieves all the group members from a specific group
 	 * 
-	 * @param group_id
+	 * @param group_id the id of the group
 	 * @return a list with all the id of all the members
 	 * @throws SQLException
 	 */
@@ -395,6 +425,11 @@ public class SQLCommunicator {
 
 	}
 
+	/**
+	 * findGroupParts. Finds the parts for the groups
+	 * @return the groupParts.
+	 * @throws SQLException
+	 */
 	public ArrayList<Integer> findGroupParts() throws SQLException{
 		ArrayList<Integer> groupParts = new ArrayList<Integer>();
 		
@@ -417,7 +452,7 @@ public class SQLCommunicator {
 	 * Retrieves all the groups from the database and transfers it to an
 	 * ArrayList
 	 * 
-	 * @param parts
+	 * @param parts the course parts
 	 * @return all groups in the database
 	 * @throws SQLException
 	 */
@@ -445,7 +480,7 @@ public class SQLCommunicator {
 	 * Retrieves all the groups from the database and transfers it to an
 	 * ArrayList
 	 * 
-	 * @param parts
+	 * @param parts the courseparts
 	 * @return all groups in the database
 	 * @throws SQLException
 	 */

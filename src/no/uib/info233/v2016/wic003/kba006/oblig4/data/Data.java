@@ -3,10 +3,13 @@ package no.uib.info233.v2016.wic003.kba006.oblig4.data;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-import javax.swing.table.AbstractTableModel;
-
 import no.uib.info233.v2016.wic003.kba006.oblig4.SQL.SQLCommunicator;
 
+/**
+ * Data class. Class representing the data of the table.
+ * @author wic003, kba006
+ *
+ */
 public class Data {
 
 	ArrayList<Group> groups = new ArrayList<Group>();
@@ -15,22 +18,12 @@ public class Data {
 	SQLCommunicator com;
 	Grading grading = new Grading();
 
-	public ArrayList<Student> findPossibleStudents(int part_id){
-		ArrayList<Student> candidates = new ArrayList<Student>();
-		
-		for (int i = 0; i < students.size(); i++) {
-			if(students.get(i).getJoinedGroupId().contains(part_id)){
-				
-			}
-			else{
-				candidates.add(students.get(i));
-			}
-		}
-		
-		return candidates;
-		
-	}
 	
+	
+	/**
+	 * Constructor for the data class
+	 * @param com the communicator
+	 */
 	public Data(SQLCommunicator com) {
 
 		this.com = com;
@@ -45,6 +38,27 @@ public class Data {
 		// addGroupsToPart();
 		// System.out.println(parts.get(1).getGroups().get(1).getGroupId());
 		// System.out.println(finalGrade(1));
+	}
+	
+	/**
+	 * findPossibleStudents
+	 * @param part_id the id of the part
+	 * @return candidates. The students
+	 */
+	public ArrayList<Student> findPossibleStudents(int part_id){
+		ArrayList<Student> candidates = new ArrayList<Student>();
+		
+		for (int i = 0; i < students.size(); i++) {
+			if(students.get(i).getJoinedGroupId().contains(part_id)){
+				
+			}
+			else{
+				candidates.add(students.get(i));
+			}
+		}
+		
+		return candidates;
+		
 	}
 
 	/**
@@ -62,10 +76,15 @@ public class Data {
 
 	}
 
+	/**
+	 * finalGrade
+	 * @param student_number the id of the student
+	 * @return the final grade
+	 */
 	public Integer finalGrade(int student_number) {
 		ArrayList<Integer> weigths = new ArrayList<Integer>();
 		for (int i = 0; i < parts.size(); i++) {
-			weigths.add(parts.get(i).getVekt());
+			weigths.add(parts.get(i).getWeight());
 		}
 
 		return grading.finalGrade(com.getAllGrades(student_number), weigths);
@@ -81,12 +100,17 @@ public class Data {
 		int available = 100;
 
 		for (int i = 0; i < parts.size(); i++) {
-			available = available - parts.get(i).getVekt();
+			available = available - parts.get(i).getWeight();
 		}
 		return available;
 
 	}
+	
 
+	/**
+	 * findColumnNames. Finds the column names for the table.
+	 * @return the column names.
+	 */
 	public String[] findColumnNames() {
 		// TODO
 
@@ -104,6 +128,11 @@ public class Data {
 		return columnNames;
 	}
 	
+	/**
+	 * numberToletterGrade. Converts the grade from number to letter
+	 * @param number the number value of the grade
+	 * @return letter. the grade in letter value.
+	 */
 	public String numberToLetterGrade(int number){
 		String letter = "";
 		
@@ -181,6 +210,12 @@ public class Data {
 
 	}
 
+	/**
+	 * gradeStudent. Grades the student.
+	 * @param student_id the id of the student
+	 * @param part_id the part id of the part
+	 * @param grade the grade
+	 */
 	public void gradeStudent(int student_id, int part_id, int grade) {
 
 		// if(students.get(student_id-1) == null){
@@ -296,6 +331,9 @@ public class Data {
 
 	}
 
+	/**
+	 * addGroupsToPart. Adds a group to a course part.
+	 */
 	public void addGroupsToPart() {
 
 		try {
@@ -352,14 +390,19 @@ public class Data {
 
 	}
 
+	/**
+	 * getPartsSize. Getter for the parts.size
+	 * @return parts.size. The size of the parts array.
+	 */
 	public int getPartsSize() {
 		return parts.size();
 	}
 
-	public void showGroups() {
 
-	}
-
+	/**
+	 * findColumnNamesGroup. Finds the columnNames for groups.
+	 * @return the column names. 
+	 */
 	public String[] findColumnNamesGroup() {
 
 		String[] columnNames = new String[5];
@@ -375,10 +418,18 @@ public class Data {
 		return columnNames;
 	}
 
+	/**
+	 * getParts. Getter for the parts array.
+	 * @return parts. The array parts. 
+	 */
 	public ArrayList<Part> getParts() {
 		return parts;
 	}
 	
+	/**
+	 * getColumnNames. Getter for the columnNames.
+	 * @return columnNames. The column names. 
+	 */
 	public String[] getColumnNames() {
 		String[] columnNames = new String[parts.size() + 3];
 		return columnNames;

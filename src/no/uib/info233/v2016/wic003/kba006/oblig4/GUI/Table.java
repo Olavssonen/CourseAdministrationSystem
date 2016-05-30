@@ -1,18 +1,10 @@
 package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 
 import java.awt.BorderLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.JTextField;
-import javax.swing.RowFilter;
 import javax.swing.WindowConstants;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
@@ -22,6 +14,11 @@ import javax.swing.table.TableRowSorter;
 
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 
+/**
+ * Table class. Represents the table used for showing the data.
+ * @author wic003, kba006
+ *
+ */
 public class Table implements TableModelListener{
 	
 	private JScrollPane tableScrollPane;
@@ -32,6 +29,11 @@ public class Table implements TableModelListener{
 	final TableRowSorter<TableModel> sorter;
 	private JPanel tablePanel;
 	
+	/**
+	 * Constructor for the Table class
+	 * @param mainFrame the frame for the table.
+	 * @param data the data for the table.
+	 */
 	public Table(JFrame mainFrame, Data data){
 		
 		this.mainFrame = mainFrame; 
@@ -40,51 +42,22 @@ public class Table implements TableModelListener{
 		model = new DefaultTableModel(data.createTableList(), data.findColumnNames());
 		table = new JTable(model);
 	    sorter = new TableRowSorter<TableModel>(model);
-		table.setRowSorter(sorter);
 		
 		initTable();
 		table.getModel().addTableModelListener(this);
-		
-		TableModel model = new DefaultTableModel(data.createTableList(), data.findColumnNames()) {
-	    	public Class getColumnClass(int column) {
-	            Class returnValue;
-	            if ((column >= 0) && (column < getColumnCount())) {
-	              returnValue = getValueAt(0, column).getClass();
-	            } else {
-	              returnValue = Object.class;
-	            }
-	            return returnValue;
-	          }
-	        };
-
-	       TableRowSorter<TableModel> sorter = new TableRowSorter<TableModel>(model);
+ 
 	       table.setRowSorter(sorter);
 	       JScrollPane pane = new JScrollPane(table);
 	       mainFrame.add(pane, BorderLayout.CENTER);
 	       
-	       JPanel panel = new JPanel(new BorderLayout());
-	       JLabel label = new JLabel("Search for student");
-	       panel.add(label, BorderLayout.WEST);
-	       JTextField filterText = new JTextField();
-	       panel.add(filterText, BorderLayout.CENTER);
-	       mainFrame.add(panel, BorderLayout.NORTH);;
-	       JButton button = new JButton("Search");
-	       button.addActionListener(new ActionListener() {
-	         public void actionPerformed(ActionEvent e) {
-	           String text = filterText.getText();
-	           if (text.length() == 0) {
-	             sorter.setRowFilter(null);
-	           } else {
-	        	 RowFilter rowFilter = RowFilter.regexFilter(text);
-	             sorter.setRowFilter(rowFilter);       
-	           }
-	         }
-	       });
-	       mainFrame.add(button, BorderLayout.SOUTH);
-	       mainFrame.setSize(300, 250);
-	       mainFrame.setVisible(true);
+	      
+	       
 	}
 	
+	/**
+	 * dispose.
+	 * Disposes a table.
+	 */
 	public void dispose(){
 		table.setEnabled(false);
 	}
@@ -148,6 +121,10 @@ public class Table implements TableModelListener{
 		
 	}
 	
+	/**
+	 * initTable.
+	 * Creates a table
+	 */
 	public void initTable(){
 		
 		createTable(data.createTableList());
@@ -265,6 +242,10 @@ public class Table implements TableModelListener{
 //			return input;
 //		}
 //	
+/**
+ * getSorter. Getter for the tablerow sorter
+ * @return sorter. The sorter for the searchfunction.
+ */
  public  TableRowSorter<TableModel> getSorter() {
 	 return sorter;
  }

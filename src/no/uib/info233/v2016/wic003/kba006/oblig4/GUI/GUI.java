@@ -1,6 +1,7 @@
 package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 
 import java.awt.BorderLayout;
+import java.awt.Container;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -55,7 +56,7 @@ public class GUI {
 	private JLabel weightLabel;
 	private JMenuItem groupsItem;
 
-	private Table table1;
+	private Table table;
 	private JLabel groupLabel;
 	private JList createdList;
 	private JLabel titleLabel;
@@ -72,48 +73,77 @@ public class GUI {
 	private ArrayList<JMenuItem> groupParts = new ArrayList<JMenuItem>();
 	private DefaultListModel listmodel;
 	private JTextField studentName;
-	private JTextField searchText;
 	private JButton searchButton;
+	private JMenu searchMenu;
+	private JPanel searchPanel;
+	private JFrame studentSearchFrame;
+	private JTextField studentNameField;
+	private JFrame introFrame;
+	private JPanel introPanel;
+	private JButton courseSetupBtn;
+	private JButton administerBtn;
+	private JButton backButton;
+	private JButton backMenuButton;
+	private JButton resetButton;
 
-	public JMenuItem getAddGroupButton() {
-		return addGroup;
-	}
 
-	public void addGroupAdder() {
-		addGroup = new JMenuItem("Add Group");
-		getAddMenu().add(addGroup);
-		addGroup.addActionListener(listener);
-		mainFrame.setJMenuBar(menuBar);
-
-	}
-
-	public ArrayList<JMenuItem> getGroupParts() {
-		return groupParts;
-	}
-
-	public Table getTable() {
-		return table1;
-	}
-
+	
 	/**
 	 * Constructor for the GUI class
 	 */
 	public GUI(Data data) {
 		this.data = data;
+		listener = new Listener(this, data);
 
-		// if(data.checkWeigthParts() > 0) {
-		initCourseSetUp();
-		//
-		// } else {
-		// initMainGUI();
-		//
-		// }
+		initIntroGUI();
+
+	}
+
+	/**
+	 * initIntroGUI The first GUI in the application
+	 */
+	public void initIntroGUI() {
+		introFrame = new JFrame("Create or administer course");
+		introFrame.setSize(400, 200);
+		introFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+		initIntroComponents();
+
+		introFrame.setVisible(true);
+		introFrame.setLocationRelativeTo(null);
+
+	}
+
+	/**
+	 * initIntroComponents method. Initializing the components for the intro GUI
+	 */
+
+	private void initIntroComponents() {
+
+		introPanel = new JPanel();
+		introPanel.setLayout(null);
+
+		courseSetupBtn = new JButton("Create course");
+		courseSetupBtn.setBounds(75, 50, 150, 25);
+		courseSetupBtn.setVisible(true);
+		introPanel.add(courseSetupBtn);
+
+		administerBtn = new JButton("Administer course");
+		administerBtn.setBounds(75, 80, 150, 25);
+		administerBtn.setVisible(true);
+		introPanel.add(administerBtn);
+
+		introFrame.add(introPanel);
+
+		courseSetupBtn.addActionListener(listener);
+		administerBtn.addActionListener(listener);
+
 	}
 
 	/**
 	 * initCourseSetUp(); Method initializing the course setup GUI
 	 */
-	private void initCourseSetUp() {
+	public void initCourseSetUp() {
 		courseFrame = new JFrame("Set up course");
 		courseFrame.setSize(750, 450);
 		courseFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -125,6 +155,10 @@ public class GUI {
 
 	}
 
+	/**
+	 * initGroupTable.
+	 * Initializes a group Table.
+	 */
 	public void initGroupTable() {
 
 		// GroupTable groupTable = new GroupTable(mainFrame, data);
@@ -151,7 +185,9 @@ public class GUI {
 		totalGradeItem.addActionListener(listener);
 		// groupsItem.addActionListener(listener);
 		addItem.addActionListener(listener);
-		table1 = new Table(mainFrame, data);
+		studentItem.addActionListener(listener);
+		backMenuButton.addActionListener(listener);
+		table = new Table(mainFrame, data);
 
 	}
 
@@ -197,6 +233,11 @@ public class GUI {
 		groupBox.setSelectedIndex(0);
 		groupBox.setBounds(190, 200, 50, 25);
 		coursePanel.add(groupBox);
+		
+		backButton = new JButton("Back");
+		backButton.setBounds(10, 350, 150, 25);
+		backButton.setVisible(true);
+		coursePanel.add(backButton);
 
 		weightLabel = new JLabel();
 		weightLabel.setText("Gradeweight remaining: " + data.checkWeigthParts());
@@ -217,18 +258,27 @@ public class GUI {
 
 		createList();
 		courseFrame.add(coursePanel);
-		listener = new Listener(this, data);
+
+		backButton.addActionListener(listener);
 		courseButton.addActionListener(listener);
 		addButton.addActionListener(listener);
 
 	}
 
+	/**
+	 * groupAdder.
+	 * Initializes a GroupAdder.
+	 */
 	public void groupAdder() {
 
 		new GroupAdder(data, this, listener);
 
 	}
 
+	/**
+	 * createList. Creates the list showing all created
+	 * course parts.
+	 */
 	public void createList() {
 		String[] partsList = new String[data.getPartsSize()];
 
@@ -266,13 +316,7 @@ public class GUI {
 	// frame.getContentPane().add(tableScrollPane, BorderLayout.CENTER);
 	// }
 
-	private JMenuBar getMenuBar() {
-		return menuBar;
-	}
-
-	private JMenu getAddMenu() {
-		return addMenu;
-	}
+	
 
 	/**
 	 * createMenu method Method creating the main menu of the application
@@ -280,8 +324,18 @@ public class GUI {
 	private void initMainGUIComponents() {
 		menuBar = new JMenuBar();
 
+		
+		backMenuButton = new JButton("Back");
+		menuBar.add(backMenuButton);
+		
 		sortMenu = new JMenu("Sort");
 		menuBar.add(sortMenu);
+
+		searchMenu = new JMenu("Search");
+		menuBar.add(searchMenu);
+
+		studentItem = new JMenuItem("Student");
+		searchMenu.add(studentItem);
 
 		nameItem = new JMenuItem("Names");
 		sortMenu.add(nameItem);
@@ -291,6 +345,8 @@ public class GUI {
 
 		totalGradeItem = new JMenuItem("Total grade");
 		sortMenu.add(totalGradeItem);
+		
+		
 		//
 		// groupsMenu = new JMenu("Groups");
 		// menuBar.add(groupsMenu);
@@ -317,21 +373,15 @@ public class GUI {
 		addItem = new JMenuItem("Student");
 		addMenu.add(addItem);
 
-//		JPanel panel = new JPanel(new BorderLayout());
-//		JLabel searchlabel = new JLabel("Search for student");
-//		panel.add(searchlabel, BorderLayout.WEST);
-//		searchText = new JTextField();
-//		panel.add(searchText, BorderLayout.CENTER);
-//		mainFrame.add(panel, BorderLayout.NORTH);
-//		
-//		searchButton = new JButton("Search");
-//		searchButton.addActionListener(listener);
-//		mainFrame.add(searchButton, BorderLayout.SOUTH);
 
 		mainFrame.setJMenuBar(menuBar);
 
 	}
 
+	/**
+	 * createAddStudentWindow
+	 * initiates the frame for the adding of students
+	 */
 	public void createAddStudentWindow() {
 		studentAddFrame = new JFrame("Add Student");
 		studentAddFrame.setSize(300, 300);
@@ -342,6 +392,10 @@ public class GUI {
 		addStudentBtn.addActionListener(listener);
 	}
 
+	/**
+	 * initAddStudentComponents
+	 * initiates the components for the add student page
+	 */
 	public void initAddStudentComponents() {
 		studentPanel = new JPanel();
 		studentPanel.setLayout(null);
@@ -370,13 +424,90 @@ public class GUI {
 	}
 
 	/**
-	 * getStudentItem Getter for the menuitem "studentItem"
-	 * 
-	 * @return studentItem. The menuitem "studentItem"
+	 * createSearchStudentWindow
+	 * Creates a frame used in searching for students
 	 */
-	public JMenuItem getStudentItem() {
-		return studentItem;
+	public void createSearchStudentWindow() {
+		studentSearchFrame = new JFrame("Search for student");
+		studentSearchFrame.setSize(300, 300);
+		studentSearchFrame.setVisible(true);
+		studentSearchFrame.setLocationRelativeTo(null);
+
+		initSearchStudentComponents();
+		searchButton.addActionListener(listener);
+		resetButton.addActionListener(listener);
 	}
+
+	/**
+	 * initSearchStudentComponents
+	 * initializes the components for the search student page
+	 */
+	public void initSearchStudentComponents() {
+		searchPanel = new JPanel();
+		searchPanel.setLayout(null);
+		studentSearchFrame.add(searchPanel);
+
+		nameLabel = new JLabel("Name: ");
+		nameLabel.setBounds(10, 10, 150, 25);
+		searchPanel.add(nameLabel);
+
+		studentNameField = new JTextField();
+		studentNameField.setBounds(110, 10, 150, 25);
+		searchPanel.add(studentNameField);
+
+		searchButton = new JButton("Search");
+		searchButton.setBounds(10, 90, 150, 25);
+		searchPanel.add(searchButton);
+		
+		resetButton = new JButton("Reset search");
+		resetButton.setBounds(10, 150, 150, 25);
+		searchPanel.add(resetButton);
+
+	}
+	/**
+	 * getMenuBar. Getter for the menu menuBar
+	 * @return menuBar. The menuBar.
+	 */
+	private JMenuBar getMenuBar() {
+		return menuBar;
+	}
+
+	/**
+	 * getAddMenu. Getter for the menu addMenu
+	 * @return addMenu. The menu addMenu.
+	 */
+	private JMenu getAddMenu() {
+		return addMenu;
+	}
+	
+	/**
+	 * getGroupParts. Getter for the arraylist groupParts.
+	 * @return groupParts. The arraylist groupParts. 
+	 */
+	public ArrayList<JMenuItem> getGroupParts() {
+		return groupParts;
+	}
+
+	/**
+	 * getTable. Getter for the table.
+	 * @return table. The table to be used
+	 */
+	public Table getTable() {
+		return table;
+	}
+
+	
+	/**
+	 * addGroupAdder. Adds a menuitem "Add Group".
+	 */
+	public void addGroupAdder() {
+		addGroup = new JMenuItem("Add Group");
+		getAddMenu().add(addGroup);
+		addGroup.addActionListener(listener);
+		mainFrame.setJMenuBar(menuBar);
+
+	}
+
 
 	/**
 	 * getSearchButton Getter for the button "searchStudentBtn"
@@ -431,6 +562,15 @@ public class GUI {
 	public JComboBox getGradeBox() {
 		return gradeBox;
 	}
+	
+	/**
+	 * getAddGroupButton. Getter for the menuitem addGroup.
+	 * @return addGroup. The menuitem addGroup.
+	 */
+	public JMenuItem getAddGroupButton() {
+		return addGroup;
+	}
+
 
 	/**
 	 * getGradeInts Getter for the Integer array gradeInts
@@ -468,52 +608,163 @@ public class GUI {
 		return nameField;
 	}
 
+    /**
+     * getGroupsItem Getter for the menuitem groupsItem
+     * @return groupsItem. The menuitem "groupsItem". 
+     */
 	public JMenuItem getGroupsItem() {
 		return groupsItem;
 	}
 
+	/**
+	 * getGroupBox Getter for the combobox groupBox
+	 * @return groupBox. The combobox groupbox
+	 */
 	public JComboBox getGroupBox() {
 		return groupBox;
 	}
 
+	/**
+	 * getWeightLabel. Getter for the label weightLabel
+	 * @return weightLabel. The label weightLabel.
+	 */
 	public JLabel getWeightLabel() {
 		return weightLabel;
 	}
 
+	/**
+	 * getCreatedList. Getter for the list createdList
+	 * @return createdList. The list of all created course parts
+	 */
 	public JList getCreatedList() {
 		return createdList;
 	}
 
+	/**
+	 * getAddItem. Getter for the menuitem addItem
+	 * @return addItem. The menuitem addItem.
+	 */
 	public JMenuItem getAddItem() {
 		return addItem;
 	}
 
+	/**
+	 * getAddStudentBtn. Getter for the button addStudentBtn
+	 * @return addStudentBtn. The button addStudentBtn
+	 */
 	public JButton getAddStudentBtn() {
 		return addStudentBtn;
 	}
 
+	/**
+	 * getFirstName. Getter for the textfield firstName
+	 * @return firstName. The textfield firstName
+	 */
 	public JTextField getFirstName() {
 		return firstName;
 	}
 
+	/**
+	 * getLastName. Getter for the textfield lastName
+	 * @return lastName. The textfield lastName
+	 */
 	public JTextField getLastName() {
 		return lastName;
 	}
 
+	/**
+	 * getListModel. Getter for the list model listmodel
+	 * @return listmodel. The listmodel listmodel
+	 */
 	public DefaultListModel getListModel() {
 		return listmodel;
 	}
 
+	/**
+	 * getCourseFrame. Getter for the frame courseFrame.
+	 * @return courseFrame. The frame for the course setup
+	 */
 	public JFrame getCourseFrame() {
 		return courseFrame;
 	}
 
+	/**
+	 * getStudentNameField. Getter for the textfield studentName
+	 * @return studentName. The textfield studentName
+	 */
 	public JTextField getStudentNameField() {
 		return studentName;
 	}
 
+	/**
+	 * getSearchText. Getter for the textfield studentNameField
+	 * @return studentNameField. The name of the student 
+	 * you are searching for.
+	 */
 	public JTextField getSearchText() {
-		return searchText;
+		return studentNameField;
+	}
+
+	/**
+	 * getStudentItem. Getter for the menuitem studentItem;
+	 * @return studentItem. The menuitem studentItem
+	 */
+	public JMenuItem getStudentItem() {
+		return studentItem;
+	}
+
+	/**
+	 * getCourseSetupBtn. Getter for the button courseSetupBtn
+	 * @return courseSetupBtn. The button courseSetupBtn
+	 */
+	public JButton getCourseSetupBtn() {
+		return courseSetupBtn;
+	}
+
+	/**
+	 * getAdministerBtn. Getter for the administerBtn
+	 * @return administerBtn. The button administerBtn.
+	 */
+	public JButton getAdministerBtn() {
+		return administerBtn;
+	}
+	
+	/**
+	 * getBackButton. Getter for the button backButton
+	 * @return backButton. The back button in the course setup page.
+	 */
+	public JButton getBackButton() {
+		return backButton;
+	}
+	/**
+	 * getIntroFrame. Getter for the frame introFrame
+	 * @return introFrame. The frame for the introduction GUI.
+	 */
+	public JFrame getIntroFrame() {
+		return introFrame;
+	}
+	/**
+	 * getBackMenuButton. Getter for the button backMenuButton
+	 * @return backMenuButton. The back button in the administer page, i.e. the "main" GUI.
+	 */
+	public JButton getBackMenuButton() {
+		return backMenuButton;
+	}
+	/**
+	 * getMainFrame. Getter for the frame mainFrame.
+	 * @return mainFrame. The main frame for the application.
+	 * The frame for the administration GUI, i.e. the "main" GUI.
+	 */
+	public JFrame getMainFrame() {
+		return mainFrame;
+	}
+	/**
+	 * getResetButton. Getter for the button resetButton.
+	 * @return resetButton. The button used for resetting the
+	 * search results when searching for a student.
+	 */
+	public JButton getResetButton() {
+		return resetButton;
 	}
 
 }

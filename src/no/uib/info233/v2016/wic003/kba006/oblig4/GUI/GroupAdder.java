@@ -12,6 +12,11 @@ import javax.swing.JPanel;
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Student;
 
+/**
+ * GroupAdder class. Class for group adding.
+ * @author wic003, kba006
+ *
+ */
 public class GroupAdder {
 
 	
@@ -23,6 +28,12 @@ public class GroupAdder {
 	private String[] groupboolean = { "Yes", "No" };
 	private ArrayList<Student> stud;
 	
+	/**
+	 * Constructor for the group adder class
+	 * @param data
+	 * @param gui
+	 * @param listener
+	 */
 	public GroupAdder(Data data, GUI gui, ActionListener listener){
 		this.data = data;
 		this.gui = gui;
@@ -38,6 +49,11 @@ public class GroupAdder {
 	}
 	
 
+	/**
+	 * studentsToString. Converts the array of students to strings.
+	 * @param students the students to be converted.
+	 * @return the string.
+	 */
 	public String[] studentsToString(ArrayList<Student> students){
 		stud = students;
 		String[] string = new String[students.size()];
@@ -47,6 +63,11 @@ public class GroupAdder {
 		return string;
 	}
 	
+	/**
+	 * findRightId. Finds the right id
+	 * @param value the value of the id
+	 * @return the id.
+	 */
 	public int findRightId(int value){
 		
 		for (int i = 0; i < stud.size(); i++) {
@@ -56,6 +77,10 @@ public class GroupAdder {
 		
 	}
 	
+	/**
+	 * intComp.
+	 * Initializes the components
+	 */
 	public void initComp(){
 		
 		

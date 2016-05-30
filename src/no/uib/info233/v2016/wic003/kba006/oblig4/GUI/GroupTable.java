@@ -14,6 +14,11 @@ import javax.swing.table.TableModel;
 
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 
+/**
+ * GroupTable class. Class representing the group table
+ * @author wic003, kba006
+ *
+ */
 public class GroupTable implements TableModelListener {
 
 	private JScrollPane tableScrollPane;
@@ -24,6 +29,11 @@ public class GroupTable implements TableModelListener {
 	private JFrame mainFrame;
 	private Data data;
 	
+	/**
+	 * Constructor for the grouptable class
+	 * @param mainFrame the frame to be used
+	 * @param data the data to be used
+	 */
 	public GroupTable(JFrame mainFrame, Data data){
 		
 		this.mainFrame = mainFrame; 
@@ -35,7 +45,10 @@ public class GroupTable implements TableModelListener {
 	}
 	
 
-	
+	/**
+	 * initTable
+	 * Method initializing the table.
+	 */
 	public void initTable(){
 		System.out.println("Hei");
 
