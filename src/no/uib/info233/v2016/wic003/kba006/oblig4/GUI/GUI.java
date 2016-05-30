@@ -185,9 +185,7 @@ public class GUI {
 		mainFrame.setVisible(true);
 		mainFrame.setLocationRelativeTo(null);
 
-		nameItem.addActionListener(listener);
-		partGradeItem.addActionListener(listener);
-		totalGradeItem.addActionListener(listener);
+	
 //		groupsItem.addActionListener(listener);
 		addItem.addActionListener(listener);
 		studentItem.addActionListener(listener);
@@ -333,26 +331,13 @@ public class GUI {
 		backMenuButton = new JButton("Back");
 		menuBar.add(backMenuButton);
 		
-		sortMenu = new JMenu("Sort");
-		menuBar.add(sortMenu);
-
+	
 		searchMenu = new JMenu("Search");
 		menuBar.add(searchMenu);
 
 		studentItem = new JMenuItem("Student");
 		searchMenu.add(studentItem);
 
-		nameItem = new JMenuItem("Names");
-		sortMenu.add(nameItem);
-
-		partGradeItem = new JMenuItem("Partual grade");
-		sortMenu.add(partGradeItem);
-
-		totalGradeItem = new JMenuItem("Total grade");
-		sortMenu.add(totalGradeItem);
-		
-		
-		
 		 groupsMenu = new JMenu("Groups");
 		 menuBar.add(groupsMenu);
 		
@@ -390,14 +375,11 @@ public class GUI {
 			addGroupParts.add(addGroup);
 			getAddMenu().add(addGroup);
 			
-			
-			
+
 		 }
 		 else{groupParts.add(null);}
 		
 		 }
-
-
 
 		mainFrame.setJMenuBar(menuBar);
 
