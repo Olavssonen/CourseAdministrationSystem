@@ -36,9 +36,7 @@ public class Listener implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		if (e.getSource() == gui.getNameItem())
-			nameItemPushed();
-		else if (e.getSource() == gui.getCourseSetupBtn())
+		if (e.getSource() == gui.getCourseSetupBtn())
 			courseSetupBtnPushed();
 		else if (e.getSource() == gui.getAdministerBtn())
 			administerButtonPushed();
@@ -46,10 +44,6 @@ public class Listener implements ActionListener {
 			studentItemPushed();
 		else if (e.getSource() == gui.getSearchButton())
 			searchButtonPushed();
-		else if (e.getSource() == gui.getPartGradeItem())
-			partGradeItemPushed();
-		else if (e.getSource() == gui.getTotalGradeItem())
-			totalGradeItemPushed();
 		else if (e.getSource() == gui.getBackButton())
 			backButtonPushed();
 		else if (e.getSource() == gui.getBackMenuButton())
@@ -175,32 +169,6 @@ public class Listener implements ActionListener {
 //		gui.addGroupAdder();
 		gui.getTable().initTableGroup(data.createTableListGroup(id));
 
-	}
-
-	/**
-	 * nameItemPushed method If the nameItem is pushed, sort by student name
-	 */
-	public void nameItemPushed() {
-		System.out.println("Name item pushed");
-	
-	}
-
-	/**
-	 * partGradeItemPushed method If the partGradeItem is pushed, sort by part
-	 * grade
-	 */
-	public void partGradeItemPushed() {
-		System.out.println("Part grade item pushed");
-	
-	}
-
-	/**
-	 * totalGradeItemPushed method If the totalGradeItem is pushed, sort by
-	 * total grade
-	 */
-	public void totalGradeItemPushed() {
-		System.out.println("Total grade item pushed");
-		
 	}
 
 	/**
