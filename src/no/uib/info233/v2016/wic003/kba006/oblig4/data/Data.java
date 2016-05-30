@@ -61,6 +61,21 @@ public class Data {
 		return candidates;
 		
 	}
+	
+	public Student findStudent(String name){
+		Student student;
+		
+		for (int i = 0; i < students.size(); i++) {
+			if(students.get(i).getfName().equals(name)){
+				student = students.get(i);
+				return student;
+			}
+	
+		}
+		
+		return null;
+		
+	}
 
 	/**
 	 * Adds a new part to the course. This will only be used when the program is

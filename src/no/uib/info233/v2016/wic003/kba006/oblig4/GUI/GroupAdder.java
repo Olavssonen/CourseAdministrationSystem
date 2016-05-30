@@ -29,7 +29,9 @@ public class GroupAdder implements ActionListener{
 	private String[] groupboolean = { "Yes", "No" };
 	private ArrayList<Student> stud;
 	private JButton courseButton;
+	private JButton addStudentToGroupButton;
 	private int partId;
+
 	
 	/**
 	 * Constructor for the group adder class
@@ -97,7 +99,7 @@ public class GroupAdder implements ActionListener{
 		courseButton.setVisible(true);
 		coursePanel.add(courseButton);
 		
-		JButton addStudentToGroupButton = new JButton("Add student");
+		addStudentToGroupButton = new JButton("Add student");
 		addStudentToGroupButton.setBounds(10, 270, 150, 25);
 		addStudentToGroupButton.setVisible(true);
 		coursePanel.add(addStudentToGroupButton);
@@ -106,13 +108,13 @@ public class GroupAdder implements ActionListener{
 		groupLabel.setBounds(10, 200, 200, 25);
 		coursePanel.add(groupLabel);
 		
-		JComboBox groupBox = new JComboBox(studentsToString(data.findPossibleStudents(2)));
+		groupBox = new JComboBox(studentsToString(data.findPossibleStudents(2)));
 		groupBox.setSelectedIndex(0);
 		groupBox.setBounds(190, 200, 100, 25);
 		coursePanel.add(groupBox);
 		
 		courseButton.addActionListener(this);
-		
+		addStudentToGroupButton.addActionListener(this);
 		courseFrame.add(coursePanel);
 	}
 
@@ -125,9 +127,12 @@ public class GroupAdder implements ActionListener{
 		// TODO Auto-generated method stub
 		if (e.getSource() == courseButton)
 			System.out.println("Hei");
+		else if(e.getSource() == addStudentToGroupButton)
+			System.out.println(data.findStudent(groupBox.getSelectedItem().toString()).getfName());
+		}
 		
 
 
 	}
 	
-}
+

@@ -67,22 +67,25 @@ public class Listener implements ActionListener {
 //		else if (e.getSource() == gui.getAddGroupButton())
 //			addGroupPushed();
 
-		for (int i = 0; i < gui.getAddGroupParts().size(); i++) {
-			System.out.println(gui.getAddGroupParts().size());
-			System.out.println(gui.getAddGroupParts().get(i));
-			if (gui.getAddGroupParts().get(i) == null) {
-			} else if (e.getSource() == gui.getAddGroupParts().get(i)) {
-				System.out.println("Konge");
-				addGroupPushed(i + 1);
-			}
-		}
+
 		
 		for (int i = 0; i < gui.getGroupParts().size(); i++) {
-
+	
+		
 			if (gui.getGroupParts().get(i) == null) {
 			} else if (e.getSource() == gui.getGroupParts().get(i)) {
 
 				groupPartPushed(i + 1);
+			}
+		}
+		
+		for (int i = 0; i < gui.getAddGroupParts().size(); i++) {
+
+
+			if (gui.getAddGroupParts().get(i) == null) {
+			} else if (e.getSource() == gui.getAddGroupParts().get(i)) {
+
+				addGroupPushed(i + 1);
 			}
 		}
 	}

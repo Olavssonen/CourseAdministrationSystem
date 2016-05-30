@@ -387,7 +387,7 @@ public class GUI {
 			
 			JMenuItem addGroup = new JMenuItem("Add Group to " +  data.getParts().get(i).getName());
 			addGroup.addActionListener(listener);
-			addGroupParts.add(part);
+			addGroupParts.add(addGroup);
 			getAddMenu().add(addGroup);
 			
 			
