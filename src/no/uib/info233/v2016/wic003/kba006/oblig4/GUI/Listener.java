@@ -64,9 +64,19 @@ public class Listener implements ActionListener {
 			addItemPushed();
 		else if (e.getSource() == gui.getAddStudentBtn())
 			addStudentBtnPushed();
-		else if (e.getSource() == gui.getAddGroupButton())
-			addGroupPushed();
+//		else if (e.getSource() == gui.getAddGroupButton())
+//			addGroupPushed();
 
+		for (int i = 0; i < gui.getAddGroupParts().size(); i++) {
+			System.out.println(gui.getAddGroupParts().size());
+			System.out.println(gui.getAddGroupParts().get(i));
+			if (gui.getAddGroupParts().get(i) == null) {
+			} else if (e.getSource() == gui.getAddGroupParts().get(i)) {
+				System.out.println("Konge");
+				addGroupPushed(i + 1);
+			}
+		}
+		
 		for (int i = 0; i < gui.getGroupParts().size(); i++) {
 
 			if (gui.getGroupParts().get(i) == null) {
@@ -150,7 +160,7 @@ public class Listener implements ActionListener {
 	/**
 	 * 
 	 */
-	private void addGroupPushed() {
+	private void addGroupPushed(int id) {
 //		gui.groupAdder();
 		GroupAdder adder = new GroupAdder(data, gui, this, currentGroupPartId); 
 	}

@@ -116,12 +116,17 @@ public class GroupAdder implements ActionListener{
 		courseFrame.add(coursePanel);
 	}
 
-
+	void addGroupPartPushed(int id){
+		System.out.println("Hei");
+	}
+	
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
 		if (e.getSource() == courseButton)
 			System.out.println("Hei");
+		
+
 
 	}
 	

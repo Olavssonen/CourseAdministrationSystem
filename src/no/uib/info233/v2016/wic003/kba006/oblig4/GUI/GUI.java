@@ -74,6 +74,7 @@ public class GUI {
 	private JButton addStudentBtn;
 	private JMenuItem addGroup;
 	private ArrayList<JMenuItem> groupParts = new ArrayList<JMenuItem>();
+	private ArrayList<JMenuItem> addGroupParts = new ArrayList<JMenuItem>();
 	private DefaultListModel listmodel;
 	private JTextField studentName;
 	private JButton searchButton;
@@ -383,10 +384,14 @@ public class GUI {
 			 groupParts.add(part);
 			 groupPartId.add(data.getParts().get(i).getId());
 		 
-			addGroup = new JMenuItem("Add Group to " +  data.getParts().get(i).getName());
-			getAddMenu().add(addGroup);
+			
+			JMenuItem addGroup = new JMenuItem("Add Group to " +  data.getParts().get(i).getName());
 			addGroup.addActionListener(listener);
-			mainFrame.setJMenuBar(menuBar);
+			addGroupParts.add(part);
+			getAddMenu().add(addGroup);
+			
+			
+			
 		 }
 		 else{groupParts.add(null);}
 		
@@ -508,6 +513,10 @@ public class GUI {
 	public ArrayList<JMenuItem> getGroupParts() {
 		return groupParts;
 	}
+	public ArrayList<JMenuItem> getAddGroupParts() {
+		return addGroupParts;
+	}
+	
 
 	/**
 	 * getTable. Getter for the table.
