@@ -377,6 +377,8 @@ public class Data {
 	 */
 	public void gatherGroups() throws SQLException {
 
+
+		
 		try {
 			groups = com.getGropsFromDB(parts);
 

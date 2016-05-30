@@ -48,6 +48,7 @@ public class GroupAdder implements ActionListener{
 		this.data = data;
 		this.gui = gui;
 		this.partId = id;
+
 		
 		courseFrame = new JFrame("Add group");
 		courseFrame.setSize(750, 450);
@@ -153,14 +154,18 @@ public class GroupAdder implements ActionListener{
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-		if (e.getSource() == courseButton)
+		if (e.getSource() == courseButton){
 			System.out.println("Hei");
+			addGroup();}
 		else if(e.getSource() == addStudentToGroupButton)
 			System.out.println(data.findStudent(groupBox.getSelectedItem().toString()).getfName());
 			stud.add(data.findStudent(groupBox.getSelectedItem().toString()));
 		}
 		
 
+	public void addGroup(){
+		data.addGroup(partId, data.getParts().get(partId).getGroups().size()+1, stud);
+	}
 
 	}
 	
