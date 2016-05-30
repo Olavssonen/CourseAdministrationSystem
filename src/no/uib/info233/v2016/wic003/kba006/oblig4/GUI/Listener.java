@@ -19,7 +19,8 @@ public class Listener implements ActionListener {
 
 	private GUI gui;
 	private Data data;
-
+	private int currentGroupPartId;
+	
 	/**
 	 * Constructor for the listener class
 	 * 
@@ -141,12 +142,17 @@ public class Listener implements ActionListener {
 	private void studentItemPushed() {
 		gui.createSearchStudentWindow();
 	}
+	
+	public int getCurrentGroup(){
+		return currentGroupPartId;
+	}
 
 	/**
 	 * 
 	 */
 	private void addGroupPushed() {
-		gui.groupAdder();
+//		gui.groupAdder();
+		GroupAdder adder = new GroupAdder(data, gui, this, currentGroupPartId); 
 	}
 
 	/**
@@ -154,9 +160,9 @@ public class Listener implements ActionListener {
 	 * @param id
 	 */
 	private void groupPartPushed(int id) {
-
+		currentGroupPartId = id;
 		System.out.println(id);
-		gui.addGroupAdder();
+//		gui.addGroupAdder();
 		gui.getTable().initTableGroup(data.createTableListGroup(id));
 
 	}

@@ -33,6 +33,7 @@ public class GUI {
 
 	private JMenuBar menuBar;
 	private JMenu sortMenu;
+	private JMenu groupsMenu;
 	private JMenuItem nameItem;
 	private JMenuItem partGradeItem;
 	private JMenuItem totalGradeItem;
@@ -51,6 +52,7 @@ public class GUI {
 	private JComboBox gradeBox;
 	private JComboBox groupBox;
 	private JButton addButton;
+	private ArrayList<Integer> groupPartId = new ArrayList<Integer>();
 
 	private JLabel boxLabel;
 	private Data data;
@@ -86,6 +88,7 @@ public class GUI {
 	private JButton backButton;
 	private JButton backMenuButton;
 	private JButton resetButton;
+	private ArrayList<Integer> addedGroupParts = new ArrayList<Integer>();
 
 
 	
@@ -162,7 +165,7 @@ public class GUI {
 	 */
 	public void initGroupTable() {
 
-		// GroupTable groupTable = new GroupTable(mainFrame, data);
+		GroupTable groupTable = new GroupTable(mainFrame, data);
 
 		mainFrame.revalidate();
 		mainFrame.repaint();
@@ -184,7 +187,7 @@ public class GUI {
 		nameItem.addActionListener(listener);
 		partGradeItem.addActionListener(listener);
 		totalGradeItem.addActionListener(listener);
-		// groupsItem.addActionListener(listener);
+//		groupsItem.addActionListener(listener);
 		addItem.addActionListener(listener);
 		studentItem.addActionListener(listener);
 		backMenuButton.addActionListener(listener);
@@ -266,15 +269,15 @@ public class GUI {
 
 	}
 
-	/**
-	 * groupAdder.
-	 * Initializes a GroupAdder.
-	 */
-	public void groupAdder() {
-
-		new GroupAdder(data, this, listener);
-
-	}
+//	/**
+//	 * groupAdder.
+//	 * Initializes a GroupAdder.
+//	 */
+//	public void groupAdder() {
+//
+//		new GroupAdder(data, this, listener);
+//
+//	}
 
 	/**
 	 * createList. Creates the list showing all created
@@ -348,31 +351,47 @@ public class GUI {
 		sortMenu.add(totalGradeItem);
 		
 		
-		//
-		// groupsMenu = new JMenu("Groups");
-		// menuBar.add(groupsMenu);
-		//
-		// groupsItem = new JMenuItem("Groups");
-		// groupsMenu.add(groupsItem);
-		//
-		// for (int i = 0; i < data.getPartsSize(); i++) {
-		//
-		// if(data.getParts().get(i).getGroupBoolean()){
-		// JMenuItem part = new JMenuItem(data.getParts().get(i).getName());
-		// String string = "groupPart" + i;
-		// part.addActionListener(listener);
-		// groupsMenu.add(part);
-		// groupParts.add(part);
-		// }
-		// else{groupParts.add(null);}
-		//
-		// }
+		
+		 groupsMenu = new JMenu("Groups");
+		 menuBar.add(groupsMenu);
+		
+//		 groupsItem = new JMenuItem("Groups");
+//		 groupsMenu.add(groupsItem);
+		
+		 ArrayList<String> groupPartsNames = new ArrayList<String>();
+		 
 
-		addMenu = new JMenu("Add");
-		menuBar.add(addMenu);
 
-		addItem = new JMenuItem("Student");
-		addMenu.add(addItem);
+
+			
+		 
+			addMenu = new JMenu("Add");
+			menuBar.add(addMenu);
+			
+			addItem = new JMenuItem("Student");
+			addMenu.add(addItem);
+		 
+		 for (int i = 0; i < data.getPartsSize(); i++) {
+		
+			 
+			 if(data.getParts().get(i).getGroupBoolean()){
+			 JMenuItem part = new JMenuItem(data.getParts().get(i).getName());
+			 String string = "groupPart" + i;
+			 groupPartsNames.add(data.getParts().get(i).getName());
+			 part.addActionListener(listener);
+			 groupsMenu.add(part);
+			 groupParts.add(part);
+			 groupPartId.add(data.getParts().get(i).getId());
+		 
+			addGroup = new JMenuItem("Add Group to " +  data.getParts().get(i).getName());
+			getAddMenu().add(addGroup);
+			addGroup.addActionListener(listener);
+			mainFrame.setJMenuBar(menuBar);
+		 }
+		 else{groupParts.add(null);}
+		
+		 }
+
 
 
 		mainFrame.setJMenuBar(menuBar);
@@ -499,16 +518,33 @@ public class GUI {
 	}
 
 	
-	/**
-	 * addGroupAdder. Adds a menuitem "Add Group".
-	 */
-	public void addGroupAdder() {
-		addGroup = new JMenuItem("Add Group");
-		getAddMenu().add(addGroup);
-		addGroup.addActionListener(listener);
-		mainFrame.setJMenuBar(menuBar);
-
-	}
+//	/**
+//	 * addGroupAdder. Adds a menuitem "Add Group".
+//	 */
+//	public void addGroupAdder() {
+//		if(addedGroupParts.size() == 0){
+//			addGroup = new JMenuItem("Add Group to " +  data.getParts().get(listener.getCurrentGroup()-1).getName());
+//			getAddMenu().add(addGroup);
+//			addGroup.addActionListener(listener);
+//			mainFrame.setJMenuBar(menuBar);
+//			addedGroupParts.add(data.getParts().get(listener.getCurrentGroup()-1).getId());
+//		}
+//		
+//		for (int i = 0; i < addedGroupParts.size(); i++) {
+//			
+//			if(data.getParts().get(listener.getCurrentGroup()).getId() == addedGroupParts.get(i)){
+//				System.out.println("Hei");
+//			}
+//			
+//			else{
+//				addGroup = new JMenuItem("Add Group to " +  data.getParts().get(listener.getCurrentGroup()-1).getName());
+//				getAddMenu().add(addGroup);
+//				addGroup.addActionListener(listener);
+//				mainFrame.setJMenuBar(menuBar);}
+//		}
+//	
+//
+//	}
 
 
 	/**

@@ -1,5 +1,6 @@
 package no.uib.info233.v2016.wic003.kba006.oblig4.GUI;
 
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
@@ -17,7 +18,7 @@ import no.uib.info233.v2016.wic003.kba006.oblig4.data.Student;
  * @author wic003, kba006
  *
  */
-public class GroupAdder {
+public class GroupAdder implements ActionListener{
 
 	
 	Data data;
@@ -27,6 +28,8 @@ public class GroupAdder {
 	private JComboBox groupBox;
 	private String[] groupboolean = { "Yes", "No" };
 	private ArrayList<Student> stud;
+	private JButton courseButton;
+	private int partId;
 	
 	/**
 	 * Constructor for the group adder class
@@ -34,11 +37,12 @@ public class GroupAdder {
 	 * @param gui
 	 * @param listener
 	 */
-	public GroupAdder(Data data, GUI gui, ActionListener listener){
+	public GroupAdder(Data data, GUI gui, ActionListener listener, int id){
 		this.data = data;
 		this.gui = gui;
+		this.partId = id;
 		
-		courseFrame = new JFrame("Set up course");
+		courseFrame = new JFrame("Add group");
 		courseFrame.setSize(750, 450);
 		courseFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
@@ -88,12 +92,17 @@ public class GroupAdder {
 		coursePanel.setLayout(null);
 		
 		
-		JButton courseButton = new JButton("Add group");
+		courseButton = new JButton("Add group");
 		courseButton.setBounds(10, 300, 150, 25);
 		courseButton.setVisible(true);
 		coursePanel.add(courseButton);
 		
-		groupLabel = new JLabel("Group required for course part: ");
+		JButton addStudentToGroupButton = new JButton("Add student");
+		addStudentToGroupButton.setBounds(10, 270, 150, 25);
+		addStudentToGroupButton.setVisible(true);
+		coursePanel.add(addStudentToGroupButton);
+		
+		groupLabel = new JLabel("Students: ");
 		groupLabel.setBounds(10, 200, 200, 25);
 		coursePanel.add(groupLabel);
 		
@@ -102,7 +111,18 @@ public class GroupAdder {
 		groupBox.setBounds(190, 200, 100, 25);
 		coursePanel.add(groupBox);
 		
+		courseButton.addActionListener(this);
+		
 		courseFrame.add(coursePanel);
+	}
+
+
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+		if (e.getSource() == courseButton)
+			System.out.println("Hei");
+
 	}
 	
 }
