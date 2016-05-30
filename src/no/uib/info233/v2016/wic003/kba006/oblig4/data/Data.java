@@ -435,5 +435,11 @@ public class Data {
 		String[] columnNames = new String[parts.size() + 3];
 		return columnNames;
 	}
+	/**
+	 * getStudents. Getter for the students arraylist
+	 */
+	public ArrayList getStudents() {
+		return students;
+	}
 	
 }
