@@ -3,6 +3,7 @@ package no.uib.info233.v2016.wic003.kba006.oblig4.data;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+
 import no.uib.info233.v2016.wic003.kba006.oblig4.SQL.SQLCommunicator;
 
 /**
@@ -435,6 +436,4 @@ public class Data {
 		return columnNames;
 	}
 	
-	
-
 }

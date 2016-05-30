@@ -249,4 +249,15 @@ public class Table implements TableModelListener{
  public  TableRowSorter<TableModel> getSorter() {
 	 return sorter;
  }
+ 
+ /**
+	 * Updates the table with new data
+	 * 
+	 * @param newTable the table to be updated
+	 */
+	public void updateSort(Object[][] newTable) {
+
+		table.setModel(new DefaultTableModel(newTable, data.findColumnNames()));
+
+	}
 }

@@ -1,6 +1,9 @@
 package no.uib.info233.v2016.wic003.kba006.oblig4.data;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+
+
 
 /**
  * Student class. Class representing the students

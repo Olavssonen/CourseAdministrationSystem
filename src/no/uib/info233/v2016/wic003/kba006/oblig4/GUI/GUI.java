@@ -19,6 +19,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.RowFilter;
+import javax.swing.table.DefaultTableModel;
 
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
 
@@ -464,6 +465,7 @@ public class GUI {
 		searchPanel.add(resetButton);
 
 	}
+	
 	/**
 	 * getMenuBar. Getter for the menu menuBar
 	 * @return menuBar. The menuBar.

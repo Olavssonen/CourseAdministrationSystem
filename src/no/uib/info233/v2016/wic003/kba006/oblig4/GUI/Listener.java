@@ -166,6 +166,7 @@ public class Listener implements ActionListener {
 	 */
 	public void nameItemPushed() {
 		System.out.println("Name item pushed");
+	
 	}
 
 	/**
@@ -174,6 +175,7 @@ public class Listener implements ActionListener {
 	 */
 	public void partGradeItemPushed() {
 		System.out.println("Part grade item pushed");
+	
 	}
 
 	/**
@@ -182,6 +184,7 @@ public class Listener implements ActionListener {
 	 */
 	public void totalGradeItemPushed() {
 		System.out.println("Total grade item pushed");
+		
 	}
 
 	/**
