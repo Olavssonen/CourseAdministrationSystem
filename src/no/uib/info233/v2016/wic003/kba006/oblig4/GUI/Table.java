@@ -41,7 +41,6 @@ public class Table implements TableModelListener{
 		
 		model = new DefaultTableModel(data.createTableList(), data.findColumnNames());
 		table = new JTable(model);
-//		table.setAutoCreateRowSorter(true);
 	    sorter = new TableRowSorter<TableModel>(model);
 		
 		initTable();
