@@ -166,7 +166,7 @@ public class SQLCommunicator {
 		
 		try {
 
-			String sql = "INSERT INTO Groups VALUES (" + groupId + ", " + partId+1 + " ," + null + ")";
+			String sql = "INSERT INTO Groups VALUES (" + groupId + ", " + partId + " ," + null + ")";
 			statement.executeUpdate(sql);
 			addMembersToGroup(groupId, partId, members);
 			
@@ -219,7 +219,7 @@ public class SQLCommunicator {
 
 			for (int i = 0; i < members.size(); i++) {
 				
-				String sql = "INSERT INTO GroupMembers VALUES (" + groupId + ", " + partId+1 + " , " +  members.get(i).getStudent_number() + ")";
+				String sql = "INSERT INTO GroupMembers VALUES (" + groupId + ", " + partId + " , " +  members.get(i).getStudent_number() + ")";
 				statement.executeUpdate(sql);
 			}
 			

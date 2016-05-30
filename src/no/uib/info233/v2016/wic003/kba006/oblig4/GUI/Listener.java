@@ -159,7 +159,7 @@ public class Listener implements ActionListener {
 	 */
 	private void addGroupPushed(int id) {
 //		gui.groupAdder();
-		GroupAdder adder = new GroupAdder(data, gui, this, currentGroupPartId); 
+		GroupAdder adder = new GroupAdder(data, gui, this, id); 
 	}
 
 	/**

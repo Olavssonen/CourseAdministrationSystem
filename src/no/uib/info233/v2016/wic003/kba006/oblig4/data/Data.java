@@ -292,12 +292,12 @@ public class Data {
 	 */
 	public void addGroup(int partId, int groupId, ArrayList<Student> members) {
 
-		parts.get(partId).addGroup(groupId, members);
+		parts.get(partId-1).addGroup(groupId, members);
 		com.addGroup(groupId, partId, members);
 
 	}
 	
-	
+
 
 	/**
 	 * This method initializes the Data class. It gathers all data from the DB

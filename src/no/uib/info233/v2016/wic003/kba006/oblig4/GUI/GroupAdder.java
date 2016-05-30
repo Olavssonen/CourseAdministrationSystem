@@ -151,6 +151,10 @@ public class GroupAdder implements ActionListener{
 		initComp();
 	}
 	
+	public void setId(int id){
+		partId = id;
+	}
+	
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
@@ -164,7 +168,16 @@ public class GroupAdder implements ActionListener{
 		
 
 	public void addGroup(){
-		data.addGroup(partId, data.getParts().get(partId).getGroups().size()+1, stud);
+		System.out.println("Part id: " + partId);
+		
+		if(data.getParts().get(partId-1).getGroups() == null){
+		System.out.println("Group id: " + 1);
+
+		data.addGroup(partId, 1, stud);
+		}
+		else{
+			data.addGroup(partId, data.getParts().get(partId-1).getGroups().size() + 1, stud);
+			}
 	}
 
 	}
