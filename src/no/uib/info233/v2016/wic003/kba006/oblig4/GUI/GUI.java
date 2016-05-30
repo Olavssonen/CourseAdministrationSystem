@@ -293,6 +293,7 @@ public class GUI {
 		listmodel = new DefaultListModel();
 		createdList = new JList(listmodel);
 		createdList.setBounds(350, 120, 300, 250);
+		
 		coursePanel.add(createdList);
 	}
 

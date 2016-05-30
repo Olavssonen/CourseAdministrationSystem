@@ -4,10 +4,12 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JPanel;
 
 import no.uib.info233.v2016.wic003.kba006.oblig4.data.Data;
@@ -31,6 +33,9 @@ public class GroupAdder implements ActionListener{
 	private JButton courseButton;
 	private JButton addStudentToGroupButton;
 	private int partId;
+	private JPanel coursePanel;
+	private JList createdList;
+	private DefaultListModel listmodel;
 
 	
 	/**
@@ -90,7 +95,7 @@ public class GroupAdder implements ActionListener{
 	public void initComp(){
 		
 		
-		JPanel coursePanel = new JPanel();
+		coursePanel = new JPanel();
 		coursePanel.setLayout(null);
 		
 		
@@ -113,6 +118,11 @@ public class GroupAdder implements ActionListener{
 		groupBox.setBounds(190, 200, 100, 25);
 		coursePanel.add(groupBox);
 		
+		listmodel = new DefaultListModel();
+		createdList = new JList(listmodel);
+		createdList.setBounds(350, 120, 300, 250);
+		coursePanel.add(createdList);
+		
 		courseButton.addActionListener(this);
 		addStudentToGroupButton.addActionListener(this);
 		courseFrame.add(coursePanel);
@@ -122,6 +132,24 @@ public class GroupAdder implements ActionListener{
 		System.out.println("Hei");
 	}
 	
+	public void createList() {
+		String[] partsList = new String[data.getPartsSize()];
+
+		for (int i = 0; i < stud.size(); i++) {
+
+			partsList[i] = stud.get(i).getfName();
+		}
+
+		listmodel = new DefaultListModel();
+		createdList = new JList(listmodel);
+		createdList.setBounds(350, 120, 300, 250);
+		coursePanel.add(createdList);
+		courseFrame.add(coursePanel);
+		courseFrame.revalidate();
+		courseFrame.repaint();
+		initComp();
+	}
+	
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
@@ -129,6 +157,7 @@ public class GroupAdder implements ActionListener{
 			System.out.println("Hei");
 		else if(e.getSource() == addStudentToGroupButton)
 			System.out.println(data.findStudent(groupBox.getSelectedItem().toString()).getfName());
+			stud.add(data.findStudent(groupBox.getSelectedItem().toString()));
 		}
 		
 
